@@ -67,9 +67,9 @@ The same guardrails are written into every skill and enforced by the generator:
 - plugin and skill names are valid, lowercase and unique across the repository;
 - descriptions are between 120 and 1,024 characters and contain no angle brackets (some hosts reject them);
 - every skill has inputs, Work IQ calls, steps, output and examples;
-- Work IQ tool names are in the public tool reference (`discover` and `run_recipe` are rejected);
+- Work IQ tool names are in the public tool reference. `discover` and `run_recipe` are rejected because they are undocumented; `fetch_blob` is rejected because it returns raw Base64 bytes;
 - write tools have `approval: true`, a declared effect, and no "draft" wording for posts or invitations;
-- `fetch_blob` is not used for Office or PDF files, and `create_entity` is not used to write Office files;
+- `create_entity` is not used to write Office files;
 - example Graph paths use the default allowed prefixes (`/me`, `/users`, `/sites`);
 - every scenario in a vertical's `scenarios` list maps to exactly one skill.
 

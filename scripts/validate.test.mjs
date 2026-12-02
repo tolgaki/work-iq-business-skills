@@ -88,13 +88,14 @@ test("mislabelled sends, posts and invitations are rejected", () => {
 
 test("undocumented Work IQ tools are rejected", () => {
   for (const tool of ["discover", "run_recipe"]) {
-    assert.ok(errorsFor({ tool, use: "x" }).some((e) => e.includes("not a documented Work IQ tool")), tool);
+    assert.ok(errorsFor({ tool, use: "x" }).some((e) => e.includes("not in the Work IQ tool reference")), tool);
   }
 });
 
-test("fetch_blob cannot be used to read Office or PDF files", () => {
-  const errors = errorsFor({ tool: "fetch_blob", use: "Read the contract .docx." });
-  assert.ok(errors.some((e) => e.includes("fetch_blob returns Base64")));
+test("fetch_blob is rejected for every file type, including plain text", () => {
+  for (const use of ["Read the contract .docx.", "Read the sync.log file."]) {
+    assert.ok(errorsFor({ tool: "fetch_blob", use }).some((e) => e.includes("raw Base64 bytes")), use);
+  }
 });
 
 test("example paths must use Work IQ's default allowed prefixes", () => {

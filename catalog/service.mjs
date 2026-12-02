@@ -99,7 +99,7 @@ export default {
         { tool: "retrieve", use: "Find release notes, change notices, troubleshooting guides and KB articles (capabilities [OneDriveAndSharePoint]).", example: "November release notes and sync troubleshooting guide" },
         { tool: "retrieve", use: "Search similar resolved cases and incidents in a connected case or incident system: capabilities [GraphConnectors], strategy \"copilot\". If no connector exists, say so and ask for a case export.", example: "Resolved cases or incidents with error 0x80070005 on sync" },
         { tool: "ask", use: "Read diagnostic files the user links, passing each file in fileUrls.", example: "Summarise the errors and timestamps in this diagnostic report (fileUrls: the case folder file)" },
-        { tool: "fetch_blob", use: "Read plain-text or CSV log files the user links. Use ask for any other format.", example: "Open sync.log from the case folder" },
+        { tool: "ask", use: "Read log or CSV files the user links by passing them in fileUrls, and extract the error lines, timestamps and versions. If a log can't be read, ask the user to paste the relevant lines.", example: "fileUrls [sync.log]: list every error with timestamp, error code and client version" },
       ],
       steps: [
         "Build the symptom timeline: first occurrence, frequency, scope (one user, one tenant, many customers) and recent changes.",

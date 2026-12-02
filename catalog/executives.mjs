@@ -101,7 +101,7 @@ export default {
         { tool: "fetch", use: "For an EA or chief of staff, read the executive's Inbox through delegate access. If access is denied, say so and stop.", example: "/users/{exec}/mailFolders/inbox/messages?$filter=isRead eq false and receivedDateTime ge 2026-11-30T00:00:00-08:00&$top=100&$orderby=receivedDateTime desc" },
         { tool: "fetch", use: "Read one specific thread in full by its conversation ID.", example: "/me/messages?$filter=conversationId eq '{conversationId}'&$top=50" },
         { tool: "ask", use: "Check whether an item was already handled elsewhere.", example: "Has anyone already answered Fabrikam's question about the delivery date, in mail or Teams?" },
-        { tool: "do_action", use: "Save an approved reply as a threaded draft in the mailbox that received the message.", example: "/me/messages/{id}/createReply", approval: true, effect: "saves-mail-draft" },
+        { tool: "do_action", use: "Save an approved reply as a threaded draft in the mailbox that received the message: /me for your own mail, /users/{exec} for a delegated mailbox.", example: "/users/{exec}/messages/{id}/createReply (or /me/messages/{id}/createReply for your own mailbox)", approval: true, effect: "saves-mail-draft" },
         { tool: "create_entity", use: "Save an approved delegation note as a new draft to the delegate.", example: "/me/messages with toRecipients the CFO's chief of staff, subject 'Over to you: Northwind invoice query'", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [

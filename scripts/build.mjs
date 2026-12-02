@@ -30,18 +30,18 @@ const REQUIRED_SKILL_FIELDS = ["name", "title", "summary", "description", "input
 // Tools documented in the Work IQ MCP tool reference.
 // https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference
 const WORKIQ_TOOLS = new Set([
-  "ask", "retrieve", "list_agents", "fetch", "fetch_blob", "search_paths", "get_schema",
+  "ask", "retrieve", "list_agents", "fetch", "search_paths", "get_schema",
   "call_function", "do_action", "create_entity", "update_entity", "delete_entity",
 ]);
-const UNDOCUMENTED_TOOLS = {
-  discover: 'use retrieve with capabilities [GraphConnectors] and strategy "copilot", or search_paths + get_schema + call_function for connector records',
-  run_recipe: "use the documented entity tools, each behind its own approval",
+// Tools skills must not use. discover and run_recipe are undocumented; fetch_blob returns raw Base64 bytes.
+const BANNED_TOOLS = {
+  fetch_blob: "it returns raw Base64 bytes the model cannot read; read file text with ask (fileUrls) or retrieve (OneDriveAndSharePoint)",
+  discover: 'it is not in the Work IQ tool reference; use retrieve with capabilities [GraphConnectors] and strategy "copilot", or search_paths + get_schema + call_function for connector records',
+  run_recipe: "it is not in the Work IQ tool reference; use the documented entity tools, each behind its own approval",
 };
 // Tools that change Microsoft 365 data. Skills may only use them behind an explicit approval step.
 const WRITE_TOOLS = new Set(["do_action", "create_entity", "update_entity", "delete_entity"]);
 const PRIVATE_EFFECTS = new Set(["saves-mail-draft", "creates-private-item"]);
-// Office and PDF files come back from fetch_blob as compressed Base64 the model cannot read.
-const OFFICE_FILE_RE = /\b(docx?|xlsx?|pptx?|pdf|word|excel|powerpoint|workbook|deck|spreadsheet)\b/i;
 // Graph path prefixes Work IQ allows by default.
 const ALLOWED_PATH_RE = /^\/(me|users|sites)(\/|$)/;
 
@@ -93,7 +93,7 @@ export function validate(verticals) {
       if (/[<>]/.test(s.description ?? "")) errors.push(`${sw}: description must not contain angle brackets`);
       for (const w of s.workiq ?? []) {
         const text = `${w.use ?? ""} ${w.example ?? ""}`;
-        if (UNDOCUMENTED_TOOLS[w.tool]) errors.push(`${sw}: "${w.tool}" is not a documented Work IQ tool; ${UNDOCUMENTED_TOOLS[w.tool]}`);
+        if (BANNED_TOOLS[w.tool]) errors.push(`${sw}: do not use "${w.tool}": ${BANNED_TOOLS[w.tool]}`);
         else if (!WORKIQ_TOOLS.has(w.tool)) errors.push(`${sw}: unknown Work IQ tool "${w.tool}"`);
         if (!w.use) errors.push(`${sw}: Work IQ step for "${w.tool}" needs "use"`);
         if (WRITE_TOOLS.has(w.tool)) {
@@ -115,13 +115,10 @@ export function validate(verticals) {
         } else if (w.approval !== undefined || w.effect !== undefined) {
           errors.push(`${sw}: read tool "${w.tool}" must not set approval or effect`);
         }
-        if (w.tool === "fetch_blob" && OFFICE_FILE_RE.test(text)) {
-          errors.push(`${sw}: fetch_blob returns Base64 bytes; read Office/PDF files with ask (fileUrls) or retrieve instead`);
-        }
         if (w.tool === "create_entity" && /\.(docx|xlsx|pptx)\b/i.test(text)) {
           errors.push(`${sw}: create_entity cannot write Office file content; return the text or use the host's document tool`);
         }
-        if (["fetch", "fetch_blob", "call_function"].includes(w.tool) && /^\//.test(w.example ?? "") && !ALLOWED_PATH_RE.test(w.example)) {
+        if (["fetch", "call_function"].includes(w.tool) && /^\//.test(w.example ?? "") && !ALLOWED_PATH_RE.test(w.example)) {
           errors.push(`${sw}: "${w.example}" is outside Work IQ's default allowed paths (/me, /users, /sites)`);
         }
       }

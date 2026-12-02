@@ -42,7 +42,7 @@ Create `catalog/<id>.mjs` exporting a default object with `id`, `order`, `vertic
 ## Work IQ rules the build enforces
 
 - Use only tools in the [Work IQ tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference). For CRM, ticketing or billing data use `retrieve` with `GraphConnectors`, or `search_paths` and `call_function`.
-- Read Office and PDF files with `ask` (`fileUrls`) or `retrieve`, not `fetch_blob`.
+- Read every file with `ask` (`fileUrls`) or `retrieve`. Never use `fetch_blob` (raw Base64 bytes), `discover` or `run_recipe` (undocumented).
 - Keep Graph examples under `/me`, `/users` or `/sites`, and use date filters with a UTC offset.
 - Describe writes by their real effect. Only mail saved to Drafts is a draft; channel posts publish and meetings with attendees send invitations.
 
