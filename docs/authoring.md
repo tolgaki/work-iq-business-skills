@@ -20,24 +20,33 @@ All plugin content is generated from `catalog/*.mjs`. Edit the catalog, never th
 | Field | Required | Notes |
 |---|---|---|
 | `name` | Yes | Lowercase, digits and single hyphens, up to 64 characters. Unique across all plugins. Becomes the folder name. |
-| `scenario` | No | The exact scenario text from the source list. Leave it out for added skills. |
+| `scenario` | No | The exact scenario text from the vertical's `scenarios` list. Each listed scenario must map to exactly one skill. Leave it out for added skills. |
 | `title` | Yes | Heading of the skill. |
 | `summary` | Yes | One sentence, shown in tables and the Gemini context file. |
 | `description` | Yes | 120 to 1,024 characters. Say **what** the skill does and **when** to use it, with phrases people actually say. Hosts route on this text, so it matters most. No angle brackets. |
 | `persona` | No | Overrides the plugin persona for this skill. |
 | `inputs` | Yes | What the skill may need from the user. It asks only for what Work IQ can't supply. |
 | `workiqValue` | No | One or two sentences on why Work IQ makes this skill better. |
-| `workiq` | Yes | List of `{ tool, use, example, approval }`. Must include `ask` or `retrieve`. Write tools need `approval: true`. |
+| `workiq` | Yes | List of `{ tool, use, example, approval, effect }`. Must include `ask` or `retrieve`. Write tools need `approval: true` and an `effect`: `saves-mail-draft`, `creates-private-item`, `sends-mail`, `publishes`, `sends-invitations` or `changes-setting`. |
 | `steps` | Yes | Numbered workflow, four to seven concrete steps. |
 | `output` | Yes | Output sections. The bottom line, Sources and Gaps sections are added automatically. |
 | `guardrails` | No | Skill-specific limits. Shared rules are added automatically; don't repeat them. |
 | `examples` | Yes | Two or three real prompts. Shown under **When to use**. |
-| `notFor` | No | What the skill should not be used for, to avoid mis-routing. |
+| `notFor` | No | What the skill should not be used for, naming the better skill. Use it whenever another plugin has a similar skill. |
 | `related` | No | Names of skills that pair well with this one. |
 
 ## Add a function (new plugin)
 
-Create `catalog/<id>.mjs` exporting a default object with `id`, `order`, `vertical`, `plugin`, `displayName`, `tagline`, `description`, `persona`, `keywords`, `defaultPrompts` and `skills`. Use `catalog/finance.mjs` as the model. The build adds it to all three marketplaces.
+Create `catalog/<id>.mjs` exporting a default object with `id`, `order`, `vertical`, `plugin`, `displayName`, `tagline`, `description`, `persona`, `keywords`, `defaultPrompts`, `scenarios` and `skills`. Use `catalog/finance.mjs` as the model. The build adds it to all three marketplaces.
+
+## Work IQ rules the build enforces
+
+- Use only tools in the [Work IQ tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference). For CRM, ticketing or billing data use `retrieve` with `GraphConnectors`, or `search_paths` and `call_function`.
+- Read Office and PDF files with `ask` (`fileUrls`) or `retrieve`, not `fetch_blob`.
+- Keep Graph examples under `/me`, `/users` or `/sites`, and use date filters with a UTC offset.
+- Describe writes by their real effect. Only mail saved to Drafts is a draft; channel posts publish and meetings with attendees send invitations.
+
+Run `npm test` after changing the validator.
 
 ## Writing guidance
 

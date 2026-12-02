@@ -30,7 +30,8 @@
         "developerName": "Work IQ Cases contributors",
         "category": "Productivity",
         "capabilities": [
-          "Read"
+          "Read",
+          "Write"
         ],
         "websiteURL": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-executives",
         "defaultPrompt": [

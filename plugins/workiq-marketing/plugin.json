@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "workiq-marketing",
   "version": "1.0.0",
-  "description": "Marketing skills for product marketers, campaign and content teams, brand, events, communications and marketing operations. Drafts campaign assets and launch kits, governs messaging, audits content drift, runs campaign and event command centres, synthesises customer signals, shapes competitive responses and writes post-launch readouts, grounded in Microsoft 365 email, meetings, Teams, files and connected marketing data through Work IQ.",
+  "description": "Marketing skills for product marketers, campaign and content teams, brand, events, communications and marketing operations. Drafts campaign assets and launch kits, governs messaging, substantiates claims, audits content drift, runs campaign and event command centres, synthesises customer signals, shapes competitive responses and writes post-launch readouts, grounded in Microsoft 365 email, meetings, Teams, files and connected marketing data through Work IQ.",
   "author": {
     "name": "Work IQ Cases contributors",
     "url": "https://github.com/tolgaki/work-iq-cases"
@@ -27,11 +27,12 @@
       "interface": {
         "displayName": "Work IQ Marketing",
         "shortDescription": "Plan, produce, launch and measure campaigns with the decisions, messaging and feedback already in mail, meetings and files.",
-        "longDescription": "Marketing skills for product marketers, campaign and content teams, brand, events, communications and marketing operations. Drafts campaign assets and launch kits, governs messaging, audits content drift, runs campaign and event command centres, synthesises customer signals, shapes competitive responses and writes post-launch readouts, grounded in Microsoft 365 email, meetings, Teams, files and connected marketing data through Work IQ.",
+        "longDescription": "Marketing skills for product marketers, campaign and content teams, brand, events, communications and marketing operations. Drafts campaign assets and launch kits, governs messaging, substantiates claims, audits content drift, runs campaign and event command centres, synthesises customer signals, shapes competitive responses and writes post-launch readouts, grounded in Microsoft 365 email, meetings, Teams, files and connected marketing data through Work IQ.",
         "developerName": "Work IQ Cases contributors",
         "category": "Productivity",
         "capabilities": [
-          "Read"
+          "Read",
+          "Write"
         ],
         "websiteURL": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-marketing",
         "defaultPrompt": [

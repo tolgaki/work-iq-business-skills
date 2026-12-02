@@ -27,12 +27,14 @@
         "./plugins/workiq-finance/skills/market-intelligence-monitoring",
         "./plugins/workiq-finance/skills/close-status-tracker",
         "./plugins/workiq-finance/skills/invoice-dispute-resolution",
-        "./plugins/workiq-finance/skills/finance-policy-qa"
+        "./plugins/workiq-finance/skills/finance-policy-qa",
+        "./plugins/workiq-finance/skills/accruals-review",
+        "./plugins/workiq-finance/skills/cash-position-brief"
       ]
     },
     {
       "name": "workiq-sales",
-      "description": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays and value cases, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
+      "description": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays, value cases, mutual action plans and deal desk briefs, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
       "version": "1.0.0",
       "source": "./plugins/workiq-sales",
       "skills": [
@@ -48,7 +50,9 @@
         "./plugins/workiq-sales/skills/value-case-approval",
         "./plugins/workiq-sales/skills/customer-call-prep",
         "./plugins/workiq-sales/skills/sales-meeting-follow-up",
-        "./plugins/workiq-sales/skills/deal-win-loss-review"
+        "./plugins/workiq-sales/skills/deal-win-loss-review",
+        "./plugins/workiq-sales/skills/mutual-action-plan",
+        "./plugins/workiq-sales/skills/deal-desk-brief"
       ]
     },
     {
@@ -69,12 +73,13 @@
         "./plugins/workiq-service/skills/service-agent-coaching",
         "./plugins/workiq-service/skills/service-shift-handover",
         "./plugins/workiq-service/skills/case-to-knowledge-article",
-        "./plugins/workiq-service/skills/major-incident-comms"
+        "./plugins/workiq-service/skills/major-incident-comms",
+        "./plugins/workiq-service/skills/customer-health-digest"
       ]
     },
     {
       "name": "workiq-legal",
-      "description": "Legal skills for in-house counsel, contract managers, legal operations and litigation teams. Reviews contracts against the playbook, drafts from precedent, extracts key terms, tracks obligations, proposes redlines, verifies final drafts, builds case chronologies and finds regulatory gaps, grounded in Microsoft 365 email, meetings, Teams, Word documents and SharePoint through Work IQ. Every output is a draft for a qualified lawyer to review.",
+      "description": "Legal skills for in-house counsel, contract managers, legal operations and litigation teams. Reviews contracts against the playbook, drafts from precedent, extracts key terms, tracks obligations, proposes redlines, verifies final drafts, builds case chronologies, finds regulatory gaps, flags upcoming renewals and scopes privacy impact assessments, grounded in Microsoft 365 email, meetings, Teams, Word documents and SharePoint through Work IQ. Every output is a draft for a qualified lawyer to review.",
       "version": "1.0.0",
       "source": "./plugins/workiq-legal",
       "skills": [
@@ -90,7 +95,9 @@
         "./plugins/workiq-legal/skills/regulatory-gap-analysis",
         "./plugins/workiq-legal/skills/nda-fast-track",
         "./plugins/workiq-legal/skills/legal-intake-triage",
-        "./plugins/workiq-legal/skills/litigation-hold-custodians"
+        "./plugins/workiq-legal/skills/litigation-hold-custodians",
+        "./plugins/workiq-legal/skills/contract-renewal-radar",
+        "./plugins/workiq-legal/skills/privacy-impact-intake"
       ]
     },
     {
@@ -111,12 +118,13 @@
         "./plugins/workiq-executives/skills/exec-ooo-handoff",
         "./plugins/workiq-executives/skills/exec-commitment-tracker",
         "./plugins/workiq-executives/skills/exec-one-on-one-prep",
-        "./plugins/workiq-executives/skills/exec-meeting-debrief"
+        "./plugins/workiq-executives/skills/exec-meeting-debrief",
+        "./plugins/workiq-executives/skills/town-hall-follow-up"
       ]
     },
     {
       "name": "workiq-marketing",
-      "description": "Marketing skills for product marketers, campaign and content teams, brand, events, communications and marketing operations. Drafts campaign assets and launch kits, governs messaging, audits content drift, runs campaign and event command centres, synthesises customer signals, shapes competitive responses and writes post-launch readouts, grounded in Microsoft 365 email, meetings, Teams, files and connected marketing data through Work IQ.",
+      "description": "Marketing skills for product marketers, campaign and content teams, brand, events, communications and marketing operations. Drafts campaign assets and launch kits, governs messaging, substantiates claims, audits content drift, runs campaign and event command centres, synthesises customer signals, shapes competitive responses and writes post-launch readouts, grounded in Microsoft 365 email, meetings, Teams, files and connected marketing data through Work IQ.",
       "version": "1.0.0",
       "source": "./plugins/workiq-marketing",
       "skills": [
@@ -133,7 +141,8 @@
         "./plugins/workiq-marketing/skills/content-calendar-planner",
         "./plugins/workiq-marketing/skills/press-and-analyst-briefing-prep",
         "./plugins/workiq-marketing/skills/marketing-persona-research",
-        "./plugins/workiq-marketing/skills/webinar-follow-up"
+        "./plugins/workiq-marketing/skills/webinar-follow-up",
+        "./plugins/workiq-marketing/skills/claims-substantiation-check"
       ]
     }
   ]

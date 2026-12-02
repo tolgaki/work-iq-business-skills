@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "workiq-sales",
   "version": "1.0.0",
-  "description": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays and value cases, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
+  "description": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays, value cases, mutual action plans and deal desk briefs, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
   "author": {
     "name": "Work IQ Cases contributors",
     "url": "https://github.com/tolgaki/work-iq-cases"
@@ -26,11 +26,12 @@
       "interface": {
         "displayName": "Work IQ Sales",
         "shortDescription": "Win, grow and keep accounts with the customer context already in your mail, meetings and files.",
-        "longDescription": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays and value cases, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
+        "longDescription": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays, value cases, mutual action plans and deal desk briefs, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
         "developerName": "Work IQ Cases contributors",
         "category": "Productivity",
         "capabilities": [
-          "Read"
+          "Read",
+          "Write"
         ],
         "websiteURL": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-sales",
         "defaultPrompt": [

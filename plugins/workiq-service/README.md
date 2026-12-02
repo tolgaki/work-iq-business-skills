@@ -5,7 +5,7 @@ Customer service skills for support agents, team leads, escalation engineers and
 
 **For:** Support agents, team leads and service managers, escalation and incident engineers, knowledge managers and service operations analysts.
 
-This plugin has **13 skills**: 10 cover the original Service scenarios and 3 are additions. Every skill grounds its work in Microsoft 365 through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and drafts for your approval. Nothing is sent or changed without you.
+This plugin has **14 skills**: 10 cover the original Service scenarios and 4 are additions. Every skill grounds its work in Microsoft 365 through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and drafts for your approval. Nothing is sent or changed without you.
 
 ## Skills
 
@@ -24,10 +24,11 @@ This plugin has **13 skills**: 10 cover the original Service scenarios and 3 are
 | [`service-shift-handover`](skills/service-shift-handover/SKILL.md) | _Added_ | Writes the end-of-shift or follow-the-sun handover: open critical cases, promises due and what the next shift must do first. |
 | [`case-to-knowledge-article`](skills/case-to-knowledge-article/SKILL.md) | _Added_ | Turns resolved cases into draft knowledge articles, and finds gaps where agents keep solving the same problem without an article. |
 | [`major-incident-comms`](skills/major-incident-comms/SKILL.md) | _Added_ | Drafts customer and internal status updates during an outage or major incident, consistent with the latest engineering facts. |
+| [`customer-health-digest`](skills/customer-health-digest/SKILL.md) | _Added_ | Summarises one account's service health for its account team: open cases, escalations, sentiment, SLA misses and risks to the renewal. |
 
 ## Install
 
-You need Work IQ access first. See [Prerequisites](../../docs/installation.md#prerequisites).
+You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/work-iq-cases/blob/main/docs/installation.md#prerequisites).
 
 | Host | Command or step |
 |---|---|
@@ -37,7 +38,7 @@ You need Work IQ access first. See [Prerequisites](../../docs/installation.md#pr
 | ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-cases`, then install **Work IQ Service** from the Plugins Directory |
 | Gemini CLI | `gemini extensions install ./plugins/workiq-service` from a clone of this repository |
 
-Full, per-host steps: [Installation guide](../../docs/installation.md).
+Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-cases/blob/main/docs/installation.md).
 
 ## Try it
 
@@ -45,4 +46,4 @@ Full, per-host steps: [Installation guide](../../docs/installation.md).
 - "Which open cases are at risk of breaching SLA in the next 24 hours?"
 - "Draft a reply to the Fabrikam login issue and cite the knowledge articles you used."
 
-More: [Usage guide](../../docs/usage.md) and the [full skills catalog](../../docs/skills-catalog.md).
+More: [Usage guide](https://github.com/tolgaki/work-iq-cases/blob/main/docs/usage.md) and the [full skills catalog](https://github.com/tolgaki/work-iq-cases/blob/main/docs/skills-catalog.md).

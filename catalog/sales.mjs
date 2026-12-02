@@ -9,13 +9,25 @@ export default {
   displayName: "Work IQ Sales",
   tagline: "Win, grow and keep accounts with the customer context already in your mail, meetings and files.",
   description:
-    "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays and value cases, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
+    "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays, value cases, mutual action plans and deal desk briefs, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
   persona: "Account executives, account managers, sales managers, bid and proposal teams, solution specialists and customer success leads.",
   keywords: ["sales", "pipeline", "rfp", "account-management", "renewal", "crm"],
   defaultPrompts: [
     "Prep me for tomorrow's call with Contoso: who's attending, what's open and what they care about.",
     "Review my pipeline for this quarter and flag the deals at risk.",
     "Build the RFP compliance matrix for the Fabrikam tender and show the gaps.",
+  ],
+  scenarios: [
+    "Customer-ready pitch",
+    "RFP compliance matrix",
+    "Proposal pursuit",
+    "Weekly account intelligence",
+    "Buying-committee engagement",
+    "Pipeline risk reviews",
+    "QBR and renewal review",
+    "Expansion and upsell",
+    "Customer onboarding",
+    "Value case approval",
   ],
   skills: [
     {
@@ -24,7 +36,8 @@ export default {
       title: "Customer-ready pitch",
       summary: "Tailors a pitch or deck to one customer using their stated priorities, past conversations and proof points from similar wins.",
       description:
-        "Builds a customer-ready pitch, talk track or deck outline tailored to one account. Uses Work IQ to pull the customer's stated priorities from meetings and email, approved product and pricing material from SharePoint, and case studies from similar wins in Microsoft 365. Use when a seller asks to prepare a pitch, tailor a deck, write a value proposition or talk track, or get ready for a first or executive meeting with a customer.",
+        "For account executives and sellers. Builds a customer-ready pitch, talk track or deck outline tailored to one account. Uses Work IQ to pull the customer's stated priorities from meetings and email, approved product and pricing material from SharePoint, case studies from similar wins and connected CRM opportunity data in Microsoft 365. Use when a seller asks to prepare a pitch, tailor a deck, write a value proposition or talk track, or get ready for a first or executive meeting with a customer.",
+      notFor: "Marketing-owned campaign or launch assets for many customers; use `campaign-asset-production` or `launch-kit-builder` (Work IQ Marketing).",
       inputs: [
         "Customer name and the meeting or opportunity the pitch is for.",
         "Audience: roles of the people in the room and how senior they are.",
@@ -34,19 +47,20 @@ export default {
       workiqValue:
         "Generic decks lose. The customer's own words about their goals and pains are in meeting recaps, emails and Teams chats with the account team. Work IQ finds them, plus the approved messaging and the closest reference win, so every slide speaks to this customer.",
       workiq: [
-        { tool: "ask", use: "Find the customer's stated goals, pains and objections from meetings, email and chats.", example: "What has Contoso told us about their priorities and concerns in the last 90 days? Cite meetings and emails." },
-        { tool: "retrieve", use: "Find the approved pitch deck, messaging guide and pricing sheet.", example: "Latest approved data platform pitch deck and messaging framework" },
-        { tool: "retrieve", use: "Find case studies and reference wins in the same industry or use case.", example: "Customer case studies for retail inventory analytics wins" },
-        { tool: "discover", use: "Check for CRM data through Copilot connectors, such as opportunity stage and products quoted.", example: "Connected sources for opportunities and accounts" },
-        { tool: "fetch_blob", use: "Read the starting deck or template the user names.", example: "Open the FY27 corporate pitch template" },
+        { tool: "ask", use: "Find the customer's stated goals, pains and objections from meetings, email and chats.", example: "What has Contoso told us about their priorities and concerns since 2026-09-03T00:00:00-08:00? Cite meetings and emails." },
+        { tool: "retrieve", use: "Find the approved pitch deck, messaging guide and pricing sheet (capabilities: OneDriveAndSharePoint).", example: "Latest approved data platform pitch deck and messaging framework" },
+        { tool: "retrieve", use: "Find case studies and reference wins in the same industry or use case (capabilities: OneDriveAndSharePoint).", example: "Customer case studies for retail inventory analytics wins" },
+        { tool: "retrieve", use: "Read CRM opportunity data, such as stage and products quoted, through a Copilot connector (capabilities: GraphConnectors, strategy: copilot). If no connector exists, ask the user.", example: "Contoso open opportunities with stage, products and amount" },
+        { tool: "ask", use: "Read the starting deck or template the user names by passing its link in fileUrls.", example: "Outline the sections and key claims of this template. fileUrls: [link to FY27 corporate pitch template]" },
       ],
       steps: [
         "Confirm the customer, audience, offer and format.",
         "Ask Work IQ for the customer's goals, pains, objections and success criteria, with the person who said each one.",
         "Find the approved messaging and pricing material. Use the latest version and note its owner and date.",
+        "Add CRM opportunity context if a connector returns it. If none exists, say so and use what the user gives you.",
         "Pick two or three proof points from similar wins. Prefer named, approved references.",
         "Map each customer priority to a capability, a proof point and a business outcome.",
-        "Draft the pitch: storyline, slide-by-slide outline, talk track and likely objections with answers.",
+        "Write the pitch: storyline, slide-by-slide outline, talk track and likely objections with answers.",
       ],
       output: [
         "Pitch storyline in three sentences.",
@@ -72,36 +86,41 @@ export default {
       title: "RFP compliance matrix",
       summary: "Breaks an RFP into requirements and maps each one to a compliant answer, evidence and owner, with gaps flagged.",
       description:
-        "Builds a compliance matrix for an RFP, RFI, RFQ or security questionnaire. Splits the tender into individual requirements, then uses Work IQ to find past answers, product documentation, certifications and subject-matter experts in Microsoft 365 for each one. Use when a bid team or seller asks to build a compliance matrix, check RFP coverage, draft RFP answers, find who can answer a requirement or list the gaps before submission.",
+        "For bid managers, proposal teams and sellers. Builds a compliance matrix for an RFP, RFI, RFQ or security questionnaire. Splits the tender into individual requirements, then uses Work IQ to find past answers, product documentation, certifications and subject-matter experts in Microsoft 365 for each one. Use when a bid team or seller asks to build a compliance matrix, check RFP coverage, draft RFP answers, find who can answer a requirement or list the gaps before submission.",
       inputs: [
         "The RFP document or link, and any addenda or clarifications.",
         "Submission deadline and response format required.",
-        "Compliance scale. Default: Comply, Partial, Does not comply, Not applicable.",
+        "Compliance scale. Default: Comply, Partial, Does not comply, Not applicable, Unknown / evidence pending.",
+        "Bid owner who decides unsupported mandatory requirements.",
       ],
       workiqValue:
         "Most RFP questions have been answered before, in a past bid, a security review or a product team thread. Work IQ finds those answers and the people who wrote them, so the matrix starts mostly filled and every answer has a source.",
       workiq: [
-        { tool: "fetch_blob", use: "Read the RFP and its addenda.", example: "Open the Fabrikam RFP PDF in the bid team site" },
-        { tool: "retrieve", use: "Find past RFP answers, the answer library, certifications and product documentation.", example: "Previous RFP answers about data residency and ISO 27001 certificate" },
+        { tool: "ask", use: "Read the RFP and its addenda by passing each file link in fileUrls, and list every requirement with the buyer's numbering.", example: "List every numbered requirement in this RFP and mark mandatory ones. fileUrls: [link to Fabrikam RFP PDF in the bid team site]" },
+        { tool: "retrieve", use: "Find past RFP answers, the answer library, certifications and product documentation (capabilities: OneDriveAndSharePoint).", example: "Previous RFP answers about data residency and ISO 27001 certificate" },
         { tool: "ask", use: "Find subject-matter experts and recent decisions for requirements with no stored answer.", example: "Who has answered questions about on-premises deployment support in past bids?" },
-        { tool: "ask", use: "Check for clarifications from the buyer in mail.", example: "Emails from Fabrikam procurement about the RFP clarifications" },
+        { tool: "ask", use: "Check for clarifications from the buyer in mail.", example: "Emails from Fabrikam procurement about the RFP clarifications since 2026-11-01T00:00:00-08:00" },
       ],
       steps: [
         "Split the RFP into numbered, atomic requirements. Keep the buyer's numbering and mark mandatory ones.",
         "For each requirement, retrieve the best past answer and supporting evidence. Note its date and author.",
-        "Rate compliance and flag answers older than 12 months or based on a product version that has changed.",
+        "Grade each requirement. Comply, Partial and Does not comply each need cited evidence. With no evidence, grade it Unknown / evidence pending.",
+        "Flag answers older than 12 months or based on a product version that has changed.",
         "For requirements with no answer, name the likely expert from Work IQ people context.",
+        "Send every mandatory requirement graded Unknown / evidence pending to the bid owner for a decision. Do not grade it yourself.",
         "List gaps, deviations and risks that need a bid or legal decision.",
-        "Draft questions to experts and clarification questions to the buyer (unsent).",
+        "Write questions to experts and clarification questions to the buyer as text for the user to send.",
       ],
       output: [
-        "Coverage summary: requirements by compliance rating, mandatory gaps.",
-        "Compliance matrix: ID, requirement, mandatory, rating, draft answer, evidence, owner, source.",
+        "Coverage summary: requirements by grade, mandatory gaps and mandatory Unknown / evidence pending items.",
+        "Compliance matrix: ID, requirement, mandatory, grade, proposed answer, evidence, owner, source.",
+        "Bid owner decision list: unsupported mandatory requirements and what evidence would settle each.",
         "Gaps and deviations needing a decision.",
-        "Draft expert requests and buyer clarifications (unsent).",
+        "Expert requests and buyer clarifications as text to send.",
       ],
       guardrails: [
-        "Never mark a requirement Comply without cited evidence. Unsupported answers are Partial at best.",
+        "Never grade Comply, Partial or Does not comply without cited evidence. Unsupported rows are Unknown / evidence pending, never Partial by default.",
+        "Unsupported mandatory requirements go to the bid owner. Do not resolve them yourself.",
         "Flag contractual terms, liability and certifications for Legal or Security review.",
       ],
       examples: [
@@ -117,7 +136,8 @@ export default {
       title: "Proposal pursuit plan",
       summary: "Runs a proposal pursuit: bid/no-bid view, win themes, team, timeline and the actions to win.",
       description:
-        "Plans and tracks a proposal pursuit for a large deal or tender. Uses Work IQ to collect what the customer has said, competitor mentions, internal pursuit discussions, past similar bids and the people involved across Microsoft 365. Use when a seller or bid manager asks for a pursuit plan, a bid/no-bid recommendation, win themes, a proposal timeline, pursuit team roles or the status of an active proposal.",
+        "For sellers, bid managers and pursuit leads. Plans and tracks a proposal pursuit for a large deal or tender. Uses Work IQ to collect what the customer has said, competitor mentions in the deal, internal pursuit discussions, past similar bids, connected CRM data and the people involved across Microsoft 365. Use when a seller or bid manager asks for a pursuit plan, a bid/no-bid recommendation, win themes, a proposal timeline, pursuit team roles or the status of an active proposal.",
+      notFor: "A market-wide response to a competitor launch or campaign; use `marketing-competitive-response` (Work IQ Marketing).",
       inputs: [
         "Customer, opportunity and the deal size if known.",
         "Key dates: RFP release, questions deadline, submission, orals, decision.",
@@ -127,15 +147,15 @@ export default {
         "Pursuit knowledge is scattered across the account team's inboxes, customer meetings and old bid folders. Work IQ joins it up: what the customer values, who we compete with, what worked in similar bids and what the team has already agreed.",
       workiq: [
         { tool: "ask", use: "Summarise customer conversations, buying criteria and competitor mentions.", example: "What has Northwind said about their evaluation criteria and other vendors they are considering?" },
-        { tool: "retrieve", use: "Find past bids for similar deals and their win/loss notes.", example: "Past proposals for public sector managed services and win/loss reviews" },
-        { tool: "ask", use: "Find internal pursuit decisions and open actions from team meetings and Teams.", example: "Decisions and actions from the Northwind pursuit meetings this month" },
-        { tool: "discover", use: "Check for opportunity data in CRM through Copilot connectors.", example: "Connected sources for opportunities" },
-        { tool: "call_function", use: "Check pursuit team availability for review sessions.", example: "Free/busy for the pursuit team next week" },
+        { tool: "retrieve", use: "Find past bids for similar deals and their win/loss notes (capabilities: OneDriveAndSharePoint).", example: "Past proposals for public sector managed services and win/loss reviews" },
+        { tool: "ask", use: "Find internal pursuit decisions and open actions from team meetings and Teams.", example: "Decisions and actions from the Northwind pursuit meetings since 2026-11-01T00:00:00-08:00" },
+        { tool: "retrieve", use: "Read opportunity data from CRM through a Copilot connector (capabilities: GraphConnectors, strategy: copilot). If no connector exists, ask the user.", example: "Northwind managed services opportunity: stage, amount, close date, competitors" },
+        { tool: "call_function", use: "Check pursuit team availability for review sessions.", example: "/me/calendar/getSchedule for the pursuit team, 2026-12-07T08:00:00-08:00 to 2026-12-11T18:00:00-08:00" },
       ],
       steps: [
         "Confirm the opportunity, dates and team.",
         "Score bid/no-bid on fit, relationship, competitive position, solution readiness and value, with evidence.",
-        "Draft three to five win themes tied to the customer's stated criteria.",
+        "Write three to five win themes tied to the customer's stated criteria.",
         "Build the pursuit timeline backwards from submission, including reviews and approvals.",
         "Assign roles and actions, using decisions already recorded in meetings and chats.",
         "List risks and the actions to reduce them.",
@@ -143,7 +163,7 @@ export default {
       output: [
         "Bid/no-bid recommendation and the main reason.",
         "Win themes with customer evidence.",
-        "Competitive view: competitor, mentions, strengths, our counter.",
+        "Competitive view for this deal: competitor, mentions, strengths, our counter.",
         "Timeline and milestones.",
         "Roles, actions and owners; risks and mitigations.",
       ],
@@ -153,7 +173,7 @@ export default {
         "Build the pursuit plan and timeline for the Contoso proposal due 15 January.",
         "What are our win themes for the Fabrikam deal?",
       ],
-      related: ["rfp-compliance-matrix", "buying-committee-map", "value-case-approval"],
+      related: ["rfp-compliance-matrix", "buying-committee-map", "value-case-approval", "mutual-action-plan"],
     },
     {
       name: "weekly-account-intelligence",
@@ -161,7 +181,8 @@ export default {
       title: "Weekly account intelligence brief",
       summary: "Summarises what happened with each account this week: customer contact, internal discussion, risks, opportunities and next steps.",
       description:
-        "Produces a weekly intelligence brief for one account or a seller's whole book. Uses Work IQ to read the week's customer emails, meetings, Teams discussions, shared files and connected CRM data in Microsoft 365, then highlights changes, risks, opportunities and next steps. Use when a seller or account manager asks what happened with an account this week, for a Monday account digest, a book-of-business summary or the accounts that need attention.",
+        "For account executives and account managers. Produces a weekly intelligence brief for one account or a seller's whole book. Uses Work IQ to read the week's customer emails, meetings, Teams discussions, shared files and connected CRM data in Microsoft 365, then highlights changes, risks, opportunities and next steps. Use when a seller or account manager asks what happened with an account this week, for a Monday account digest, a book-of-business summary or the accounts that need attention.",
+      notFor: "An executive's cross-business weekly summary; use `exec-weekly-synthesis` (Work IQ Executives). Service case trends; use `voice-of-customer-synthesis` (Work IQ Service).",
       inputs: [
         "Accounts in scope: one account, a list, or the user's whole book.",
         "Time window. Default: last 7 days.",
@@ -170,18 +191,20 @@ export default {
       workiqValue:
         "Account activity is spread across many people's mail and meetings. Work IQ reads what the user can see, so the brief catches the support escalation, the champion's out-of-office or the new stakeholder before the next call.",
       workiq: [
-        { tool: "ask", use: "Summarise customer interactions and internal discussion per account for the week.", example: "What happened with Contoso this week? Include emails, meetings and Teams messages, with citations." },
-        { tool: "ask", use: "Find risk and opportunity signals: escalations, new stakeholders, budget or project mentions.", example: "Any escalations, new contacts or budget changes mentioned for my accounts since Monday?" },
-        { tool: "retrieve", use: "Find files the customer shared or that were updated for the account.", example: "Documents shared by or about Contoso in the last 7 days" },
-        { tool: "discover", use: "Find connected CRM or support data for opportunity and case changes.", example: "Copilot connectors with opportunity or support case data" },
+        { tool: "ask", use: "Summarise customer interactions and internal discussion per account for the window.", example: "What happened with Contoso between 2026-11-25T00:00:00-08:00 and 2026-12-02T23:59:59-08:00? Include emails, meetings and Teams messages, with citations." },
+        { tool: "ask", use: "Find risk and opportunity signals: escalations, new stakeholders, budget or project mentions.", example: "Any escalations, new contacts or budget changes mentioned for my accounts since 2026-11-30T00:00:00-08:00?" },
+        { tool: "fetch", use: "List customer meetings in the window to catch touchpoints the summary missed. Pass query with the task's intent.", example: "/me/calendarView?startDateTime=2026-11-25T00:00:00-08:00&endDateTime=2026-12-02T23:59:59-08:00&$top=100&$select=subject,start,attendees" },
+        { tool: "retrieve", use: "Find files the customer shared or that were updated for the account (capabilities: OneDriveAndSharePoint, Email).", example: "Documents shared by or about Contoso in the last 7 days" },
+        { tool: "retrieve", use: "Read opportunity and support case changes through a Copilot connector (capabilities: GraphConnectors, strategy: copilot).", example: "Contoso opportunities and support cases changed since 2026-11-25T00:00:00-08:00" },
       ],
       steps: [
         "Confirm the accounts and window.",
-        "For each account, collect customer touchpoints, internal discussion and file activity with Work IQ.",
+        "For each account, collect customer touchpoints, internal discussion and file activity with Work IQ, limited to the window.",
+        "List calendar events in the window with $top=100. If the page is full or has a next link, split the window and say which range was not covered.",
         "Add CRM or support changes if a connector is available. Say when one is not.",
         "Classify signals: risk, opportunity, relationship change, commitment made, nothing new.",
         "Rank accounts by what needs action this week.",
-        "Suggest next steps and draft any follow-ups for review (unsent).",
+        "Suggest next steps and write any follow-ups as text for the user to send.",
       ],
       output: [
         "Top accounts needing attention and why.",
@@ -206,7 +229,8 @@ export default {
       title: "Buying-committee engagement map",
       summary: "Maps the customer's buying committee, how engaged each person is, and who on our side covers them.",
       description:
-        "Maps the buying committee for an opportunity: decision maker, economic buyer, champion, influencers, blockers and procurement. Uses Work IQ to measure engagement from email, meetings and Teams in Microsoft 365, find who on our team talks to each person, and spot gaps in coverage. Use when a seller asks who the decision makers are, for a stakeholder or power map, how engaged a customer contact is, multi-threading gaps or an engagement plan.",
+        "For account executives and sales managers. Maps the buying committee for an opportunity: decision maker, economic buyer, champion, influencers, blockers and procurement. Uses Work IQ to measure engagement from email, meetings and Teams in Microsoft 365, find who on our team talks to each person, and spot gaps in coverage. Use when a seller asks who the decision makers are, for a stakeholder or power map, how engaged a customer contact is, multi-threading gaps or an engagement plan.",
+      notFor: "Mapping parties and relationships across contracts; use `contract-relationship-map` (Work IQ Legal).",
       inputs: [
         "Customer and opportunity.",
         "Known contacts and roles, if the user has them.",
@@ -216,12 +240,14 @@ export default {
         "Engagement is measurable from real interactions. Work IQ shows who attended meetings, who replied and how recently, and which colleague owns each relationship, so the map is evidence-based rather than a guess.",
       workiq: [
         { tool: "ask", use: "Identify customer contacts involved in the deal and their roles and stances.", example: "Which Contoso people have been involved in the data platform evaluation and what have they said?" },
-        { tool: "call_function", use: "Search mail and meetings for interactions with each contact.", example: "/search/query for meetings with attendees from contoso.com in the last 90 days" },
+        { tool: "fetch", use: "List the user's meetings in the window and count attendance by customer contacts. Pass query with the task's intent.", example: "/me/calendarView?startDateTime=2026-09-03T00:00:00-08:00&endDateTime=2026-12-02T23:59:59-08:00&$top=100&$select=subject,start,attendees" },
+        { tool: "retrieve", use: "Find mail and Teams interactions with each contact (capabilities: Email, TeamsMessages, People).", example: "Emails and Teams messages with Jane Doe at Contoso since 2026-09-03T00:00:00-08:00" },
         { tool: "ask", use: "Find which internal colleagues have relationships with each contact.", example: "Who at our company has met or emailed Contoso's CFO this year?" },
-        { tool: "discover", use: "Check for CRM contact roles through Copilot connectors.", example: "Connected sources with opportunity contact roles" },
+        { tool: "retrieve", use: "Read CRM opportunity contact roles through a Copilot connector (capabilities: GraphConnectors, strategy: copilot). If no connector exists, use the user's list.", example: "Contact roles on the Contoso data platform opportunity" },
       ],
       steps: [
         "List the committee members found in Work IQ and from the user. Assign a role to each.",
+        "Read calendar events for the window with $top=100. If the page is full, split the window into months and report any range not covered.",
         "For each person, record last contact, interaction count, sentiment and stance, with sources.",
         "Score engagement: strong, warm, cold or none.",
         "Map internal coverage: who on our team owns each relationship.",
@@ -237,13 +263,14 @@ export default {
       guardrails: [
         "Describe stances from cited behaviour and statements only. Do not profile people personally.",
         "Do not record personal data unrelated to the deal.",
+        "Interaction counts cover only what the user can see in Microsoft 365. Say so.",
       ],
       examples: [
         "Who's on the buying committee for the Contoso deal and how engaged are they?",
         "Are we single-threaded on Northwind?",
         "Build an engagement plan to reach Fabrikam's CFO before the decision.",
       ],
-      related: ["pipeline-risk-review", "proposal-pursuit-plan", "customer-call-prep"],
+      related: ["pipeline-risk-review", "proposal-pursuit-plan", "customer-call-prep", "mutual-action-plan"],
     },
     {
       name: "pipeline-risk-review",
@@ -251,22 +278,24 @@ export default {
       title: "Pipeline risk review",
       summary: "Tests each open deal against the evidence in mail and meetings and flags the ones whose stage or close date is not supported.",
       description:
-        "Reviews a seller's or team's pipeline for risk. Compares each deal's stage, amount and close date with the real evidence in Microsoft 365 through Work IQ: last customer contact, next meeting booked, decision process, champion activity and competitor mentions. Use when a sales manager or seller asks for a pipeline review, forecast call prep, deals at risk, commit versus upside, slipped deals or a deal inspection.",
+        "For sales managers and sellers. Reviews a seller's or team's pipeline for risk. Compares each deal's stage, amount and close date from CRM with the real evidence in Microsoft 365 through Work IQ: last customer contact, next meeting booked, decision process, champion activity and competitor mentions. Use when a sales manager or seller asks for a pipeline review, forecast call prep, deals at risk, commit versus upside, slipped deals or a deal inspection.",
+      notFor: "Finance revenue or opex forecasting; use `opex-forecasting` (Work IQ Finance).",
       inputs: [
-        "The pipeline: a CRM export, forecast file or list of deals with stage, amount and close date. Work IQ can find it if a CRM connector exists.",
+        "The pipeline: a CRM export, forecast file or list of deals with stage, amount and close date. Work IQ can read it if a CRM connector exists.",
         "Period: quarter or month in scope.",
         "Qualification method used by the team, such as MEDDICC or BANT. Default: a simple evidence checklist.",
       ],
       workiqValue:
         "CRM stages are often optimistic. Work IQ checks them against what actually happened: when the customer last replied, whether a meeting is booked, whether procurement is involved. That turns a forecast call into a review of evidence.",
       workiq: [
-        { tool: "discover", use: "Find CRM opportunity data through Copilot connectors.", example: "Connected sources for opportunities and forecast" },
-        { tool: "retrieve", use: "Find the forecast file or pipeline export.", example: "Q3 commit forecast workbook for the West region" },
+        { tool: "retrieve", use: "Read CRM opportunity data through a Copilot connector (capabilities: GraphConnectors, strategy: copilot).", example: "My open opportunities closing 2026-10-01T00:00:00-07:00 to 2026-12-31T23:59:59-08:00 with stage, amount and close date" },
+        { tool: "search_paths", use: "If retrieve returns nothing, look for a CRM connector path, then check its fields with get_schema and read it with call_function. If no connector exists, ask for an export.", example: "opportunities connector" },
+        { tool: "ask", use: "Read the forecast workbook or pipeline export the user names by passing its link in fileUrls.", example: "List every deal with stage, amount and close date. fileUrls: [link to Q4 commit forecast workbook for the West region]" },
         { tool: "ask", use: "Check each deal's recent customer engagement and decision progress.", example: "When did Northwind last reply about the renewal, and is a decision meeting scheduled?" },
-        { tool: "ask", use: "Find risk signals: competitor mentions, budget freezes, champion leaving, legal delays.", example: "Any mentions of budget freeze, competitors or legal delays on my Q3 deals?" },
+        { tool: "ask", use: "Find risk signals: competitor mentions, budget freezes, champion leaving, legal delays.", example: "Any mentions of budget freeze, competitors or legal delays on my Q4 deals?" },
       ],
       steps: [
-        "Load the pipeline and filter to the period.",
+        "Load the pipeline from the connector or the user's file and filter to the period. Say which source you used.",
         "For each deal, gather evidence: last two-way contact, next meeting, decision maker engaged, paper process started, competitor activity.",
         "Check the evidence against the stage and close date. Flag mismatches.",
         "Rate each deal: on track, at risk or likely to slip, with the reason and source.",
@@ -284,11 +313,11 @@ export default {
         "A missing email is not proof of no contact. Say when evidence may sit outside Microsoft 365.",
       ],
       examples: [
-        "Review my Q3 pipeline and tell me which deals are at risk.",
+        "Review my Q4 pipeline and tell me which deals are at risk.",
         "Prep me for Thursday's forecast call with the West team.",
         "Which commit deals have no customer meeting booked before close?",
       ],
-      related: ["buying-committee-map", "weekly-account-intelligence", "deal-win-loss-review"],
+      related: ["buying-committee-map", "weekly-account-intelligence", "deal-win-loss-review", "mutual-action-plan"],
     },
     {
       name: "qbr-renewal-review",
@@ -296,7 +325,8 @@ export default {
       title: "QBR and renewal review",
       summary: "Prepares a quarterly business review or renewal review with outcomes delivered, issues, health and the renewal position.",
       description:
-        "Prepares a quarterly business review (QBR) or renewal review for a customer. Uses Work IQ to gather outcomes delivered, adoption and usage reports, support escalations, commitments made, stakeholder sentiment and contract terms from Microsoft 365 and connected data. Use when an account manager or customer success lead asks to prepare a QBR, an executive business review, a renewal risk review, an account health check or a renewal negotiation plan.",
+        "For account managers and customer success leads. Prepares a quarterly business review (QBR) or renewal review for a customer. Uses Work IQ to gather outcomes delivered, adoption and usage reports, support escalations, commitments made, stakeholder sentiment and contract terms from Microsoft 365 and connected CRM or support data. Use when an account manager or customer success lead asks to prepare a QBR, an executive business review, a renewal risk review, an account health check or a renewal negotiation plan.",
+      notFor: "A service operations review of case volumes and SLAs; use `service-operations-review` (Work IQ Service).",
       inputs: [
         "Customer and the review period.",
         "Contract or subscription details: renewal date, term, value. Work IQ can find the contract.",
@@ -306,10 +336,11 @@ export default {
       workiqValue:
         "A good QBR proves value with facts. Work IQ finds the success stories, the escalations and the promises made in past QBRs, so the review is honest and the renewal risk is spotted early.",
       workiq: [
-        { tool: "retrieve", use: "Find the contract, last QBR deck and the QBR template.", example: "Contoso subscription agreement and Q2 QBR deck" },
-        { tool: "ask", use: "Summarise outcomes, wins and commitments made since the last QBR.", example: "What outcomes did Contoso achieve with us since July, and what did we promise at the last QBR?" },
+        { tool: "retrieve", use: "Find the contract, last QBR deck and the QBR template (capabilities: OneDriveAndSharePoint).", example: "Contoso subscription agreement and Q2 QBR deck" },
+        { tool: "ask", use: "Read the contract or last QBR deck by passing its link in fileUrls.", example: "List renewal date, term, value and every commitment we made. fileUrls: [link to Contoso Q2 QBR deck]" },
+        { tool: "ask", use: "Summarise outcomes, wins and commitments made since the last QBR.", example: "What outcomes did Contoso achieve with us since 2026-07-01T00:00:00-07:00, and what did we promise at the last QBR?" },
         { tool: "ask", use: "Find escalations, complaints and sentiment from customer stakeholders.", example: "Escalations or complaints from Contoso this quarter and how they were resolved" },
-        { tool: "discover", use: "Find support case or usage data through Copilot connectors.", example: "Connected sources for support cases or product usage" },
+        { tool: "retrieve", use: "Read support case or product usage data through a Copilot connector (capabilities: GraphConnectors, strategy: copilot). If no connector exists, ask the user for the report.", example: "Contoso support cases and active users since 2026-07-01T00:00:00-07:00" },
       ],
       steps: [
         "Confirm the customer, period and renewal facts.",
@@ -317,7 +348,7 @@ export default {
         "Collect outcomes and value delivered with evidence.",
         "Collect issues and escalations with status and resolution.",
         "Score account health and renewal risk from engagement, sentiment, issues and usage.",
-        "Draft the QBR outline and the internal renewal plan: risks, asks, negotiation levers and next steps.",
+        "Write the QBR outline and the internal renewal plan: risks, asks, negotiation levers and next steps.",
       ],
       output: [
         "Account health and renewal risk with the main reasons.",
@@ -332,11 +363,11 @@ export default {
         "Do not quote discounts or renewal pricing without deal-desk approval.",
       ],
       examples: [
-        "Prepare the Q3 QBR for Contoso.",
+        "Prepare the Q4 QBR for Contoso.",
         "How risky is the Northwind renewal in February?",
         "What did we promise Fabrikam at the last business review and did we deliver?",
       ],
-      related: ["expansion-upsell-plays", "weekly-account-intelligence", "sales-customer-onboarding"],
+      related: ["expansion-upsell-plays", "weekly-account-intelligence", "sales-customer-onboarding", "deal-desk-brief"],
     },
     {
       name: "expansion-upsell-plays",
@@ -344,7 +375,7 @@ export default {
       title: "Expansion and upsell plays",
       summary: "Finds expansion and upsell opportunities in an account from needs the customer has already raised, and plans the play.",
       description:
-        "Identifies expansion, upsell and cross-sell opportunities in an existing account. Uses Work IQ to find needs, new projects, new teams, pain points and buying signals the customer mentioned in meetings, emails and Teams, and compares them with what they already own. Use when a seller or account manager asks for whitespace analysis, upsell or cross-sell ideas, expansion opportunities, account growth plans or the next product to propose.",
+        "For account managers and account executives. Identifies expansion, upsell and cross-sell opportunities in an existing account. Uses Work IQ to find needs, new projects, new teams, pain points and buying signals the customer mentioned in meetings, emails and Teams, and compares them with what they already own from connected CRM data. Use when a seller or account manager asks for whitespace analysis, upsell or cross-sell ideas, expansion opportunities, account growth plans or the next product to propose.",
       inputs: [
         "Customer and products or services they already own.",
         "Our product or solution catalogue in scope.",
@@ -353,9 +384,9 @@ export default {
       workiqValue:
         "The best expansion leads are needs the customer has already voiced: a new region launch in a QBR, a pain raised in a support call, a project in a shared roadmap. Work IQ finds them across the account team's work, with who said what and when.",
       workiq: [
-        { tool: "ask", use: "Find needs, projects, pains and buying signals the customer has mentioned.", example: "What new projects, teams or problems has Contoso mentioned to us this year?" },
-        { tool: "retrieve", use: "Find the account plan, product catalogue and the customer's shared roadmaps.", example: "Contoso account plan FY27 and our product bundle catalogue" },
-        { tool: "discover", use: "Find installed base, licence or usage data through Copilot connectors.", example: "Connected sources for customer assets or subscriptions" },
+        { tool: "ask", use: "Find needs, projects, pains and buying signals the customer has mentioned.", example: "What new projects, teams or problems has Contoso mentioned to us since 2026-01-01T00:00:00-08:00?" },
+        { tool: "retrieve", use: "Find the account plan, product catalogue and the customer's shared roadmaps (capabilities: OneDriveAndSharePoint).", example: "Contoso account plan FY27 and our product bundle catalogue" },
+        { tool: "retrieve", use: "Read installed base, licence or usage data through a Copilot connector (capabilities: GraphConnectors, strategy: copilot). If no connector exists, ask the user what the customer owns.", example: "Contoso subscriptions and assets with quantities and renewal dates" },
         { tool: "ask", use: "Find similar customers who expanded and what triggered it.", example: "Which retail customers added the analytics module last year and why?" },
       ],
       steps: [
@@ -363,13 +394,13 @@ export default {
         "Collect voiced needs and signals with Work IQ, each with a source.",
         "Match signals to products. Score each opportunity on fit, timing, value and access to a buyer.",
         "Find a comparable customer story for the top opportunities.",
-        "Draft a play for each top opportunity: buyer, message, proof point, next step and owner.",
+        "Write a play for each top opportunity: buyer, message, proof point, next step and owner.",
       ],
       output: [
         "Top three expansion opportunities and the reason for each.",
         "Whitespace table: product, owned, signal, source, fit, timing, estimated value.",
         "Plays with buyer, message, proof point and next step.",
-        "Draft outreach for review (unsent).",
+        "Outreach text for the user to review and send.",
       ],
       guardrails: ["Mark estimated values as estimates and show how they were calculated."],
       examples: [
@@ -385,7 +416,8 @@ export default {
       title: "Customer onboarding handover",
       summary: "Hands a newly won customer from sales to delivery with everything promised, everyone involved and a first-90-days plan.",
       description:
-        "Prepares the sales-to-delivery handover and onboarding plan for a newly won customer. Uses Work IQ to collect what was sold and promised, success criteria, stakeholders, technical details and open risks from the deal's email, meetings, Teams and files in Microsoft 365. Use when a seller or customer success manager asks for an onboarding plan, a handover document, a kickoff agenda, a first-90-days plan or what was promised to a new customer.",
+        "For sellers and customer success managers. Prepares the sales-to-delivery handover and onboarding plan for a newly won customer. Uses Work IQ to collect what was sold and promised, success criteria, stakeholders, technical details and open risks from the deal's email, meetings, Teams and files in Microsoft 365. Use when a seller or customer success manager asks for an onboarding plan, a handover document, a kickoff agenda, a first-90-days plan or what was promised to a new customer.",
+      notFor: "Handing over an open support case between service agents; use `case-escalation-handoff` (Work IQ Service).",
       inputs: [
         "Customer and the deal that closed.",
         "Signed order form or contract, if the user has it. Work IQ can find it.",
@@ -394,11 +426,12 @@ export default {
       workiqValue:
         "Onboarding fails when promises made during the sale are lost at handover. Work IQ finds every commitment, success criterion and stakeholder from the sales cycle, so delivery starts with the full story.",
       workiq: [
-        { tool: "retrieve", use: "Find the signed order form, SOW, proposal and solution design.", example: "Contoso signed order form and statement of work" },
+        { tool: "retrieve", use: "Find the signed order form, SOW, proposal and solution design (capabilities: OneDriveAndSharePoint).", example: "Contoso signed order form and statement of work" },
+        { tool: "ask", use: "Read scope, terms, dates and success criteria from the signed documents by passing their links in fileUrls.", example: "List scope, dates, success criteria and special terms. fileUrls: [link to Contoso SOW]" },
         { tool: "ask", use: "Find commitments, success criteria and special terms promised during the sale.", example: "What did we promise Contoso during the sales cycle about timelines, features or support?" },
         { tool: "ask", use: "Identify customer stakeholders and their roles in the rollout.", example: "Who at Contoso is responsible for the rollout, IT and security?" },
-        { tool: "call_function", use: "Find kickoff slots across internal and customer attendees.", example: "Free/busy for the delivery lead and account team in the next two weeks" },
-        { tool: "create_entity", use: "Optionally create a draft kickoff meeting or handover document, only after approval.", example: "Create a draft 'Contoso kickoff' meeting invite", approval: true },
+        { tool: "call_function", use: "Find kickoff slots for the internal team.", example: "/me/calendar/getSchedule for the delivery lead and account team, 2026-12-07T08:00:00-08:00 to 2026-12-18T18:00:00-08:00" },
+        { tool: "create_entity", use: "Optionally hold the chosen kickoff slot as a private calendar event without attendees, only after approval. No one else is notified.", example: "/me/events: subject 'Hold: Contoso kickoff', start 2027-01-12T09:00:00-08:00, end 2027-01-12T10:00:00-08:00, no attendees", approval: true, effect: "creates-private-item" },
       ],
       steps: [
         "Confirm the customer, deal and receiving team.",
@@ -406,22 +439,24 @@ export default {
         "Collect every commitment and expectation set during the sale, with who made it and when.",
         "List stakeholders on both sides and their roles.",
         "Flag risks: promises outside the contract, technical blockers, unhappy stakeholders.",
-        "Draft the handover document, kickoff agenda and first-90-days plan. Offer to create a draft invite only after approval.",
+        "Write the handover document in Markdown, plus the kickoff agenda and first-90-days plan. The user can paste it into Word or Loop.",
+        "Propose kickoff slots and give the user the meeting text and attendee list to send from Outlook.",
+        "Offer a private hold. Ask: 'Add a private hold for the Contoso kickoff on 12 January at 9:00? Only you will see it; no one is invited.' Create it only after a yes.",
       ],
       output: [
-        "Handover summary: what was sold, why the customer bought and what success looks like.",
+        "Handover document in Markdown: what was sold, why the customer bought and what success looks like.",
         "Commitments register: commitment, made by, date, in contract (yes or no), source.",
         "Stakeholder list for both sides.",
         "Risks and open items.",
-        "Kickoff agenda and first-90-days plan.",
+        "Kickoff agenda, proposed slots and meeting text, and the first-90-days plan.",
       ],
       guardrails: ["Flag any commitment that is not in the contract for the account owner and delivery lead to resolve before kickoff."],
       examples: [
         "Build the handover for Contoso so delivery can kick off next week.",
         "What did we promise Northwind during the sale that isn't in the SOW?",
-        "Draft a kickoff agenda and 90-day plan for Fabrikam.",
+        "Write a kickoff agenda and 90-day plan for Fabrikam.",
       ],
-      related: ["qbr-renewal-review", "sales-meeting-follow-up"],
+      related: ["qbr-renewal-review", "sales-meeting-follow-up", "mutual-action-plan"],
     },
     {
       name: "value-case-approval",
@@ -429,7 +464,8 @@ export default {
       title: "Value case and deal approval",
       summary: "Builds a quantified value case for the customer and the internal deal approval pack, with every assumption sourced.",
       description:
-        "Builds a business value case or ROI model for a customer and prepares the internal deal approval request for discounts, non-standard terms or investment. Uses Work IQ to find the customer's own numbers and goals from meetings and email, comparable value cases, pricing policy and approval rules in Microsoft 365. Use when a seller asks for an ROI or business case, a value case, discount approval, deal desk submission or justification for non-standard terms.",
+        "For account executives and solution specialists. Builds a business value case or ROI model for a customer from the customer's own numbers, and the approval justification that rests on it. Uses Work IQ to find the customer's figures and goals from meetings and email, comparable value cases, pricing policy and approval rules in Microsoft 365. Use when a seller asks for an ROI or business case, a value case, payback or NPV for a customer, or a value-based justification for a discount or non-standard terms.",
+      notFor: "A pricing, terms and approvals brief for the deal desk without a value model; use `deal-desk-brief`. Invoice or billing exceptions after signature; use `quote-to-cash` (Work IQ Finance).",
       inputs: [
         "Customer, opportunity, products and proposed price.",
         "Customer baseline figures (costs, volumes, time spent), if known. Work IQ can find what the customer shared.",
@@ -439,8 +475,8 @@ export default {
         "Value cases are credible when they use the customer's own numbers. Work IQ finds the baselines the customer shared in workshops and emails, plus the pricing policy and past approvals for similar deals, so both the customer and the deal desk can trust the case.",
       workiq: [
         { tool: "ask", use: "Find baseline figures, goals and pains the customer has quantified.", example: "What numbers has Contoso shared about their current inventory costs and stock-outs?" },
-        { tool: "retrieve", use: "Find value case templates, benchmarks and comparable business cases.", example: "Retail analytics ROI model template and value cases from similar customers" },
-        { tool: "retrieve", use: "Find the pricing and discount policy and the approval matrix.", example: "FY27 discount approval matrix and deal desk guidelines" },
+        { tool: "retrieve", use: "Find value case templates, benchmarks and comparable business cases (capabilities: OneDriveAndSharePoint).", example: "Retail analytics ROI model template and value cases from similar customers" },
+        { tool: "retrieve", use: "Find the pricing and discount policy and the approval matrix (capabilities: OneDriveAndSharePoint).", example: "FY27 discount approval matrix and deal desk guidelines" },
         { tool: "ask", use: "Find precedents: similar discounts or terms approved before.", example: "Have we approved 25% discounts on three-year retail deals this year?" },
       ],
       steps: [
@@ -449,14 +485,14 @@ export default {
         "Build the value model: benefits, costs, payback, ROI and NPV, showing each formula and assumption.",
         "Run a conservative and an expected case.",
         "Check the requested terms against policy and identify the approver from the approval matrix.",
-        "Draft the customer-facing value summary and the internal approval request with precedents.",
+        "Write the customer-facing value summary and the internal approval request with precedents.",
       ],
       output: [
         "Value headline: payback, ROI and the three biggest benefits.",
         "Assumptions table: assumption, value, source (customer, benchmark or estimate).",
         "Value model with conservative and expected cases.",
         "Approval request: terms requested, policy limit, approver, justification, precedents.",
-        "Customer-facing value summary draft.",
+        "Customer-facing value summary.",
       ],
       guardrails: [
         "Never present an estimate as a customer-confirmed figure. Label the source of every number.",
@@ -464,17 +500,18 @@ export default {
       ],
       examples: [
         "Build an ROI case for Contoso using the numbers they gave us in the workshop.",
-        "Prepare the deal desk request for a 22% discount on the Northwind renewal.",
-        "Is a 60-day payment term within policy, and who needs to approve it?",
+        "Justify a 22% discount on the Northwind renewal with the value it delivers.",
+        "What payback can we show Fabrikam for the three-year deal?",
       ],
-      related: ["customer-ready-pitch", "proposal-pursuit-plan", "rfp-compliance-matrix"],
+      related: ["customer-ready-pitch", "proposal-pursuit-plan", "rfp-compliance-matrix", "deal-desk-brief"],
     },
     {
       name: "customer-call-prep",
       title: "Customer call prep",
       summary: "Briefs a seller before a customer meeting: attendees, history, open items, goals for the call and questions to ask.",
       description:
-        "Prepares a pre-call brief for an upcoming customer meeting. Uses Work IQ to read the calendar event, attendees, recent emails and Teams threads, past meeting notes, open commitments and shared files in Microsoft 365. Use when a seller asks to prep for a call, get ready for a customer meeting, brief them on attendees, find what is open with a customer or plan questions for a discovery or executive meeting.",
+        "For account executives and sellers. Prepares a pre-call brief for an upcoming customer meeting. Uses Work IQ to read the calendar event, attendees, recent emails and Teams threads, past meeting notes, open commitments, shared files and connected CRM data in Microsoft 365. Use when a seller asks to prep for a call, get ready for a customer meeting, brief them on attendees, find what is open with a customer or plan questions for a discovery or executive meeting.",
+      notFor: "An executive's internal one-on-ones; use `exec-one-on-one-prep` (Work IQ Executives). Press or analyst briefings; use `press-and-analyst-briefing-prep` (Work IQ Marketing).",
       inputs: [
         "The meeting: name, time or customer. Default: the next customer meeting on the user's calendar.",
         "Goal for the meeting, if the user has one.",
@@ -482,15 +519,19 @@ export default {
       workiqValue:
         "Everything a seller needs before a call is already in Microsoft 365: the invite, who is coming, what was said last time and what we still owe them. Work IQ pulls it into one page in seconds.",
       workiq: [
-        { tool: "fetch", use: "Read the meeting invite, attendees and agenda.", example: "/me/events/{id}" },
+        { tool: "fetch", use: "Find the next customer meeting when the user does not name one. Pass query with the task's intent.", example: "/me/calendarView?startDateTime=2026-12-02T15:00:00-08:00&endDateTime=2026-12-09T23:59:59-08:00&$top=100&$select=subject,start,attendees" },
+        { tool: "fetch", use: "Read the meeting invite, attendees and agenda. Pass query with the task's intent.", example: "/me/events/{id}" },
         { tool: "ask", use: "Summarise recent interactions and open items with this customer.", example: "Summarise my last three interactions with Contoso and anything we still owe them." },
         { tool: "ask", use: "Brief on each attendee: role, past interactions and stated interests.", example: "Who is Jane Doe at Contoso and what has she raised with us before?" },
-        { tool: "retrieve", use: "Find files shared for or since the last meeting.", example: "Documents attached to or shared after the last Contoso meeting" },
+        { tool: "retrieve", use: "Find files shared for or since the last meeting (capabilities: OneDriveAndSharePoint, Email).", example: "Documents attached to or shared after the last Contoso meeting" },
+        { tool: "retrieve", use: "Read open opportunity and support case data through a Copilot connector (capabilities: GraphConnectors, strategy: copilot). If no connector exists, say so.", example: "Contoso open opportunities and open support cases" },
       ],
       steps: [
-        "Identify the meeting and read the invite and attendee list.",
+        "Identify the meeting. If none is named, list the next 7 days of events with $top=100 and pick the next one with external attendees; say if the list was full.",
+        "Read the invite and attendee list.",
         "Brief each external attendee and note which colleagues know them.",
         "Summarise the history: last meetings, decisions, open questions and commitments with due dates.",
+        "Add open deals and support cases if a connector returns them.",
         "Note recent signals: escalations, new projects, news the account team shared.",
         "Propose call goals, an agenda, questions to ask and likely objections.",
       ],
@@ -498,7 +539,7 @@ export default {
         "Meeting at a glance: time, attendees, purpose.",
         "Attendee briefs.",
         "History and open commitments.",
-        "Recent signals.",
+        "Recent signals, open deals and cases.",
         "Goals, agenda, questions to ask and objections to expect.",
       ],
       examples: [
@@ -513,31 +554,35 @@ export default {
       title: "Sales meeting follow-up",
       summary: "Turns a customer meeting into a recap, action list, follow-up email draft and suggested CRM notes.",
       description:
-        "Creates the follow-up after a customer meeting: a recap of what was discussed, decisions, actions with owners and dates, a draft follow-up email to the customer and suggested CRM notes and next steps. Uses Work IQ to read the meeting recap, transcript or notes, chat and related emails in Microsoft 365. Use when a seller asks to follow up a call, write a meeting recap, draft a thank-you or next-steps email, or capture CRM notes from a meeting.",
+        "For account executives and sellers after a customer meeting. Creates the follow-up: a recap of what was discussed, decisions, actions with owners and dates, a follow-up email to the customer saved to Drafts on approval, and suggested CRM notes and next steps. Uses Work IQ to read the meeting recap, transcript or notes, chat and related emails in Microsoft 365. Use when a seller asks to follow up a customer call, write a meeting recap, draft a thank-you or next-steps email, or capture CRM notes from a meeting.",
+      notFor: "An executive's internal or leadership meetings; use `exec-meeting-debrief` (Work IQ Executives). Webinar attendee follow-up; use `webinar-follow-up` (Work IQ Marketing).",
       inputs: [
         "The meeting. Default: the user's most recent customer meeting.",
         "Tone and anything to add or leave out of the customer email.",
+        "Whether to reply on an existing email thread with the customer or start a new email.",
       ],
       workiqValue:
         "Work IQ reads the actual meeting recap, transcript and chat, so actions and decisions are captured as they were said, with owners, instead of from memory.",
       workiq: [
         { tool: "ask", use: "Summarise the meeting: decisions, actions, owners, dates, concerns raised.", example: "Summarise today's Contoso meeting with decisions and action items, citing the recap or transcript." },
-        { tool: "fetch", use: "Read the event for attendees and any linked notes.", example: "/me/events/{id}" },
-        { tool: "retrieve", use: "Find files presented or shared in the meeting.", example: "Deck presented in the Contoso architecture review" },
-        { tool: "create_entity", use: "Create a draft follow-up email in the user's Drafts folder, only after approval.", example: "Draft email to Contoso attendees: 'Next steps from today's session'", approval: true },
+        { tool: "fetch", use: "Read the event for participants and any linked notes. Pass query with the task's intent.", example: "/me/events/{id}" },
+        { tool: "retrieve", use: "Find files presented or shared in the meeting (capabilities: OneDriveAndSharePoint, TeamsMessages).", example: "Deck presented in the Contoso architecture review" },
+        { tool: "do_action", use: "When following up on an existing thread, save a reply draft to the user's Drafts folder, only after approval. Nothing is sent.", example: "/me/messages/{id}/createReply with the follow-up text as comment", approval: true, effect: "saves-mail-draft" },
+        { tool: "create_entity", use: "When there is no thread, save a new email draft to the user's Drafts folder, only after approval. Nothing is sent.", example: "/me/messages: subject 'Next steps from today's session', toRecipients the customer participants, body the follow-up text", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
         "Identify the meeting and confirm a recap, transcript or notes exist. If not, ask the user for notes.",
         "Extract decisions, actions with owner and date, questions and concerns.",
         "Separate customer actions from our actions.",
-        "Draft the customer follow-up email: thanks, summary, agreed next steps, open questions.",
-        "Draft CRM notes and suggested next step and date for the user to enter.",
-        "Offer to save the email as a draft. Create it only after approval; never send.",
+        "Write the customer follow-up email: thanks, summary, agreed next steps, open questions.",
+        "Write CRM notes and suggested next step and date for the user to enter.",
+        "Find the latest email thread with the customer about this meeting. If one exists, offer a reply draft on it; otherwise offer a new draft.",
+        "Ask: 'Save this follow-up to your Drafts folder, addressed to Jane Doe and Raj Patel? Nothing is sent.' Save it only after a yes; never send.",
       ],
       output: [
         "Meeting recap.",
         "Action table: action, owner, side (customer or us), due date, source.",
-        "Draft customer email.",
+        "Customer email text, and where it was saved if approved.",
         "Suggested CRM notes and next step (for the user to enter).",
       ],
       guardrails: [
@@ -549,14 +594,15 @@ export default {
         "Draft a next-steps email to Northwind after today's demo.",
         "Give me CRM notes and actions from the Fabrikam meeting.",
       ],
-      related: ["customer-call-prep", "sales-customer-onboarding", "pipeline-risk-review"],
+      related: ["customer-call-prep", "sales-customer-onboarding", "pipeline-risk-review", "mutual-action-plan"],
     },
     {
       name: "deal-win-loss-review",
       title: "Deal win/loss review",
       summary: "Explains why a deal was won or lost from the evidence, and finds patterns across many deals.",
       description:
-        "Runs a win/loss review for one closed deal or a set of deals. Uses Work IQ to rebuild the deal timeline from Microsoft 365 email, meetings, Teams and files: customer feedback, competitor mentions, pricing discussions, stakeholder changes and decision reasons. Use when a seller or sales leader asks why a deal was lost or won, for a post-mortem, a win/loss analysis, competitive loss patterns or lessons for the next pursuit.",
+        "For sellers, sales managers and sales leaders. Runs a win/loss review for one closed deal or a set of deals. Uses Work IQ to rebuild the deal timeline from Microsoft 365 email, meetings, Teams and files: customer feedback, competitor mentions, pricing discussions, stakeholder changes and decision reasons, plus closed opportunity data from CRM. Use when a seller or sales leader asks why a deal was lost or won, for a post-mortem, a win/loss analysis, competitive loss patterns or lessons for the next pursuit.",
+      notFor: "Planning the marketing response to a competitor launch or campaign; use `marketing-competitive-response` (Work IQ Marketing).",
       inputs: [
         "Deal or list of deals, with outcome (won, lost, no decision).",
         "Period, if reviewing patterns across many deals.",
@@ -566,8 +612,8 @@ export default {
       workiq: [
         { tool: "ask", use: "Rebuild the deal timeline and find the customer's stated decision reasons.", example: "Timeline of the Northwind deal and what they said about why they chose another vendor" },
         { tool: "ask", use: "Find competitor mentions, pricing pushback and stakeholder changes.", example: "Mentions of competitors and price objections in the Northwind deal" },
-        { tool: "retrieve", use: "Find the proposal, final pricing and any debrief notes.", example: "Northwind final proposal and loss debrief notes" },
-        { tool: "discover", use: "Find closed opportunity data through Copilot connectors for pattern analysis.", example: "Connected sources for closed opportunities" },
+        { tool: "retrieve", use: "Find the proposal, final pricing and any debrief notes (capabilities: OneDriveAndSharePoint).", example: "Northwind final proposal and loss debrief notes" },
+        { tool: "retrieve", use: "Read closed opportunity data for pattern analysis through a Copilot connector (capabilities: GraphConnectors, strategy: copilot). If no connector exists, ask for an export.", example: "Opportunities closed lost 2026-07-01T00:00:00-07:00 to 2026-09-30T23:59:59-07:00 with competitor and loss reason" },
       ],
       steps: [
         "Confirm the deals and outcomes.",
@@ -591,6 +637,107 @@ export default {
         "What did we do right on the Contoso win that we should repeat?",
       ],
       related: ["pipeline-risk-review", "proposal-pursuit-plan"],
+    },
+    {
+      name: "mutual-action-plan",
+      title: "Mutual action plan",
+      summary: "Builds a joint close plan with the customer: milestones, owners on both sides and dates, drawn from what was agreed in meetings and mail.",
+      description:
+        "For account executives and sales managers closing a deal. Builds a mutual action plan (joint close plan or customer success plan to signature) with milestones, owners on both sides and dates. Uses Work IQ to find what was already agreed in customer meetings, emails and Teams, the customer's procurement, legal and security steps, scheduled meetings and the CRM close date in Microsoft 365. Use when a seller asks for a mutual action plan, MAP, joint close plan, path to signature, timeline to close, or to check whether a close date is realistic.",
+      notFor: "Planning a whole proposal or tender pursuit; use `proposal-pursuit-plan`. Post-sale onboarding; use `sales-customer-onboarding`.",
+      inputs: [
+        "Customer and opportunity.",
+        "Target signature date and go-live date, if known. Work IQ can read the CRM close date.",
+        "Whether the plan is for sharing with the customer or internal only. Default: both versions.",
+      ],
+      workiqValue:
+        "Close plans fail on steps nobody wrote down: a security review, a procurement form, a board date. Work IQ finds the dates and owners already agreed in meetings and mail, so the plan reflects real commitments and shows where the timeline is too tight.",
+      workiq: [
+        { tool: "ask", use: "Find milestones, dates, owners and next steps already agreed with the customer.", example: "What next steps, dates and owners have we agreed with Contoso on the data platform deal? Cite meetings and emails." },
+        { tool: "ask", use: "Find the customer's buying process: procurement, legal, security review and approval steps, with lead times.", example: "What has Contoso said about their procurement, security review and legal approval process and how long each takes?" },
+        { tool: "fetch", use: "List scheduled meetings with the customer up to the target date. Pass query with the task's intent.", example: "/me/calendarView?startDateTime=2026-12-02T15:00:00-08:00&endDateTime=2027-01-31T23:59:59-08:00&$top=100&$select=subject,start,attendees" },
+        { tool: "retrieve", use: "Read the opportunity close date and stage through a Copilot connector (capabilities: GraphConnectors, strategy: copilot). If no connector exists, ask the user.", example: "Contoso data platform opportunity close date, stage and next step" },
+        { tool: "retrieve", use: "Find any existing close plan, order form or security questionnaire (capabilities: OneDriveAndSharePoint, Email).", example: "Contoso mutual action plan, order form and security questionnaire" },
+        { tool: "create_entity", use: "Optionally save the customer-facing plan as an email draft to the champion in the user's Drafts folder, only after approval. Nothing is sent.", example: "/me/messages: subject 'Contoso and Fabrikam joint plan to go-live', toRecipients the customer champion, body the plan table", approval: true, effect: "saves-mail-draft" },
+      ],
+      steps: [
+        "Confirm the opportunity, target signature date and go-live date.",
+        "Collect agreed milestones and next steps with owner, date and source.",
+        "Add the customer's buying steps: technical validation, security review, legal, procurement, budget approval, signature.",
+        "List scheduled meetings to the target date with $top=100. If the list is full, split the range and say what was not covered.",
+        "Work backwards from signature. Give every milestone an owner on each side, a date and a status: done, agreed, proposed or missing.",
+        "Flag risks: milestones with no owner or date, lead times that do not fit, steps with no customer confirmation, a CRM close date the plan cannot meet.",
+        "Write a customer-facing plan without internal notes, and an internal version with risks and confidence.",
+        "Offer to save the customer version as a draft. Ask: 'Save this plan to your Drafts folder, addressed to Jane Doe? Nothing is sent.' Save it only after a yes.",
+      ],
+      output: [
+        "Bottom line: whether the target date is realistic and the critical path.",
+        "Mutual action plan table: milestone, customer owner, our owner, date, status, source.",
+        "Risks and missing steps, with the action to close each.",
+        "Customer-facing version ready to share.",
+        "Internal notes: confidence, assumptions and suggested CRM close date (for the user to enter).",
+      ],
+      guardrails: [
+        "Mark milestones the customer has not confirmed as proposed. Do not present them as agreed.",
+        "Keep internal deal strategy, pricing and risk notes out of the customer-facing version.",
+        "Do not change the CRM close date. Suggest it for the seller to update.",
+      ],
+      examples: [
+        "Build a mutual action plan to get Contoso signed by 31 January.",
+        "Is the Northwind close date realistic given their security review?",
+        "Turn what we agreed with Fabrikam into a joint close plan I can share.",
+      ],
+      related: ["pipeline-risk-review", "buying-committee-map", "sales-meeting-follow-up", "deal-desk-brief"],
+    },
+    {
+      name: "deal-desk-brief",
+      title: "Deal desk brief",
+      summary: "Prepares the deal desk or approval brief: pricing, terms against standard, the customer's discount history and the approvals needed.",
+      description:
+        "For account executives, sales managers and deal desk analysts. Prepares a deal desk or deal approval brief for one opportunity: proposed pricing and discount, terms compared with standard, the customer's discount and approval history, precedents for similar deals and the approvals needed with approvers. Uses Work IQ to read the quote, pricing policy, approval matrix, past approvals in mail and Teams and connected CRM or CPQ data in Microsoft 365. Use when a seller asks for a deal desk brief, a discount approval request, a pricing exception, non-standard terms review or who needs to approve a deal.",
+      notFor: "A customer ROI or value model; use `value-case-approval`. Invoice, billing or collection issues after signature; use `quote-to-cash` (Work IQ Finance). Contract clause review; use `contract-playbook-review` (Work IQ Legal).",
+      inputs: [
+        "Customer, opportunity and the quote or proposed price.",
+        "Non-standard terms requested: discount, payment terms, term length, caps, free services, other.",
+        "Deadline for the approval, if any.",
+      ],
+      workiqValue:
+        "Deal desks ask the same questions every time: what is the discount, what did this customer get before, has this been approved for anyone else, who signs off. The answers sit in old approval emails, pricing files and CRM. Work IQ gathers them so the request goes in complete and gets a fast answer.",
+      workiq: [
+        { tool: "retrieve", use: "Read the quote, opportunity and past deals for the customer through a Copilot connector (capabilities: GraphConnectors, strategy: copilot). If no connector exists, ask for the quote.", example: "Contoso quotes and opportunities with list price, discount, term and status" },
+        { tool: "ask", use: "Read the quote or pricing workbook the user names by passing its link in fileUrls.", example: "List each line with list price, discount and net price, and every non-standard term. fileUrls: [link to Contoso FY27 quote workbook]" },
+        { tool: "retrieve", use: "Find the pricing and discount policy, standard terms and the approval matrix (capabilities: OneDriveAndSharePoint).", example: "FY27 discount policy, standard payment terms and deal approval matrix" },
+        { tool: "ask", use: "Find this customer's discount and approval history from mail and Teams.", example: "What discounts and special terms have we approved for Contoso before, who approved them and when?" },
+        { tool: "ask", use: "Find precedents for similar terms on comparable deals.", example: "Approved deals this year with over 20% discount or 60-day payment terms in retail" },
+      ],
+      steps: [
+        "Confirm the deal, the quote and every term that differs from standard.",
+        "Build the price waterfall: list price, each discount, net price and effective discount, with sources.",
+        "Compare each term with policy and standard terms. Mark it within policy, needs approval or not allowed.",
+        "Collect the customer's discount and approval history, with approver and date.",
+        "Find two or three precedents for similar terms. Say when there are none.",
+        "Identify every approver from the approval matrix and the order of approval.",
+        "Write the brief: request, business justification, risks, give-gets offered and a fallback position.",
+      ],
+      output: [
+        "Bottom line: what is being asked, the effective discount and who must approve.",
+        "Price waterfall: line, list price, discount, net price, source.",
+        "Terms table: term, standard, requested, policy status, approver.",
+        "Discount and approval history for the customer.",
+        "Precedents with sources.",
+        "Approval brief text ready to submit, with justification, give-gets and fallback.",
+      ],
+      guardrails: [
+        "Do not tell the customer any price or term is approved until approval is confirmed in writing.",
+        "Label figures from CRM, the quote and estimates separately. Do not mix them.",
+        "Flag legal terms, such as liability caps and indemnities, for Legal review.",
+      ],
+      examples: [
+        "Prepare the deal desk brief for the Contoso three-year renewal at 22% off.",
+        "Who needs to approve 60-day payment terms on the Northwind deal?",
+        "What discounts has Fabrikam had before and how does this quote compare?",
+      ],
+      related: ["value-case-approval", "qbr-renewal-review", "mutual-action-plan"],
     },
   ],
 };

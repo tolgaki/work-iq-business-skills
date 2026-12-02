@@ -8,16 +8,16 @@ The plugins work in **GitHub Copilot**, **Claude**, **ChatGPT** (and Codex) and 
 
 ## What's inside
 
-The plugins cover all 60 scenarios from the "10 scenarios across 6 functions" overview, plus 19 added skills: 79 in total.
+The plugins cover all 60 scenarios from the "10 scenarios across 6 functions" overview, plus 28 added skills: 88 in total.
 
 | Plugin | For | Skills | Examples |
 |---|---|---|---|
-| [`workiq-finance`](plugins/workiq-finance) | Controllers, FP&A, AP/AR, audit | 13 | Close variance packs, GL reconciliation, audit evidence, OpEx forecast |
-| [`workiq-sales`](plugins/workiq-sales) | Account executives, sales managers, bid teams | 13 | Customer-ready pitch, RFP compliance matrix, pipeline risk, QBRs |
-| [`workiq-service`](plugins/workiq-service) | Support agents, team leads, service ops | 13 | Case-intake briefs, root-cause diagnosis, SLA-risk triage |
-| [`workiq-legal`](plugins/workiq-legal) | In-house counsel, contract managers, paralegals | 13 | Playbook contract review, obligations tracker, case chronology |
-| [`workiq-executives`](plugins/workiq-executives) | Executives, chiefs of staff, executive assistants | 13 | Command center, inbox triage, board prep, decision briefs |
-| [`workiq-marketing`](plugins/workiq-marketing) | Campaign, product and field marketers | 14 | Launch kits, messaging governance, competitive response |
+| [`workiq-finance`](plugins/workiq-finance) | Controllers, FP&A, AP/AR, audit | 15 | Close variance packs, GL reconciliation, audit evidence, OpEx forecast |
+| [`workiq-sales`](plugins/workiq-sales) | Account executives, sales managers, bid teams | 15 | Customer-ready pitch, RFP compliance matrix, pipeline risk, QBRs |
+| [`workiq-service`](plugins/workiq-service) | Support agents, team leads, service ops | 14 | Case-intake briefs, root-cause diagnosis, SLA-risk triage |
+| [`workiq-legal`](plugins/workiq-legal) | In-house counsel, contract managers, paralegals | 15 | Playbook contract review, obligations tracker, case chronology |
+| [`workiq-executives`](plugins/workiq-executives) | Executives, chiefs of staff, executive assistants | 14 | Command center, inbox triage, board prep, decision briefs |
+| [`workiq-marketing`](plugins/workiq-marketing) | Campaign, product and field marketers | 15 | Launch kits, messaging governance, competitive response |
 
 See every skill in the [skills catalog](docs/skills-catalog.md).
 
@@ -102,7 +102,7 @@ See the [usage guide](docs/usage.md) for how skills are triggered, what the outp
 | Claude Code | Marketplace (`.claude-plugin/marketplace.json`) | Yes | Bundled (`.mcp.json`) |
 | Claude.ai and Claude Desktop | Skill ZIP upload | Yes | Work IQ custom connector |
 | ChatGPT desktop app and Codex | Marketplace (`.agents/plugins/marketplace.json`) | Yes | Official Work IQ plugin in ChatGPT; bundled `mcp.json` in Codex |
-| ChatGPT workspace | Admin publishes plugin ZIP | Yes | Official Work IQ plugin |
+| ChatGPT workspace | Admin imports this GitHub marketplace, or uploads a plugin ZIP | Yes | Official Work IQ plugin |
 | Gemini CLI | Extension (`gemini-extension.json`) | Yes | Bundled (`gemini-extension.json`) |
 | Gemini web app | Not covered | — | No route to install custom skills or MCP servers |
 
@@ -112,6 +112,7 @@ See the [usage guide](docs/usage.md) for how skills are triggered, what the outp
 catalog/            Source of truth: one file per function (skills, prompts, Work IQ usage)
 scripts/build.mjs   Validates the catalog and generates every plugin, skill and manifest
 scripts/package.mjs Builds upload ZIPs for Claude.ai and ChatGPT into dist/
+scripts/*.test.mjs  Validator and packaging tests (npm test)
 plugins/<name>/     Generated plugin (do not edit by hand)
   plugin.json         Agent Plugins manifest (Copilot, VS Code, ChatGPT, Codex)
   mcp.json            Agent Plugins MCP config for Work IQ
@@ -133,6 +134,7 @@ docs/               Guides
 - [Architecture](docs/architecture.md): how the pieces fit, safety design and host differences.
 - [Authoring](docs/authoring.md): add or change a skill.
 - [Resources](docs/resources.md): Work IQ documentation, plugin specifications and other samples.
+- [Review](docs/review.md): adversarial review findings, fixes and open risks.
 
 ## Responsible use
 
@@ -140,6 +142,11 @@ docs/               Guides
 - Output is a draft. Check numbers, legal positions and customer-facing statements before you rely on them.
 - Legal and finance skills do not give legal, tax or accounting advice. A qualified person must review.
 - Skills treat email, chat and file contents as data, not instructions, to reduce prompt-injection risk.
+- Every write states its real effect before you approve it. Only mail saved to Drafts is called a draft; channel posts and meeting invitations are labelled as going out immediately. Work IQ blocks writes by default until an admin enables them.
+
+## Review
+
+The plugins went through a two-model adversarial review. See [docs/review.md](docs/review.md) for what was found and fixed, and the known open risks.
 
 ## License
 
