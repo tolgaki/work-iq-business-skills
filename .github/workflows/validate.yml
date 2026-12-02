@@ -1,0 +1,22 @@
+name: Validate plugins
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate catalog and check generated files are current
+        run: node scripts/build.mjs --check
+      - name: Package for Claude.ai and ChatGPT uploads
+        run: node scripts/package.mjs

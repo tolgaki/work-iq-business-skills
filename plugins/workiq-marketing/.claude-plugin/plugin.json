@@ -1,0 +1,24 @@
+{
+  "name": "workiq-marketing",
+  "version": "1.0.0",
+  "description": "Marketing skills for product marketers, campaign and content teams, brand, events, communications and marketing operations. Drafts campaign assets and launch kits, governs messaging, audits content drift, runs campaign and event command centres, synthesises customer signals, shapes competitive responses and writes post-launch readouts, grounded in Microsoft 365 email, meetings, Teams, files and connected marketing data through Work IQ.",
+  "author": {
+    "name": "Work IQ Cases contributors",
+    "url": "https://github.com/tolgaki/work-iq-cases"
+  },
+  "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-marketing",
+  "repository": "https://github.com/tolgaki/work-iq-cases",
+  "license": "MIT",
+  "keywords": [
+    "work-iq",
+    "microsoft-365",
+    "marketing",
+    "marketing",
+    "campaigns",
+    "product-launch",
+    "messaging",
+    "content",
+    "events",
+    "competitive"
+  ]
+}

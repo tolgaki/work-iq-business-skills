@@ -1,0 +1,23 @@
+{
+  "name": "workiq-executives",
+  "version": "1.0.0",
+  "description": "Executive skills for leaders, chiefs of staff and executive assistants. Builds daily command-center views, inbox triage, board packs, leadership and weekly briefs, decision briefs, memos and decks, out-of-office handoffs and commitment tracking, grounded in Microsoft 365 email, calendar, meetings, Teams and files through Work IQ.",
+  "author": {
+    "name": "Work IQ Cases contributors",
+    "url": "https://github.com/tolgaki/work-iq-cases"
+  },
+  "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-executives",
+  "repository": "https://github.com/tolgaki/work-iq-cases",
+  "license": "MIT",
+  "keywords": [
+    "work-iq",
+    "microsoft-365",
+    "executives",
+    "executives",
+    "chief-of-staff",
+    "executive-assistant",
+    "board",
+    "briefing",
+    "leadership"
+  ]
+}

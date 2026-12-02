@@ -1,0 +1,14 @@
+{
+  "name": "work-iq-cases",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Role-based Work IQ plugins for Finance, Sales, Service, Legal, Executives and Marketing.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "package": "node scripts/package.mjs"
+  }
+}

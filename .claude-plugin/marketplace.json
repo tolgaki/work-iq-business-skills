@@ -1,0 +1,61 @@
+{
+  "name": "work-iq-cases",
+  "owner": {
+    "name": "Work IQ Cases contributors",
+    "url": "https://github.com/tolgaki/work-iq-cases"
+  },
+  "metadata": {
+    "description": "Role-based plugins for Finance, Sales, Service, Legal, Executives and Marketing. Each skill is grounded in Microsoft 365 work data through Work IQ.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "workiq-finance",
+      "description": "Finance skills for controllers, FP&A, accounts payable and receivable, and audit teams. Builds close variance packs, reconciliation and audit evidence, forecasts and supplier reviews, grounded in Microsoft 365 email, meetings, Teams and files through Work IQ.",
+      "version": "1.0.0",
+      "source": "./plugins/workiq-finance",
+      "category": "productivity",
+      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-finance"
+    },
+    {
+      "name": "workiq-sales",
+      "description": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays and value cases, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
+      "version": "1.0.0",
+      "source": "./plugins/workiq-sales",
+      "category": "productivity",
+      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-sales"
+    },
+    {
+      "name": "workiq-service",
+      "description": "Customer service skills for support agents, team leads, escalation engineers and service operations managers. Builds case briefs, root-cause analyses, knowledge-cited replies, SLA triage, escalation handoffs, voice-of-customer and operations reviews, grounded in Microsoft 365 email, meetings, Teams, files and connected case systems through Work IQ.",
+      "version": "1.0.0",
+      "source": "./plugins/workiq-service",
+      "category": "productivity",
+      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-service"
+    },
+    {
+      "name": "workiq-legal",
+      "description": "Legal skills for in-house counsel, contract managers, legal operations and litigation teams. Reviews contracts against the playbook, drafts from precedent, extracts key terms, tracks obligations, proposes redlines, verifies final drafts, builds case chronologies and finds regulatory gaps, grounded in Microsoft 365 email, meetings, Teams, Word documents and SharePoint through Work IQ. Every output is a draft for a qualified lawyer to review.",
+      "version": "1.0.0",
+      "source": "./plugins/workiq-legal",
+      "category": "productivity",
+      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-legal"
+    },
+    {
+      "name": "workiq-executives",
+      "description": "Executive skills for leaders, chiefs of staff and executive assistants. Builds daily command-center views, inbox triage, board packs, leadership and weekly briefs, decision briefs, memos and decks, out-of-office handoffs and commitment tracking, grounded in Microsoft 365 email, calendar, meetings, Teams and files through Work IQ.",
+      "version": "1.0.0",
+      "source": "./plugins/workiq-executives",
+      "category": "productivity",
+      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-executives"
+    },
+    {
+      "name": "workiq-marketing",
+      "description": "Marketing skills for product marketers, campaign and content teams, brand, events, communications and marketing operations. Drafts campaign assets and launch kits, governs messaging, audits content drift, runs campaign and event command centres, synthesises customer signals, shapes competitive responses and writes post-launch readouts, grounded in Microsoft 365 email, meetings, Teams, files and connected marketing data through Work IQ.",
+      "version": "1.0.0",
+      "source": "./plugins/workiq-marketing",
+      "category": "productivity",
+      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-marketing"
+    }
+  ]
+}

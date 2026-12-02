@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "workiq-legal",
+  "version": "1.0.0",
+  "description": "Legal skills for in-house counsel, contract managers, legal operations and litigation teams. Reviews contracts against the playbook, drafts from precedent, extracts key terms, tracks obligations, proposes redlines, verifies final drafts, builds case chronologies and finds regulatory gaps, grounded in Microsoft 365 email, meetings, Teams, Word documents and SharePoint through Work IQ. Every output is a draft for a qualified lawyer to review.",
+  "author": {
+    "name": "Work IQ Cases contributors",
+    "url": "https://github.com/tolgaki/work-iq-cases"
+  },
+  "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-legal",
+  "repository": "https://github.com/tolgaki/work-iq-cases",
+  "license": "MIT",
+  "keywords": [
+    "work-iq",
+    "microsoft-365",
+    "legal",
+    "legal",
+    "contracts",
+    "clm",
+    "litigation",
+    "compliance",
+    "privacy"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Work IQ Legal",
+        "shortDescription": "Review, draft, verify and track contracts and matters with the precedent and history already in Microsoft 365.",
+        "longDescription": "Legal skills for in-house counsel, contract managers, legal operations and litigation teams. Reviews contracts against the playbook, drafts from precedent, extracts key terms, tracks obligations, proposes redlines, verifies final drafts, builds case chronologies and finds regulatory gaps, grounded in Microsoft 365 email, meetings, Teams, Word documents and SharePoint through Work IQ. Every output is a draft for a qualified lawyer to review.",
+        "developerName": "Work IQ Cases contributors",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-legal",
+        "defaultPrompt": [
+          "Review the Contoso MSA against our playbook and list every deviation with a fallback position.",
+          "Build a chronology of the Fabrikam dispute from emails, meetings and documents since January.",
+          "List every obligation and notice deadline in our top 20 supplier contracts for the next 90 days."
+        ]
+      }
+    }
+  }
+}

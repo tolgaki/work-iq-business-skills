@@ -1,0 +1,80 @@
+{
+  "name": "work-iq-cases",
+  "interface": {
+    "displayName": "Work IQ Cases"
+  },
+  "plugins": [
+    {
+      "name": "workiq-finance",
+      "source": {
+        "source": "local",
+        "path": "./plugins/workiq-finance"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "workiq-sales",
+      "source": {
+        "source": "local",
+        "path": "./plugins/workiq-sales"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "workiq-service",
+      "source": {
+        "source": "local",
+        "path": "./plugins/workiq-service"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "workiq-legal",
+      "source": {
+        "source": "local",
+        "path": "./plugins/workiq-legal"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "workiq-executives",
+      "source": {
+        "source": "local",
+        "path": "./plugins/workiq-executives"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "workiq-marketing",
+      "source": {
+        "source": "local",
+        "path": "./plugins/workiq-marketing"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
