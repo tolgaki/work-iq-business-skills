@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "workiq-sales",
+  "version": "1.0.0",
+  "description": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays and value cases, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
+  "author": {
+    "name": "Work IQ Cases contributors",
+    "url": "https://github.com/tolgaki/work-iq-cases"
+  },
+  "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-sales",
+  "repository": "https://github.com/tolgaki/work-iq-cases",
+  "license": "MIT",
+  "keywords": [
+    "work-iq",
+    "microsoft-365",
+    "sales",
+    "sales",
+    "pipeline",
+    "rfp",
+    "account-management",
+    "renewal",
+    "crm"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Work IQ Sales",
+        "shortDescription": "Win, grow and keep accounts with the customer context already in your mail, meetings and files.",
+        "longDescription": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays and value cases, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
+        "developerName": "Work IQ Cases contributors",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-sales",
+        "defaultPrompt": [
+          "Prep me for tomorrow's call with Contoso: who's attending, what's open and what they care about.",
+          "Review my pipeline for this quarter and flag the deals at risk.",
+          "Build the RFP compliance matrix for the Fabrikam tender and show the gaps."
+        ]
+      }
+    }
+  }
+}

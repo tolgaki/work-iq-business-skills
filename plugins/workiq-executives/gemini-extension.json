@@ -1,0 +1,16 @@
+{
+  "name": "workiq-executives",
+  "version": "1.0.0",
+  "description": "Executive skills for leaders, chiefs of staff and executive assistants. Builds daily command-center views, inbox triage, board packs, leadership and weekly briefs, decision briefs, memos and decks, out-of-office handoffs and commitment tracking, grounded in Microsoft 365 email, calendar, meetings, Teams and files through Work IQ.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "workiq": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/workiq@latest",
+        "mcp"
+      ]
+    }
+  }
+}

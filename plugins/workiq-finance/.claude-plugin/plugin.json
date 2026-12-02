@@ -1,0 +1,23 @@
+{
+  "name": "workiq-finance",
+  "version": "1.0.0",
+  "description": "Finance skills for controllers, FP&A, accounts payable and receivable, and audit teams. Builds close variance packs, reconciliation and audit evidence, forecasts and supplier reviews, grounded in Microsoft 365 email, meetings, Teams and files through Work IQ.",
+  "author": {
+    "name": "Work IQ Cases contributors",
+    "url": "https://github.com/tolgaki/work-iq-cases"
+  },
+  "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-finance",
+  "repository": "https://github.com/tolgaki/work-iq-cases",
+  "license": "MIT",
+  "keywords": [
+    "work-iq",
+    "microsoft-365",
+    "finance",
+    "finance",
+    "close",
+    "reconciliation",
+    "audit",
+    "fp-and-a",
+    "procurement"
+  ]
+}

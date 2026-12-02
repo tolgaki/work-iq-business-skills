@@ -1,0 +1,16 @@
+{
+  "name": "workiq-service",
+  "version": "1.0.0",
+  "description": "Customer service skills for support agents, team leads, escalation engineers and service operations managers. Builds case briefs, root-cause analyses, knowledge-cited replies, SLA triage, escalation handoffs, voice-of-customer and operations reviews, grounded in Microsoft 365 email, meetings, Teams, files and connected case systems through Work IQ.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "workiq": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/workiq@latest",
+        "mcp"
+      ]
+    }
+  }
+}

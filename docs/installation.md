@@ -1,0 +1,179 @@
+# Installation
+
+This guide covers each supported AI host. Every plugin installs the same way; replace `workiq-finance` with the plugin you want:
+
+`workiq-finance`, `workiq-sales`, `workiq-service`, `workiq-legal`, `workiq-executives`, `workiq-marketing`.
+
+The marketplace name is **`work-iq-cases`**, so plugin identifiers look like `workiq-sales@work-iq-cases`.
+
+- [Prerequisites](#prerequisites)
+- [GitHub Copilot CLI](#github-copilot-cli)
+- [VS Code with GitHub Copilot](#vs-code-with-github-copilot)
+- [Claude Code](#claude-code)
+- [Claude.ai and Claude Desktop](#claudeai-and-claude-desktop)
+- [ChatGPT](#chatgpt)
+- [Codex CLI](#codex-cli)
+- [Gemini CLI](#gemini-cli)
+- [Verify the install](#verify-the-install)
+- [Update and remove](#update-and-remove)
+- [Troubleshooting](#troubleshooting)
+
+## Prerequisites
+
+The skills need **Work IQ**, Microsoft's Model Context Protocol (MCP) server for Microsoft 365. MCP is the standard way AI assistants call external tools. Work IQ lets the assistant read your mail, meetings, Teams messages, files and people data, with your permissions.
+
+You need:
+
+1. **A Microsoft 365 work or school account** in a tenant where Work IQ is enabled. Check licensing and billing requirements in the [Work IQ CLI documentation](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/cli).
+2. **Tenant admin consent** for the Work IQ application. Admins can follow [ADMIN-INSTRUCTIONS.md](https://github.com/microsoft/work-iq/blob/main/ADMIN-INSTRUCTIONS.md) in the Work IQ repository.
+3. **Node.js 18 or later** for local hosts (Copilot CLI, VS Code, Claude Code, Codex, Gemini CLI). The plugins start Work IQ with `npx -y @microsoft/workiq@latest mcp`, which always fetches the current release.
+4. **The AI host itself**, signed in.
+
+Hosted chat apps (Claude.ai, ChatGPT) cannot run local commands. They connect to the hosted Work IQ endpoint, `https://workiq.svc.cloud.microsoft/mcp`, through a connector or plugin instead. Steps are below.
+
+The first time a skill calls Work IQ, a browser window asks you to sign in to Microsoft 365. Complete it and return to the host.
+
+## GitHub Copilot CLI
+
+```shell
+copilot plugin marketplace add tolgaki/work-iq-cases
+copilot plugin install workiq-finance@work-iq-cases
+```
+
+Or inside an interactive session:
+
+```text
+/plugin marketplace add tolgaki/work-iq-cases
+/plugin install workiq-finance@work-iq-cases
+```
+
+Restart the session. The plugin's `mcp.json` registers the `workiq` MCP server, and its skills appear in `/skills`.
+
+To install straight from the repository without the marketplace:
+
+```shell
+copilot plugin install tolgaki/work-iq-cases:plugins/workiq-finance
+```
+
+Reference: [Work IQ quickstart for Copilot CLI](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/github-copilot-cli) and [Copilot CLI plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference).
+
+> You can also install Microsoft's own `workiq@work-iq` plugin. It is not required, because each plugin here already registers Work IQ.
+
+## VS Code with GitHub Copilot
+
+Each plugin uses the portable [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) layout (`plugin.json`, `skills/`, `mcp.json`) that VS Code reads. Add this repository as a plugin source and install the plugin you need. Follow [Using plugins in Visual Studio Code](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/using-plugins) for the current menu path.
+
+## Claude Code
+
+```text
+/plugin marketplace add tolgaki/work-iq-cases
+/plugin install workiq-finance@work-iq-cases
+```
+
+Restart Claude Code. The plugin's `.mcp.json` starts Work IQ. Skills are namespaced by plugin, so you can call one directly, for example `/workiq-finance:close-variance-pack`.
+
+Reference: [Claude Code plugins](https://docs.claude.com/en/docs/claude-code/plugins).
+
+## Claude.ai and Claude Desktop
+
+The Claude apps take skills as uploaded ZIP files and reach Work IQ through a custom connector.
+
+1. **Connect Work IQ.** Your organisation registers an Entra app and adds Work IQ as a custom connector. Follow [Connect and use Work IQ in Claude](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/claude). The connector URL is `https://workiq.svc.cloud.microsoft/mcp`.
+2. **Build the skill ZIPs.**
+
+   ```shell
+   git clone https://github.com/tolgaki/work-iq-cases
+   cd work-iq-cases
+   node scripts/package.mjs
+   ```
+
+   This writes one ZIP per skill to `dist/claude-skills/`.
+3. **Upload.** In Claude, open **Settings > Capabilities > Skills**, choose **Upload skill** and select the ZIPs you want. Code execution must be on for skills to run.
+
+Team and Enterprise owners can provision skills for the whole organisation from the admin settings.
+
+## ChatGPT
+
+ChatGPT reaches Microsoft 365 through Microsoft's official **Work IQ** plugin. These plugins add the skills on top.
+
+1. **Install the Work IQ plugin.** Open **Plugins** in ChatGPT, find **Work IQ**, select **Install plugin** and sign in with your work account. An admin may need to consent first. See [Set up Work IQ in ChatGPT](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/chatgpt-plugin).
+2. **Add the skills**, using one of these routes:
+   - **ChatGPT desktop app (personal or repository marketplace).** Run `codex plugin marketplace add tolgaki/work-iq-cases`, or clone this repository (it contains `.agents/plugins/marketplace.json`). Restart the desktop app, open the **Plugins Directory**, choose **Work IQ Cases** and install the plugin.
+   - **ChatGPT workspace (admins).** Run `node scripts/package.mjs` and use the ZIPs in `dist/chatgpt/`. Add the plugin under **Plugins > Personal**, then use **Publish** to share it with chosen workspace roles. Workspace publishing stays inside your organisation.
+
+The ChatGPT ZIPs leave out the local `mcp.json`, because ChatGPT uses the hosted Work IQ plugin.
+
+Reference: [Package your plugin (OpenAI)](https://developers.openai.com/plugins/build/plugins).
+
+## Codex CLI
+
+```shell
+codex plugin marketplace add tolgaki/work-iq-cases
+```
+
+Install the plugin from the Plugins Directory in the ChatGPT desktop app, or enable it for a repository in `.codex/config.toml`:
+
+```toml
+[plugins."workiq-finance@work-iq-cases"]
+enabled = true
+```
+
+The plugin's `mcp.json` starts Work IQ locally. If your Codex build does not load plugin MCP servers, add Work IQ yourself:
+
+```shell
+codex mcp add workiq -- npx -y @microsoft/workiq@latest mcp
+```
+
+## Gemini CLI
+
+Each plugin is also a Gemini CLI extension (`gemini-extension.json` plus `GEMINI.md`). Gemini CLI loads skills from an extension's `skills/` folder.
+
+```shell
+git clone https://github.com/tolgaki/work-iq-cases
+gemini extensions install ./work-iq-cases/plugins/workiq-finance
+```
+
+For development, link the folder instead so edits apply straight away:
+
+```shell
+gemini extensions link ./work-iq-cases/plugins/workiq-finance
+```
+
+The extension registers the `workiq` MCP server. Check with `/mcp` and `/skills list` inside Gemini CLI.
+
+Reference: [Gemini CLI skills](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md).
+
+> Gemini in the browser and Gemini Enterprise do not currently offer a way to install these skills or a custom MCP server, so they are not covered.
+
+## Verify the install
+
+Ask:
+
+```text
+Which Work IQ skills do you have? Then tell me what's on my calendar tomorrow.
+```
+
+A working install lists the plugin's skills and returns calendar items with sources. If it lists the skills but can't reach your calendar, Work IQ is not connected; see below.
+
+## Update and remove
+
+| Host | Update | Remove |
+|---|---|---|
+| Copilot CLI | `copilot plugin update workiq-finance` | `copilot plugin uninstall workiq-finance` |
+| Claude Code | `/plugin marketplace update work-iq-cases` | `/plugin uninstall workiq-finance@work-iq-cases` |
+| Codex and ChatGPT desktop | `codex plugin marketplace upgrade work-iq-cases` | Uninstall from the Plugins Directory |
+| Gemini CLI | `gemini extensions update workiq-finance` | `gemini extensions uninstall workiq-finance` |
+| Claude.ai | Upload the new ZIP | Delete the skill in **Settings > Capabilities** |
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Skill says Work IQ is not connected | MCP server not running or not signed in | Run `npx -y @microsoft/workiq@latest mcp` once in a terminal to see errors. Complete the browser sign-in. |
+| Sign-in fails with a consent error | Tenant admin has not consented | Ask your admin to follow [ADMIN-INSTRUCTIONS.md](https://github.com/microsoft/work-iq/blob/main/ADMIN-INSTRUCTIONS.md). |
+| `npx` not found | Node.js missing | Install Node.js 18 or later. |
+| Work IQ tools listed twice | Several plugins each register `workiq` | Harmless. Each registration points to the same server. |
+| Results are thin or empty | Content is outside your permissions or search scope | Name the file, site, person or date range in your request. |
+| Skill doesn't trigger | Request too vague for routing | Name the task ("build the variance pack") or call the skill by name. |
+
+For Work IQ issues, see the [Work IQ repository](https://github.com/microsoft/work-iq) and its support guidance.

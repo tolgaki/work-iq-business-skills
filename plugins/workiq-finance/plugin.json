@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "workiq-finance",
+  "version": "1.0.0",
+  "description": "Finance skills for controllers, FP&A, accounts payable and receivable, and audit teams. Builds close variance packs, reconciliation and audit evidence, forecasts and supplier reviews, grounded in Microsoft 365 email, meetings, Teams and files through Work IQ.",
+  "author": {
+    "name": "Work IQ Cases contributors",
+    "url": "https://github.com/tolgaki/work-iq-cases"
+  },
+  "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-finance",
+  "repository": "https://github.com/tolgaki/work-iq-cases",
+  "license": "MIT",
+  "keywords": [
+    "work-iq",
+    "microsoft-365",
+    "finance",
+    "finance",
+    "close",
+    "reconciliation",
+    "audit",
+    "fp-and-a",
+    "procurement"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Work IQ Finance",
+        "shortDescription": "Close, reconcile, forecast and audit with the context buried in mail, meetings and files.",
+        "longDescription": "Finance skills for controllers, FP&A, accounts payable and receivable, and audit teams. Builds close variance packs, reconciliation and audit evidence, forecasts and supplier reviews, grounded in Microsoft 365 email, meetings, Teams and files through Work IQ.",
+        "developerName": "Work IQ Cases contributors",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-finance",
+        "defaultPrompt": [
+          "Build the close variance pack for October and explain every variance over 5%.",
+          "Assemble audit evidence for control RC-04 from the last quarter.",
+          "Consolidate the FY27 budget submissions from all cost-centre owners."
+        ]
+      }
+    }
+  }
+}
