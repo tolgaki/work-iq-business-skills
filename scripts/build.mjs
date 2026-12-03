@@ -2,19 +2,19 @@
 // Generates every plugin, skill, manifest and marketplace from catalog/*.mjs.
 //   node scripts/build.mjs          write generated files
 //   node scripts/build.mjs --check  validate the catalog and fail if generated files are stale
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, rmdirSync, realpathSync } from "node:fs";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { renderSkill, renderPluginReadme, renderGeminiContext, renderCatalogDoc } from "./templates.mjs";
+import { renderSkill, renderPluginReadme, renderGeminiContext, renderCatalogDoc, WRITE_EFFECTS } from "./templates.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 
 export const MARKETPLACE = {
-  name: "work-iq-cases",
-  displayName: "Work IQ Cases",
-  owner: { name: "Work IQ Cases contributors", url: "https://github.com/tolgaki/work-iq-cases" },
-  repository: "https://github.com/tolgaki/work-iq-cases",
+  name: "work-iq-business-skills",
+  displayName: "Work IQ Business Skills",
+  owner: { name: "Work IQ Business Skills contributors", url: "https://github.com/tolgaki/work-iq-business-skills" },
+  repository: "https://github.com/tolgaki/work-iq-business-skills",
   description:
     "Role-based plugins for Finance, Sales, Service, Legal, Executives and Marketing. Each skill is grounded in Microsoft 365 work data through Work IQ.",
   version: "1.0.0",
@@ -27,12 +27,23 @@ const WORKIQ_STDIO = { command: "npx", args: ["-y", "@microsoft/workiq@latest", 
 
 const NAME_RE = /^[a-z0-9](?:[a-z0-9]|-(?!-))*[a-z0-9]$/;
 const REQUIRED_SKILL_FIELDS = ["name", "title", "summary", "description", "inputs", "workiq", "steps", "output", "examples"];
+// Tools documented in the Work IQ MCP tool reference.
+// https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference
 const WORKIQ_TOOLS = new Set([
-  "ask", "retrieve", "list_agents", "fetch", "fetch_blob", "search_paths", "discover", "get_schema",
-  "call_function", "do_action", "create_entity", "update_entity", "delete_entity", "run_recipe",
+  "ask", "retrieve", "list_agents", "fetch", "search_paths", "get_schema",
+  "call_function", "do_action", "create_entity", "update_entity", "delete_entity",
 ]);
+// Tools skills must not use. discover and run_recipe are undocumented; fetch_blob returns raw Base64 bytes.
+const BANNED_TOOLS = {
+  fetch_blob: "it returns raw Base64 bytes the model cannot read; read file text with ask (fileUrls) or retrieve (OneDriveAndSharePoint)",
+  discover: 'it is not in the Work IQ tool reference; use retrieve with capabilities [GraphConnectors] and strategy "copilot", or search_paths + get_schema + call_function for connector records',
+  run_recipe: "it is not in the Work IQ tool reference; use the documented entity tools, each behind its own approval",
+};
 // Tools that change Microsoft 365 data. Skills may only use them behind an explicit approval step.
 const WRITE_TOOLS = new Set(["do_action", "create_entity", "update_entity", "delete_entity"]);
+const PRIVATE_EFFECTS = new Set(["saves-mail-draft", "creates-private-item"]);
+// Graph path prefixes Work IQ allows by default.
+const ALLOWED_PATH_RE = /^\/(me|users|sites)(\/|$)/;
 
 async function loadCatalog() {
   const dir = join(ROOT, "catalog");
@@ -45,7 +56,7 @@ async function loadCatalog() {
   return verticals.sort((a, b) => a.order - b.order);
 }
 
-function validate(verticals) {
+export function validate(verticals) {
   const errors = [];
   const seenSkills = new Map();
   const seenPlugins = new Set();
@@ -58,7 +69,17 @@ function validate(verticals) {
     if (seenPlugins.has(v.plugin)) errors.push(`${where}: duplicate plugin "${v.plugin}"`);
     seenPlugins.add(v.plugin);
     if ((v.description ?? "").length > 1024) errors.push(`${where}: plugin description exceeds 1024 characters`);
-    if (!v.skills?.some((s) => s.scenario)) errors.push(`${where}: no skills map to a source scenario`);
+    // Every source scenario must map to exactly one skill, and every scenario label must come from the list.
+    if (!Array.isArray(v.scenarios) || v.scenarios.length === 0) errors.push(`${where}: missing "scenarios" list`);
+    for (const sc of v.scenarios ?? []) {
+      const n = (v.skills ?? []).filter((s) => s.scenario === sc).length;
+      if (n !== 1) errors.push(`${where}: scenario "${sc}" is covered by ${n} skills (expected exactly 1)`);
+    }
+    for (const s of v.skills ?? []) {
+      if (s.scenario !== undefined && !(v.scenarios ?? []).includes(s.scenario)) {
+        errors.push(`${where}/${s.name}: scenario "${s.scenario}" is not in the vertical's scenarios list`);
+      }
+    }
     for (const s of v.skills ?? []) {
       const sw = `${where}/${s.name ?? "?"}`;
       for (const k of REQUIRED_SKILL_FIELDS) {
@@ -71,14 +92,48 @@ function validate(verticals) {
       if ((s.description ?? "").length < 120) errors.push(`${sw}: description is too short to route reliably`);
       if (/[<>]/.test(s.description ?? "")) errors.push(`${sw}: description must not contain angle brackets`);
       for (const w of s.workiq ?? []) {
-        if (!WORKIQ_TOOLS.has(w.tool)) errors.push(`${sw}: unknown Work IQ tool "${w.tool}"`);
+        const text = `${w.use ?? ""} ${w.example ?? ""}`;
+        if (BANNED_TOOLS[w.tool]) errors.push(`${sw}: do not use "${w.tool}": ${BANNED_TOOLS[w.tool]}`);
+        else if (!WORKIQ_TOOLS.has(w.tool)) errors.push(`${sw}: unknown Work IQ tool "${w.tool}"`);
         if (!w.use) errors.push(`${sw}: Work IQ step for "${w.tool}" needs "use"`);
-        if (WRITE_TOOLS.has(w.tool) && !w.approval) {
-          errors.push(`${sw}: write tool "${w.tool}" must set approval: true (proposes, never acts unilaterally)`);
+        if (WRITE_TOOLS.has(w.tool)) {
+          if (w.approval !== true) errors.push(`${sw}: write tool "${w.tool}" must set approval: true (proposes, never acts unilaterally)`);
+          if (!WRITE_EFFECTS[w.effect]) errors.push(`${sw}: write tool "${w.tool}" needs effect: one of ${Object.keys(WRITE_EFFECTS).join(", ")}`);
+          if (w.effect && !PRIVATE_EFFECTS.has(w.effect) && /draft/i.test(text)) {
+            errors.push(`${sw}: "${w.tool}" has effect "${w.effect}" but calls it a draft; describe the real effect`);
+          }
+          if (/\/(sendMail|send|reply|replyAll|forward)\b/.test(w.example ?? "") && w.effect !== "sends-mail") {
+            errors.push(`${sw}: "${w.example}" sends mail immediately, so effect must be "sends-mail"`);
+          }
+          if (/\b(channel|post(s|ed|ing)?|chat messages?)\b/i.test(text) && w.effect !== "publishes") {
+            errors.push(`${sw}: "${w.tool}" writes to a channel or chat, so effect must be "publishes"`);
+          }
+          const isEvent = /\/events\b/.test(w.example ?? "") || (/\b(meeting|event|invite)\b/i.test(text) && !/\/messages\b/.test(w.example ?? ""));
+          if (isEvent && /\b(invit\w*|attendees?|participants)\b/i.test(text) && !/without attendees|no attendees/i.test(text) && w.effect !== "sends-invitations") {
+            errors.push(`${sw}: "${w.tool}" creates a meeting with attendees, so effect must be "sends-invitations"`);
+          }
+        } else if (w.approval !== undefined || w.effect !== undefined) {
+          errors.push(`${sw}: read tool "${w.tool}" must not set approval or effect`);
+        }
+        if (w.tool === "create_entity" && /\.(docx|xlsx|pptx)\b/i.test(text)) {
+          errors.push(`${sw}: create_entity cannot write Office file content; return the text or use the host's document tool`);
+        }
+        if (["fetch", "call_function"].includes(w.tool) && /^\//.test(w.example ?? "") && !ALLOWED_PATH_RE.test(w.example)) {
+          errors.push(`${sw}: "${w.example}" is outside Work IQ's default allowed paths (/me, /users, /sites)`);
         }
       }
       if (!(s.workiq ?? []).some((w) => w.tool === "ask" || w.tool === "retrieve")) {
         errors.push(`${sw}: must ground with Work IQ "ask" or "retrieve"`);
+      }
+    }
+  }
+  // Cross-references must name real skills.
+  const all = new Set(verticals.flatMap((v) => (v.skills ?? []).map((s) => s.name)));
+  for (const v of verticals) {
+    for (const s of v.skills ?? []) {
+      for (const r of s.related ?? []) if (!all.has(r)) errors.push(`catalog/${v.id}/${s.name}: related skill "${r}" does not exist`);
+      for (const m of (s.notFor ?? "").matchAll(/`([a-z0-9-]+)`/g)) {
+        if (!all.has(m[1])) errors.push(`catalog/${v.id}/${s.name}: notFor names unknown skill "${m[1]}"`);
       }
     }
   }
@@ -114,7 +169,7 @@ function pluginFiles(v) {
           longDescription: v.description,
           developerName: MARKETPLACE.owner.name,
           category: "Productivity",
-          capabilities: ["Read"],
+          capabilities: v.skills.some((s) => s.workiq.some((w) => WRITE_TOOLS.has(w.tool))) ? ["Read", "Write"] : ["Read"],
           websiteURL: homepage,
           defaultPrompt: v.defaultPrompts.slice(0, 3),
         },
@@ -150,6 +205,7 @@ function pluginFiles(v) {
   files[`${base}/GEMINI.md`] = renderGeminiContext(v);
 
   files[`${base}/README.md`] = renderPluginReadme(v, MARKETPLACE);
+  files[`${base}/LICENSE`] = readFileSync(join(ROOT, "LICENSE"), "utf8");
   for (const s of v.skills) files[`${base}/skills/${s.name}/SKILL.md`] = renderSkill(v, s);
   return files;
 }
@@ -195,13 +251,32 @@ function marketplaceFiles(verticals) {
   return files;
 }
 
+// Generated skill folders without a SKILL.md, for example left behind by a rename.
+function emptySkillDirs() {
+  const out = [];
+  const plugins = join(ROOT, "plugins");
+  if (!existsSync(plugins)) return out;
+  for (const p of readdirSync(plugins)) {
+    const skills = join(plugins, p, "skills");
+    if (!existsSync(skills)) continue;
+    for (const s of readdirSync(skills)) if (!existsSync(join(skills, s, "SKILL.md"))) out.push(`plugins/${p}/skills/${s}`);
+  }
+  return out;
+}
+
+function pruneEmptyDirs(dir) {
+  if (!existsSync(dir)) return;
+  for (const e of readdirSync(dir, { withFileTypes: true })) if (e.isDirectory()) pruneEmptyDirs(join(dir, e.name));
+  if (readdirSync(dir).length === 0) rmdirSync(dir);
+}
+
 function listFiles(dir) {
   const out = [];
   if (!existsSync(dir)) return out;
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
     if (e.isDirectory()) out.push(...listFiles(p));
-    else out.push(relative(ROOT, p));
+    else out.push(relative(ROOT, p).split(sep).join("/"));
   }
   return out;
 }
@@ -223,14 +298,17 @@ async function main() {
     const stale = Object.entries(files)
       .filter(([p, c]) => !existsSync(join(ROOT, p)) || readFileSync(join(ROOT, p), "utf8") !== c)
       .map(([p]) => p);
-    if (stale.length || strays.length) {
+    const empties = emptySkillDirs();
+    if (stale.length || strays.length || empties.length) {
       console.error("Generated files are out of date. Run: node scripts/build.mjs");
       for (const p of stale) console.error(`  stale: ${p}`);
       for (const p of strays) console.error(`  stray: ${p}`);
+      for (const p of empties) console.error(`  empty skill folder: ${p}`);
       process.exit(1);
     }
   } else {
     for (const p of strays) rmSync(join(ROOT, p));
+    pruneEmptyDirs(join(ROOT, "plugins"));
     for (const [p, c] of Object.entries(files)) {
       mkdirSync(dirname(join(ROOT, p)), { recursive: true });
       writeFileSync(join(ROOT, p), c);
@@ -244,4 +322,12 @@ async function main() {
   );
 }
 
-main();
+// Run only when executed directly, so tests can import validate(). Compare real paths to survive symlinks.
+function isEntryPoint() {
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+if (isEntryPoint()) main();

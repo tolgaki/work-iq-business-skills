@@ -2,13 +2,13 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "workiq-legal",
   "version": "1.0.0",
-  "description": "Legal skills for in-house counsel, contract managers, legal operations and litigation teams. Reviews contracts against the playbook, drafts from precedent, extracts key terms, tracks obligations, proposes redlines, verifies final drafts, builds case chronologies and finds regulatory gaps, grounded in Microsoft 365 email, meetings, Teams, Word documents and SharePoint through Work IQ. Every output is a draft for a qualified lawyer to review.",
+  "description": "Legal skills for in-house counsel, contract managers, legal operations and litigation teams. Reviews contracts against the playbook, drafts from precedent, extracts key terms, tracks obligations, proposes redlines, verifies final drafts, builds case chronologies, finds regulatory gaps, flags upcoming renewals and scopes privacy impact assessments, grounded in Microsoft 365 email, meetings, Teams, Word documents and SharePoint through Work IQ. Every output is a draft for a qualified lawyer to review.",
   "author": {
-    "name": "Work IQ Cases contributors",
-    "url": "https://github.com/tolgaki/work-iq-cases"
+    "name": "Work IQ Business Skills contributors",
+    "url": "https://github.com/tolgaki/work-iq-business-skills"
   },
-  "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-legal",
-  "repository": "https://github.com/tolgaki/work-iq-cases",
+  "homepage": "https://github.com/tolgaki/work-iq-business-skills/tree/main/plugins/workiq-legal",
+  "repository": "https://github.com/tolgaki/work-iq-business-skills",
   "license": "MIT",
   "keywords": [
     "work-iq",
@@ -26,13 +26,14 @@
       "interface": {
         "displayName": "Work IQ Legal",
         "shortDescription": "Review, draft, verify and track contracts and matters with the precedent and history already in Microsoft 365.",
-        "longDescription": "Legal skills for in-house counsel, contract managers, legal operations and litigation teams. Reviews contracts against the playbook, drafts from precedent, extracts key terms, tracks obligations, proposes redlines, verifies final drafts, builds case chronologies and finds regulatory gaps, grounded in Microsoft 365 email, meetings, Teams, Word documents and SharePoint through Work IQ. Every output is a draft for a qualified lawyer to review.",
-        "developerName": "Work IQ Cases contributors",
+        "longDescription": "Legal skills for in-house counsel, contract managers, legal operations and litigation teams. Reviews contracts against the playbook, drafts from precedent, extracts key terms, tracks obligations, proposes redlines, verifies final drafts, builds case chronologies, finds regulatory gaps, flags upcoming renewals and scopes privacy impact assessments, grounded in Microsoft 365 email, meetings, Teams, Word documents and SharePoint through Work IQ. Every output is a draft for a qualified lawyer to review.",
+        "developerName": "Work IQ Business Skills contributors",
         "category": "Productivity",
         "capabilities": [
-          "Read"
+          "Read",
+          "Write"
         ],
-        "websiteURL": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-legal",
+        "websiteURL": "https://github.com/tolgaki/work-iq-business-skills/tree/main/plugins/workiq-legal",
         "defaultPrompt": [
           "Review the Contoso MSA against our playbook and list every deviation with a fallback position.",
           "Build a chronology of the Fabrikam dispute from emails, meetings and documents since January.",

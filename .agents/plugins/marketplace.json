@@ -1,7 +1,7 @@
 {
-  "name": "work-iq-cases",
+  "name": "work-iq-business-skills",
   "interface": {
-    "displayName": "Work IQ Cases"
+    "displayName": "Work IQ Business Skills"
   },
   "plugins": [
     {

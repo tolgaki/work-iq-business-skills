@@ -18,5 +18,5 @@ jobs:
           node-version: 20
       - name: Validate catalog and check generated files are current
         run: node scripts/build.mjs --check
-      - name: Package for Claude.ai and ChatGPT uploads
-        run: node scripts/package.mjs
+      - name: Run validator and packaging tests
+        run: node --test scripts/*.test.mjs

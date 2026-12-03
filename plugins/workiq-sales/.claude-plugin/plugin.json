@@ -1,13 +1,13 @@
 {
   "name": "workiq-sales",
   "version": "1.0.0",
-  "description": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays and value cases, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
+  "description": "Sales skills for account executives, account managers, sellers, sales managers and bid teams. Builds customer-ready pitches, RFP responses, pursuit plans, account intelligence, pipeline risk reviews, QBRs, expansion plays, value cases, mutual action plans and deal desk briefs, grounded in Microsoft 365 email, meetings, Teams, files and connected CRM data through Work IQ.",
   "author": {
-    "name": "Work IQ Cases contributors",
-    "url": "https://github.com/tolgaki/work-iq-cases"
+    "name": "Work IQ Business Skills contributors",
+    "url": "https://github.com/tolgaki/work-iq-business-skills"
   },
-  "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-sales",
-  "repository": "https://github.com/tolgaki/work-iq-cases",
+  "homepage": "https://github.com/tolgaki/work-iq-business-skills/tree/main/plugins/workiq-sales",
+  "repository": "https://github.com/tolgaki/work-iq-business-skills",
   "license": "MIT",
   "keywords": [
     "work-iq",

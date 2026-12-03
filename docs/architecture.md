@@ -30,7 +30,9 @@ Copilot CLI gives a root `plugin.json` with the Agent Plugins `$schema` preceden
 `scripts/package.mjs` adds two upload formats:
 
 - `dist/claude-skills/<skill>.zip` for Claude.ai and Claude Desktop.
-- `dist/chatgpt/<plugin>.zip` for ChatGPT workspaces. It drops `mcp.json`, because ChatGPT uses the hosted Work IQ plugin, and adds a `.codex-plugin/plugin.json` overlay for upload paths that need it.
+- `dist/chatgpt/<plugin>.zip` for ChatGPT workspaces, with `plugin.json` at the ZIP root as OpenAI requires. It drops `mcp.json`, because ChatGPT uses the hosted Work IQ plugin.
+
+Every plugin folder and every ZIP includes the MIT `LICENSE`.
 
 ## How a skill uses Work IQ
 
@@ -38,12 +40,11 @@ Each skill has a **How Work IQ improves this skill** table that names the tools 
 
 | Tool | Used for |
 |---|---|
-| `ask` | Questions answered by Microsoft 365 Copilot over your data, with citations. Most skills start here. |
-| `retrieve` | Grounding passages with source metadata, when the skill needs to quote or compare. |
-| `fetch`, `fetch_blob` | Reading a specific email, event, chat or file in full before relying on it. |
-| `discover` | Finding connected business systems (CRM, ticketing, billing) exposed through Copilot connectors. |
-| `call_function` | Graph functions such as free/busy lookups. |
-| `create_entity`, `update_entity`, `do_action` | Creating drafts, events or automatic replies. **Only after explicit approval.** |
+| `ask` | Questions answered by Microsoft 365 Copilot over your data, with citations. Also reads Word, Excel, PowerPoint and PDF files passed in `fileUrls`. Most skills start here. |
+| `retrieve` | Grounding passages with source metadata, scoped with `capabilities` (Email, Meetings, TeamsMessages, OneDriveAndSharePoint, People, GraphConnectors). With `GraphConnectors` and `strategy: "copilot"` it reaches CRM, ticketing and billing data exposed through Copilot connectors. |
+| `fetch` | Reading specific mail, events or chats, with `query` set so Work IQ sanitises untrusted content. Lists return at most 100 items. |
+| `search_paths`, `get_schema`, `call_function` | Finding and calling Graph functions (such as free/busy) and connector operations. |
+| `create_entity`, `update_entity`, `do_action` | Saving mail drafts, private calendar holds, invitations or automatic replies. **Only after explicit approval**, and each row declares its real effect. |
 
 Full list and parameters: [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference).
 
@@ -51,7 +52,8 @@ Full list and parameters: [Work IQ MCP tool reference](https://learn.microsoft.c
 
 The same guardrails are written into every skill and enforced by the generator:
 
-- **Propose, never act.** Any catalog entry that uses a write tool (`do_action`, `create_entity`, `update_entity`, `delete_entity`) must mark it `approval: true`, or the build fails. The skill text tells the host to wait for approval of that specific action.
+- **Propose, never act.** Any catalog entry that uses a write tool (`do_action`, `create_entity`, `update_entity`, `delete_entity`) must set `approval: true` and an `effect`, or the build fails. The effect (*saves a draft*, *posts immediately*, *sends invitations*, *changes a setting*) is printed next to the tool, so the user's approval matches what really happens. The build rejects the word "draft" for anything that publishes or sends.
+- **Writes are off by default.** Work IQ's tenant policy blocks writes unless an admin enables them. Skills then hand the user the text instead.
 - **Grounding required.** Every skill must use `ask` or `retrieve`. The build fails otherwise.
 - **Citations or it's an assumption.** Output ends with *Sources* and *Gaps and assumptions*.
 - **Least access.** Skills query only what the task needs. Work IQ enforces the user's permissions.
@@ -65,7 +67,10 @@ The same guardrails are written into every skill and enforced by the generator:
 - plugin and skill names are valid, lowercase and unique across the repository;
 - descriptions are between 120 and 1,024 characters and contain no angle brackets (some hosts reject them);
 - every skill has inputs, Work IQ calls, steps, output and examples;
-- Work IQ tool names are real;
-- write tools are approval-gated.
+- Work IQ tool names are in the public tool reference. `discover` and `run_recipe` are rejected because they are undocumented; `fetch_blob` is rejected because it returns raw Base64 bytes;
+- write tools have `approval: true`, a declared effect, and no "draft" wording for posts or invitations;
+- `create_entity` is not used to write Office files;
+- example Graph paths use the default allowed prefixes (`/me`, `/users`, `/sites`);
+- every scenario in a vertical's `scenarios` list maps to exactly one skill.
 
-`node scripts/build.mjs --check` also fails when generated files are out of date. CI runs it on every pull request (`.github/workflows/validate.yml`).
+`node scripts/build.mjs --check` also fails when generated files are out of date or a renamed skill left an empty folder. `npm test` runs negative tests for each rule above plus the ZIP layout. CI runs both on every pull request (`.github/workflows/validate.yml`).

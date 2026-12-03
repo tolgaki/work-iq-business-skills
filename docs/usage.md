@@ -37,7 +37,13 @@ If Work IQ is not connected, the skill says so and can still work from material 
 
 The skills propose; you decide. A skill will **never** send an email, post to Teams, accept a meeting, share a file, set an automatic reply or change any Microsoft 365 item on its own.
 
-When an action would help, the skill shows you a draft and the exact action, for example "Create this draft in your Outlook Drafts folder?" It only proceeds after you approve **that specific action**. Approving one action does not approve the next.
+When an action would help, the skill shows you the content and states exactly what the action will do, for example:
+
+- "Save this reply in your Outlook Drafts folder? Nothing is sent."
+- "Post this to the #sync-escalations channel now? Everyone in the channel will see it."
+- "Send invitations for the Contoso kickoff to these five people now?"
+
+Only mail saved to Drafts is a draft. Posts and invitations go out straight away, so the skill says so. It proceeds only after you approve **that specific action**, and approving one action does not approve the next. By default your tenant blocks these writes; if so, the skill gives you the text to paste instead.
 
 ## Examples by function
 

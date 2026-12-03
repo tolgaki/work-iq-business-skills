@@ -5,7 +5,7 @@ Finance skills for controllers, FP&A, accounts payable and receivable, and audit
 
 **For:** Controllers, FP&A analysts, AP/AR and revenue teams, internal audit and procurement finance.
 
-This plugin has **13 skills**: 10 cover the original Finance scenarios and 3 are additions. Every skill grounds its work in Microsoft 365 through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and drafts for your approval. Nothing is sent or changed without you.
+This plugin has **15 skills**: 10 cover the original Finance scenarios and 5 are additions. Every skill grounds its work in Microsoft 365 through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and drafts for your approval. Nothing is sent or changed without you.
 
 ## Skills
 
@@ -19,25 +19,27 @@ This plugin has **13 skills**: 10 cover the original Finance scenarios and 3 are
 | [`opex-forecasting`](skills/opex-forecasting/SKILL.md) | OpEx forecasting | Updates the operating expense forecast with the hiring, project and vendor changes people have discussed but not yet entered. |
 | [`quote-to-cash`](skills/quote-to-cash/SKILL.md) | Quote-to-cash | Traces a deal from quote to cash and finds where billing, collection or revenue recognition is stuck. |
 | [`budget-consolidation`](skills/budget-consolidation/SKILL.md) | Budget consolidation | Collects budget submissions, chases missing ones, and consolidates them with the assumptions each owner stated. |
-| [`expense-reconciliation`](skills/expense-reconciliation/SKILL.md) | Expense reconciliation | Matches card and expense transactions to receipts, approvals and policy, and drafts the queries for exceptions. |
+| [`expense-reconciliation`](skills/expense-reconciliation/SKILL.md) | Expense reconciliation | Matches card and expense transactions to receipts, approvals and policy, and writes the queries for exceptions. |
 | [`market-intelligence-monitoring`](skills/market-intelligence-monitoring/SKILL.md) | Market intelligence monitoring | Summarises market, rate, competitor and customer signals relevant to the finance plan, from internal discussion and shared research. |
 | [`close-status-tracker`](skills/close-status-tracker/SKILL.md) | _Added_ | Shows where the month-end close stands: tasks done, late or blocked, with owners and the blocking threads. |
 | [`invoice-dispute-resolution`](skills/invoice-dispute-resolution/SKILL.md) | _Added_ | Assembles the facts of a customer or supplier invoice dispute and drafts a response grounded in the contract and correspondence. |
 | [`finance-policy-qa`](skills/finance-policy-qa/SKILL.md) | _Added_ | Answers questions about finance policies and past rulings, citing the policy and precedent decisions. |
+| [`accruals-review`](skills/accruals-review/SKILL.md) | _Added_ | Checks month-end accrual completeness against open POs, contracts, invoices in flight and owner confirmations. |
+| [`cash-position-brief`](skills/cash-position-brief/SKILL.md) | _Added_ | Briefs treasury on today's cash position, expected receipts and payments, and risks, from bank mail, AR and AP threads and forecasts. |
 
 ## Install
 
-You need Work IQ access first. See [Prerequisites](../../docs/installation.md#prerequisites).
+You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md#prerequisites).
 
 | Host | Command or step |
 |---|---|
-| GitHub Copilot CLI | `copilot plugin marketplace add tolgaki/work-iq-cases` then `copilot plugin install workiq-finance@work-iq-cases` |
-| Claude Code | `/plugin marketplace add tolgaki/work-iq-cases` then `/plugin install workiq-finance@work-iq-cases` |
+| GitHub Copilot CLI | `copilot plugin marketplace add tolgaki/work-iq-business-skills` then `copilot plugin install workiq-finance@work-iq-business-skills` |
+| Claude Code | `/plugin marketplace add tolgaki/work-iq-business-skills` then `/plugin install workiq-finance@work-iq-business-skills` |
 | Claude.ai and Claude Desktop | Upload the skill ZIPs from `node scripts/package.mjs` and add the Work IQ connector |
-| ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-cases`, then install **Work IQ Finance** from the Plugins Directory |
+| ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-business-skills`, then install **Work IQ Finance** from the Plugins Directory |
 | Gemini CLI | `gemini extensions install ./plugins/workiq-finance` from a clone of this repository |
 
-Full, per-host steps: [Installation guide](../../docs/installation.md).
+Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md).
 
 ## Try it
 
@@ -45,4 +47,4 @@ Full, per-host steps: [Installation guide](../../docs/installation.md).
 - "Assemble audit evidence for control RC-04 from the last quarter."
 - "Consolidate the FY27 budget submissions from all cost-centre owners."
 
-More: [Usage guide](../../docs/usage.md) and the [full skills catalog](../../docs/skills-catalog.md).
+More: [Usage guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/usage.md) and the [full skills catalog](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/skills-catalog.md).

@@ -5,7 +5,7 @@ Executive skills for leaders, chiefs of staff and executive assistants. Builds d
 
 **For:** Executives and senior leaders, chiefs of staff, executive assistants and business managers.
 
-This plugin has **13 skills**: 10 cover the original Executives scenarios and 3 are additions. Every skill grounds its work in Microsoft 365 through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and drafts for your approval. Nothing is sent or changed without you.
+This plugin has **14 skills**: 10 cover the original Executives scenarios and 4 are additions. Every skill grounds its work in Microsoft 365 through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and drafts for your approval. Nothing is sent or changed without you.
 
 ## Skills
 
@@ -24,20 +24,21 @@ This plugin has **13 skills**: 10 cover the original Executives scenarios and 3 
 | [`exec-commitment-tracker`](skills/exec-commitment-tracker/SKILL.md) | _Added_ | Lists what the executive has promised others and what others owe the executive, from mail, chats and meetings. |
 | [`exec-one-on-one-prep`](skills/exec-one-on-one-prep/SKILL.md) | _Added_ | Prepares the executive for a one-on-one with a direct report, peer or manager: open items, recent work and topics to raise. |
 | [`exec-meeting-debrief`](skills/exec-meeting-debrief/SKILL.md) | _Added_ | Turns a meeting's transcript, recap and chat into decisions, owners, deadlines and draft follow-ups. |
+| [`town-hall-follow-up`](skills/town-hall-follow-up/SKILL.md) | _Added_ | After an all-hands, collects the questions left unanswered from Q&A, chat and mail, groups them into themes and prepares answers and an FAQ for approval. |
 
 ## Install
 
-You need Work IQ access first. See [Prerequisites](../../docs/installation.md#prerequisites).
+You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md#prerequisites).
 
 | Host | Command or step |
 |---|---|
-| GitHub Copilot CLI | `copilot plugin marketplace add tolgaki/work-iq-cases` then `copilot plugin install workiq-executives@work-iq-cases` |
-| Claude Code | `/plugin marketplace add tolgaki/work-iq-cases` then `/plugin install workiq-executives@work-iq-cases` |
+| GitHub Copilot CLI | `copilot plugin marketplace add tolgaki/work-iq-business-skills` then `copilot plugin install workiq-executives@work-iq-business-skills` |
+| Claude Code | `/plugin marketplace add tolgaki/work-iq-business-skills` then `/plugin install workiq-executives@work-iq-business-skills` |
 | Claude.ai and Claude Desktop | Upload the skill ZIPs from `node scripts/package.mjs` and add the Work IQ connector |
-| ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-cases`, then install **Work IQ Executives** from the Plugins Directory |
+| ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-business-skills`, then install **Work IQ Executives** from the Plugins Directory |
 | Gemini CLI | `gemini extensions install ./plugins/workiq-executives` from a clone of this repository |
 
-Full, per-host steps: [Installation guide](../../docs/installation.md).
+Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md).
 
 ## Try it
 
@@ -45,4 +46,4 @@ Full, per-host steps: [Installation guide](../../docs/installation.md).
 - "Prepare the pre-read and talking points for next Thursday's board meeting."
 - "Write a cited decision brief on whether we consolidate the two EMEA support centres."
 
-More: [Usage guide](../../docs/usage.md) and the [full skills catalog](../../docs/skills-catalog.md).
+More: [Usage guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/usage.md) and the [full skills catalog](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/skills-catalog.md).
