@@ -28,17 +28,17 @@ This plugin has **14 skills**: 10 cover the original Executives scenarios and 4 
 
 ## Install
 
-You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/work-iq-cases/blob/main/docs/installation.md#prerequisites).
+You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md#prerequisites).
 
 | Host | Command or step |
 |---|---|
-| GitHub Copilot CLI | `copilot plugin marketplace add tolgaki/work-iq-cases` then `copilot plugin install workiq-executives@work-iq-cases` |
-| Claude Code | `/plugin marketplace add tolgaki/work-iq-cases` then `/plugin install workiq-executives@work-iq-cases` |
+| GitHub Copilot CLI | `copilot plugin marketplace add tolgaki/work-iq-business-skills` then `copilot plugin install workiq-executives@work-iq-business-skills` |
+| Claude Code | `/plugin marketplace add tolgaki/work-iq-business-skills` then `/plugin install workiq-executives@work-iq-business-skills` |
 | Claude.ai and Claude Desktop | Upload the skill ZIPs from `node scripts/package.mjs` and add the Work IQ connector |
-| ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-cases`, then install **Work IQ Executives** from the Plugins Directory |
+| ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-business-skills`, then install **Work IQ Executives** from the Plugins Directory |
 | Gemini CLI | `gemini extensions install ./plugins/workiq-executives` from a clone of this repository |
 
-Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-cases/blob/main/docs/installation.md).
+Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md).
 
 ## Try it
 
@@ -46,4 +46,4 @@ Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-ca
 - "Prepare the pre-read and talking points for next Thursday's board meeting."
 - "Write a cited decision brief on whether we consolidate the two EMEA support centres."
 
-More: [Usage guide](https://github.com/tolgaki/work-iq-cases/blob/main/docs/usage.md) and the [full skills catalog](https://github.com/tolgaki/work-iq-cases/blob/main/docs/skills-catalog.md).
+More: [Usage guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/usage.md) and the [full skills catalog](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/skills-catalog.md).

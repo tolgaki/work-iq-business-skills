@@ -1,4 +1,4 @@
-# Work IQ Cases
+# Work IQ Business Skills
 
 Role-based AI plugins for six business functions: **Finance, Sales, Service, Legal, Executives and Marketing**.
 
@@ -50,30 +50,30 @@ First make sure you can use Work IQ. Your Microsoft 365 tenant needs admin conse
 **GitHub Copilot CLI**
 
 ```shell
-copilot plugin marketplace add tolgaki/work-iq-cases
-copilot plugin install workiq-finance@work-iq-cases
+copilot plugin marketplace add tolgaki/work-iq-business-skills
+copilot plugin install workiq-finance@work-iq-business-skills
 ```
 
 **Claude Code**
 
 ```text
-/plugin marketplace add tolgaki/work-iq-cases
-/plugin install workiq-finance@work-iq-cases
+/plugin marketplace add tolgaki/work-iq-business-skills
+/plugin install workiq-finance@work-iq-business-skills
 ```
 
 **ChatGPT (desktop app) and Codex**
 
 ```shell
-codex plugin marketplace add tolgaki/work-iq-cases
+codex plugin marketplace add tolgaki/work-iq-business-skills
 ```
 
-Then open the Plugins Directory, choose **Work IQ Cases** and install a plugin. In ChatGPT, also install the official **Work IQ** plugin for Microsoft 365 access.
+Then open the Plugins Directory, choose **Work IQ Business Skills** and install a plugin. In ChatGPT, also install the official **Work IQ** plugin for Microsoft 365 access.
 
 **Gemini CLI**
 
 ```shell
-git clone https://github.com/tolgaki/work-iq-cases
-gemini extensions install ./work-iq-cases/plugins/workiq-finance
+git clone https://github.com/tolgaki/work-iq-business-skills
+gemini extensions install ./work-iq-business-skills/plugins/workiq-finance
 ```
 
 **Claude.ai and Claude Desktop:** upload skill ZIPs and add the Work IQ connector. See the [installation guide](docs/installation.md#claudeai-and-claude-desktop).

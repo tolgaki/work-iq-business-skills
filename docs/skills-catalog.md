@@ -133,4 +133,4 @@ Plan, produce, launch and measure campaigns with the decisions, messaging and fe
 | [`webinar-follow-up`](../plugins/workiq-marketing/skills/webinar-follow-up/SKILL.md) | _Added_ | Turns a webinar or event into follow-ups: session recap, attendee questions, hot leads for sales and tailored follow-up drafts. | `ask`, `retrieve`, `create_entity` |
 | [`claims-substantiation-check`](../plugins/workiq-marketing/skills/claims-substantiation-check/SKILL.md) | _Added_ | Checks every marketing claim against its evidence, such as benchmarks, customer proof and legal approvals, and flags unsupported claims for removal or legal review. | `ask`, `retrieve` |
 
-Install any plugin with `workiq-finance@work-iq-cases`-style identifiers. See [installation](installation.md).
+Install any plugin with `workiq-finance@work-iq-business-skills`-style identifiers. See [installation](installation.md).

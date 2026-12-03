@@ -1,8 +1,8 @@
 {
-  "name": "work-iq-cases",
+  "name": "work-iq-business-skills",
   "owner": {
-    "name": "Work IQ Cases contributors",
-    "url": "https://github.com/tolgaki/work-iq-cases"
+    "name": "Work IQ Business Skills contributors",
+    "url": "https://github.com/tolgaki/work-iq-business-skills"
   },
   "metadata": {
     "description": "Role-based plugins for Finance, Sales, Service, Legal, Executives and Marketing. Each skill is grounded in Microsoft 365 work data through Work IQ.",
@@ -15,7 +15,7 @@
       "version": "1.0.0",
       "source": "./plugins/workiq-finance",
       "category": "productivity",
-      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-finance"
+      "homepage": "https://github.com/tolgaki/work-iq-business-skills/tree/main/plugins/workiq-finance"
     },
     {
       "name": "workiq-sales",
@@ -23,7 +23,7 @@
       "version": "1.0.0",
       "source": "./plugins/workiq-sales",
       "category": "productivity",
-      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-sales"
+      "homepage": "https://github.com/tolgaki/work-iq-business-skills/tree/main/plugins/workiq-sales"
     },
     {
       "name": "workiq-service",
@@ -31,7 +31,7 @@
       "version": "1.0.0",
       "source": "./plugins/workiq-service",
       "category": "productivity",
-      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-service"
+      "homepage": "https://github.com/tolgaki/work-iq-business-skills/tree/main/plugins/workiq-service"
     },
     {
       "name": "workiq-legal",
@@ -39,7 +39,7 @@
       "version": "1.0.0",
       "source": "./plugins/workiq-legal",
       "category": "productivity",
-      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-legal"
+      "homepage": "https://github.com/tolgaki/work-iq-business-skills/tree/main/plugins/workiq-legal"
     },
     {
       "name": "workiq-executives",
@@ -47,7 +47,7 @@
       "version": "1.0.0",
       "source": "./plugins/workiq-executives",
       "category": "productivity",
-      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-executives"
+      "homepage": "https://github.com/tolgaki/work-iq-business-skills/tree/main/plugins/workiq-executives"
     },
     {
       "name": "workiq-marketing",
@@ -55,7 +55,7 @@
       "version": "1.0.0",
       "source": "./plugins/workiq-marketing",
       "category": "productivity",
-      "homepage": "https://github.com/tolgaki/work-iq-cases/tree/main/plugins/workiq-marketing"
+      "homepage": "https://github.com/tolgaki/work-iq-business-skills/tree/main/plugins/workiq-marketing"
     }
   ]
 }

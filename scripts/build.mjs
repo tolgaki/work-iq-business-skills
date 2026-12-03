@@ -11,10 +11,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 
 export const MARKETPLACE = {
-  name: "work-iq-cases",
-  displayName: "Work IQ Cases",
-  owner: { name: "Work IQ Cases contributors", url: "https://github.com/tolgaki/work-iq-cases" },
-  repository: "https://github.com/tolgaki/work-iq-cases",
+  name: "work-iq-business-skills",
+  displayName: "Work IQ Business Skills",
+  owner: { name: "Work IQ Business Skills contributors", url: "https://github.com/tolgaki/work-iq-business-skills" },
+  repository: "https://github.com/tolgaki/work-iq-business-skills",
   description:
     "Role-based plugins for Finance, Sales, Service, Legal, Executives and Marketing. Each skill is grounded in Microsoft 365 work data through Work IQ.",
   version: "1.0.0",

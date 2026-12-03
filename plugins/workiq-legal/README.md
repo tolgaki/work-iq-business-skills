@@ -29,17 +29,17 @@ This plugin has **15 skills**: 10 cover the original Legal scenarios and 5 are a
 
 ## Install
 
-You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/work-iq-cases/blob/main/docs/installation.md#prerequisites).
+You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md#prerequisites).
 
 | Host | Command or step |
 |---|---|
-| GitHub Copilot CLI | `copilot plugin marketplace add tolgaki/work-iq-cases` then `copilot plugin install workiq-legal@work-iq-cases` |
-| Claude Code | `/plugin marketplace add tolgaki/work-iq-cases` then `/plugin install workiq-legal@work-iq-cases` |
+| GitHub Copilot CLI | `copilot plugin marketplace add tolgaki/work-iq-business-skills` then `copilot plugin install workiq-legal@work-iq-business-skills` |
+| Claude Code | `/plugin marketplace add tolgaki/work-iq-business-skills` then `/plugin install workiq-legal@work-iq-business-skills` |
 | Claude.ai and Claude Desktop | Upload the skill ZIPs from `node scripts/package.mjs` and add the Work IQ connector |
-| ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-cases`, then install **Work IQ Legal** from the Plugins Directory |
+| ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-business-skills`, then install **Work IQ Legal** from the Plugins Directory |
 | Gemini CLI | `gemini extensions install ./plugins/workiq-legal` from a clone of this repository |
 
-Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-cases/blob/main/docs/installation.md).
+Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md).
 
 ## Try it
 
@@ -47,4 +47,4 @@ Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-ca
 - "Build a chronology of the Fabrikam dispute from emails, meetings and documents since January."
 - "List every obligation and notice deadline in our top 20 supplier contracts for the next 90 days."
 
-More: [Usage guide](https://github.com/tolgaki/work-iq-cases/blob/main/docs/usage.md) and the [full skills catalog](https://github.com/tolgaki/work-iq-cases/blob/main/docs/skills-catalog.md).
+More: [Usage guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/usage.md) and the [full skills catalog](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/skills-catalog.md).

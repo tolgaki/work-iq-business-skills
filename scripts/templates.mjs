@@ -14,7 +14,7 @@ const LINKS = {
   workiqTools: "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
   workiqRepo: "https://github.com/microsoft/work-iq",
   workiqPolicy: "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-  repoDocs: "https://github.com/tolgaki/work-iq-cases/blob/main/docs",
+  repoDocs: "https://github.com/tolgaki/work-iq-business-skills/blob/main/docs",
 };
 
 const TOOL_LABEL = {
@@ -158,10 +158,10 @@ You need Work IQ access first. See [Prerequisites](${LINKS.repoDocs}/installatio
 
 | Host | Command or step |
 |---|---|
-| GitHub Copilot CLI | \`copilot plugin marketplace add tolgaki/work-iq-cases\` then \`copilot plugin install ${v.plugin}@${m.name}\` |
-| Claude Code | \`/plugin marketplace add tolgaki/work-iq-cases\` then \`/plugin install ${v.plugin}@${m.name}\` |
+| GitHub Copilot CLI | \`copilot plugin marketplace add tolgaki/work-iq-business-skills\` then \`copilot plugin install ${v.plugin}@${m.name}\` |
+| Claude Code | \`/plugin marketplace add tolgaki/work-iq-business-skills\` then \`/plugin install ${v.plugin}@${m.name}\` |
 | Claude.ai and Claude Desktop | Upload the skill ZIPs from \`node scripts/package.mjs\` and add the Work IQ connector |
-| ChatGPT and Codex | \`codex plugin marketplace add tolgaki/work-iq-cases\`, then install **${v.displayName}** from the Plugins Directory |
+| ChatGPT and Codex | \`codex plugin marketplace add tolgaki/work-iq-business-skills\`, then install **${v.displayName}** from the Plugins Directory |
 | Gemini CLI | \`gemini extensions install ./plugins/${v.plugin}\` from a clone of this repository |
 
 Full, per-host steps: [Installation guide](${LINKS.repoDocs}/installation.md).
