@@ -6,6 +6,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadCatalog, validate } from "./build.mjs";
+import { checkRecordedBindings, labCase, verifyBindings } from "./lab.mjs";
+import { directCalls } from "./recipes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -138,46 +140,41 @@ test("offline demo binds the same sources for direct and WIQR without executing 
   assert.match(demo.direct.arguments.entityUrls[1], /^\/chats\/demo-correctionChatId\/messages\/demo-correctionMessageId\?/);
 });
 
-test("every WIQR file binds only the two exact direct reads and returns both results", async () => {
-  const paths = {
-    file: /^\/drives\/\w+\/items\/\w+\?/,
-    mail: /^\/me\/messages\/\w+\?/,
-    approvalMail: /^\/me\/messages\/\w+\?.*sentDateTime,receivedDateTime,/,
-    event: /^\/me\/events\/\w+\?/,
-    invite: /^\/me\/events\/\w+\?.*,attendees,/,
-    chat: /^\/chats\/\w+\/messages\/\w+\?/,
-  };
+test("all shipped recipes bind multiline parameters and match documented direct batches", async () => {
+  const flagship = [];
   for (const v of await loadCatalog()) for (const s of v.skills) {
     const dir = join(ROOT, "plugins", v.plugin, "skills", s.name);
     const md = readFileSync(join(dir, "SKILL.md"), "utf8");
     assert.ok(md.includes(`Use ${s.name}. ${s.examples[0]} No writes.`), s.name);
     assert.ok(md.includes(`(fictional, not evidence):** ${s.sample}`), s.name);
-    if (s.evidence.some((r) => /:(mail|event|approvalMail|invite)$/.test(r))) assert.match(md, /delegated mailbox, skip this recipe/);
-    if (s.evidence.some((r) => r.endsWith(":file"))) assert.match(md, /metadata only/);
+    if (s.evidence.some((r) => /:(mail|event|approvalMail|invite|calendar|inbox)$/.test(r))) assert.match(md, /delegated mailbox, skip this recipe/);
+    if (s.evidence.some((r) => r.endsWith(":file"))) assert.match(md, /get_structured_text/);
     if (s.evidence.some((r) => r.endsWith(":chat"))) assert.match(md, /channel posts skip this recipe/);
-    const lines = readFileSync(join(dir, "references/evidence.wiqr"), "utf8").trim().split(/\r?\n/);
-    assert.equal(lines.length, 5, s.name);
-    assert.equal(lines[0], "wiqr/1.1");
-    const params = [];
-    const outputs = [];
-    for (const [i, source] of s.evidence.entries()) {
-      const [role, type] = source.split(":");
-      const name = `${role}Evidence`;
-      const [, binding, url] = lines[i + 2].match(/^(\w+) = fetch "([^"]+)"$/) ?? [];
-      assert.equal(binding, name, s.name);
-      assert.ok(md.includes("`" + url + "`"), s.name);
-      const expanded = url.replace(/\$\{@(\w+)\}/g, (_, key) => {
-        assert.ok(key.startsWith(role) && md.includes("`" + key + "`"), key);
-        params.push(`${key}: string`);
-        return `fixture${params.length}`;
-      });
-      assert.match(expanded, paths[type]);
-      assert.match(expanded, /^\/[\w/]+\?\$select=[a-zA-Z,]+$/);
-      outputs.push(`${name}: $${name}`);
-    }
-    assert.equal(lines[1], `params { ${params.join(", ")} }`);
-    assert.equal(lines[4], `output { ${outputs.join(", ")} }`);
-    assert.equal(params.length, new Set(params).size);
+    const item = labCase(v, s);
+    if (s.outcome) flagship.push(item);
+    const { plan, expected } = item;
+    for (const key of [...Object.keys(plan.values), ...Object.keys(expected)]) assert.ok(md.includes(`\`${key}\``), key);
+    for (const [, path] of plan.wiqr.matchAll(/(?:fetch|call_function) "([^"]+)"/g)) assert.ok(md.includes(`\`${path}\``));
+  }
+  assert.equal(checkRecordedBindings(flagship), flagship.length);
+});
+
+test("lab rejects the old inline params, arbitrary verbs, path fragments and ambiguous dates", async () => {
+  const catalogs = await loadCatalog();
+  const v = catalogs.find((v) => v.id === "sales");
+  const s = v.skills.find((s) => s.name === "pipeline-risk-review");
+  const { plan: { wiqr, values }, expected } = labCase(v, s);
+  assert.match(expected.nextMeetingEvidence, /attendees/);
+  assert.throws(() => verifyBindings(s, wiqr.replace(/params \{[^}]+\}/, "params { a: string, b: string }"), values), /one declaration/);
+  assert.throws(() => verifyBindings(s, wiqr.replace("call_function", "do_action"), values), /Unexpected statement/);
+  for (const id of ["../x", "%2F", "%252f", "a?b", "a#b", ""]) {
+    assert.throws(() => directCalls(s, { ...values, buyerMessageId: id }, "test"));
+  }
+  const exec = catalogs.find((v) => v.id === "executives");
+  const day = exec.skills.find((s) => s.name === "exec-command-center");
+  const fixture = labCase(exec, day).plan.values;
+  for (const end of ["2026-02-30T00:00:00Z", fixture.meetingsStartUtc, "2026-12-03"]) {
+    assert.throws(() => directCalls(day, { ...fixture, meetingsEndUtc: end }, "test"));
   }
 });
 
@@ -216,10 +213,10 @@ test("every upload carries recipes and a license; only standard bundles local MC
     assert.ok(!chat.includes("mcp.json"));
     assert.deepEqual(standard.filter((f) => f !== "mcp.json").sort(), chat.sort());
     assert.ok(standard.includes("mcp.json"));
-    for (const { name } of v.skills) {
+    for (const { name, outcome } of v.skills) {
       const claude = list(`claude-skills/${name}.zip`);
       assert.ok(claude.includes(`${name}/LICENSE`));
-      for (const file of ["SKILL.md", "references/evidence.wiqr"]) {
+      for (const file of ["SKILL.md", "references/evidence.wiqr", ...(outcome ? ["scripts/check.mjs", "scripts/common.mjs"] : [])]) {
         assert.ok(chat.includes(`skills/${name}/${file}`));
         assert.ok(claude.includes(`${name}/${file}`));
       }

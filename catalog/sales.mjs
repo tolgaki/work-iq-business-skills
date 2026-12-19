@@ -290,7 +290,9 @@ export default {
     {
       name: "pipeline-risk-review",
       sample: "Keep C-41 recorded as Commit. Friday is at risk because the buyer's review starts Monday; verify an exception.",
-      evidence: ["forecast:file", "buyer:mail"],
+      evidence: ["forecast:file", "buyer:mail", "nextMeeting:invite"],
+      exampleInput: { complete: true, sources: ["CRM", "Buyer", "Invite"], deals: [{ id: "C-41", category: "Commit", close: "2026-12-04", buyerReview: "2026-12-07", meetingConfirmed: false }] },
+      outcome: "Join a dated CRM export, latest buyer milestone and scheduled review by opportunity ID. Compare ISO business dates in the agreed time zone. A cancelled or unaccepted invitation is not a confirmed next step. Flag conflicting dates without changing the recorded category. Verify later corrections for each flagged deal.",
       check: "Match by opportunity ID, not just account. Compare the buyer milestone with CRM close date and category; an internal forecast call is not buyer commitment.",
       scenario: "Pipeline risk reviews",
       title: "Pipeline risk review",

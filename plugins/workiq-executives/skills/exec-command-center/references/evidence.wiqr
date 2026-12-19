@@ -1,5 +1,10 @@
 wiqr/1.1
-params { meetingEventId: string, decisionMessageId: string }
-meetingEvidence = fetch "/me/events/${@meetingEventId}?$select=id,subject,start,end,organizer,isCancelled,webLink"
-decisionEvidence = fetch "/me/messages/${@decisionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { meetingEvidence: $meetingEvidence, decisionEvidence: $decisionEvidence }
+params {
+  meetingsStartUtc: string
+  meetingsEndUtc: string
+  decisionsStartUtc: string
+  decisionsEndUtc: string
+}
+meetingsEvidence = fetch "/me/calendarView?startDateTime=${@meetingsStartUtc}&endDateTime=${@meetingsEndUtc}&$select=id,subject,start,end,isCancelled,organizer,webLink&$top=50"
+decisionsEvidence = fetch "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge ${@decisionsStartUtc} and receivedDateTime lt ${@decisionsEndUtc}&$orderby=receivedDateTime desc&$select=id,subject,from,receivedDateTime,conversationId,importance,webLink&$top=50"
+output { meetingsEvidence: $meetingsEvidence, decisionsEvidence: $decisionsEvidence }

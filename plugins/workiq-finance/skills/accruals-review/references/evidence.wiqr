@@ -1,5 +1,9 @@
 wiqr/1.1
-params { accrualsDriveId: string, accrualsItemId: string, receiptMessageId: string }
-accrualsEvidence = fetch "/drives/${@accrualsDriveId}/items/${@accrualsItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  accrualsUrl: string
+  receiptMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @accrualsUrl, returnContent: true }
 receiptEvidence = fetch "/me/messages/${@receiptMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { accrualsEvidence: $accrualsEvidence, receiptEvidence: $receiptEvidence }
+output { documentsEvidence: $documentsEvidence, receiptEvidence: $receiptEvidence }

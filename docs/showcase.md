@@ -2,7 +2,7 @@
 
 These are **fictional exercises**, not customer data or recorded results. Use them as a tabletop exercise, or create equivalent records in an approved test tenant. For a tabletop run, supply the facts below and ask for an answer labelled **Not grounded in Work IQ**. For a live exercise use real returned links, not the example labels.
 
-Run `npm run demo -- <skill-name>` from a clone to inspect the direct and WIQR requests. In a connected host, run each prompt once with “use direct reads” and once with “use WIQR for the paired reads if available”. Add “no writes”. Compare evidence and decisions, not wording.
+Run `npm run demo -- <skill-name>` from a clone to inspect the direct and WIQR requests. In a connected host, run each prompt once with “use direct reads” and once with “use WIQR if supported and all sources are in scope”. Add “no writes”. Compare evidence and decisions, not wording. For executable calculations and a scored comparison, see [outcome evaluation](outcomes.md).
 
 ## Finance
 

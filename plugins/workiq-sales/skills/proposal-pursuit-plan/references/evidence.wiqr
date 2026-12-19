@@ -1,5 +1,9 @@
 wiqr/1.1
-params { tenderDriveId: string, tenderItemId: string, buyerMessageId: string }
-tenderEvidence = fetch "/drives/${@tenderDriveId}/items/${@tenderItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  tenderUrl: string
+  buyerMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @tenderUrl, returnContent: true }
 buyerEvidence = fetch "/me/messages/${@buyerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { tenderEvidence: $tenderEvidence, buyerEvidence: $buyerEvidence }
+output { documentsEvidence: $documentsEvidence, buyerEvidence: $buyerEvidence }

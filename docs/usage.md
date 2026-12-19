@@ -8,7 +8,7 @@ Start with [six worked decisions](showcase.md). Each skill supports [direct Work
 2. Give the job, subject and relevant period or link. Name a shared mailbox or Teams channel explicitly. You do **not** need to look up IDs, paste a recipe or know the tool names.
 3. For figures, contract wording or a full queue, make sure the original is readable. For CRM, ticketing or finance systems, you'll need an authorised connector read or a dated export for exact records. With only search hits, expect leads and gaps, not verified totals.
 
-**Which route?** Start with direct reads. Ask for “WIQR if supported” when repeating the same two source checks. Open the [catalog](skills-catalog.md) for the exact skill and its recipe. The assistant resolves the IDs. Use direct reads for one source, a different source mix, a delegated mailbox or a Teams channel. A denial stops the affected work on either route.
+**Which route?** Start with direct reads. Ask for “WIQR if supported” to repeat a defined collection of documents, messages or time windows. Open the [catalog](skills-catalog.md) for the exact skill and its recipe. The assistant resolves the IDs. Use direct reads for a subset, a different source mix, a delegated mailbox or a Teams channel. A denial stops the affected work on either route. Six [worked workflows](outcomes.md) also run local calculations when the host permits them.
 
 ## Asking for help
 

@@ -1,5 +1,9 @@
 wiqr/1.1
-params { bankReportDriveId: string, bankReportItemId: string, remittanceMessageId: string }
-bankReportEvidence = fetch "/drives/${@bankReportDriveId}/items/${@bankReportItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  bankReportUrl: string
+  remittanceMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @bankReportUrl, returnContent: true }
 remittanceEvidence = fetch "/me/messages/${@remittanceMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { bankReportEvidence: $bankReportEvidence, remittanceEvidence: $remittanceEvidence }
+output { documentsEvidence: $documentsEvidence, remittanceEvidence: $remittanceEvidence }

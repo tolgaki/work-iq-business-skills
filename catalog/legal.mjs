@@ -337,8 +337,10 @@ export default {
     },
     {
       name: "obligations-deadline-tracker",
-      sample: "The notice clause requires receipt. A dispatch email alone leaves completion unverified; obtain delivery evidence.",
-      evidence: ["contract:file", "trigger:mail"],
+      sample: "For a December 31 renewal with 30 calendar days' advance notice, check receipt by December 1. Dispatch alone does not prove delivery.",
+      evidence: ["contract:file", "amendment:file", "trigger:mail"],
+      exampleInput: { complete: true, sources: ["Agreement", "Amendment", "Delivery"], obligations: [{ id: "8.1", basis: "calendar", confirmed: true, trigger: "2026-12-31", offsetDays: -30 }] },
+      outcome: "Verify which signed amendment controls each obligation and whether receipt, not dispatch, starts the clock. Only calculate a whole calendar-day offset when the trigger, local date and counting convention are established. Use negative offsets for advance notice. Refer holidays, business days, disputed receipt and ambiguous clauses to counsel.",
       check: "Distinguish dispatch from deemed receipt and calendar from business days. Show trigger, counting rule, holidays and uncertainty before giving a deadline.",
       scenario: "Obligations and deadlines tracker",
       title: "Obligations and deadlines tracker",

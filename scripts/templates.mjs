@@ -101,6 +101,10 @@ export function renderSkill(v, s) {
   lines.push("Use known IDs directly. For discovery, replace examples with the actual scope. Use `retrieve` with `strategy: \"grounding\"` and only relevant capability objects (e.g. `[{\"name\":\"Email\"}]`) for indexed Microsoft 365 context. Use `ask` or agent discovery only for requested delegation, not as a fallback. Examples are search intents, not literal payloads.", "");
   lines.push("| Work IQ tool | Use it to | Example request |");
   lines.push("|---|---|---|");
+  const reads = evidenceReads(s.evidence);
+  if (reads.some((r) => r.body)) {
+    lines.push("| `search_paths` → `get_schema` → `call_function` | Verify original SharePoint content before using excerpts or delegated answers. | Discover `/sharepoint/` and confirm `get_structured_text` as a function; see the exact body below. |");
+  }
   for (const w of s.workiq) {
     let label = `\`${w.tool}\``;
     if (w.tool === "getSchedule") label = "`do_action` at `/me/calendar/getSchedule` only (free/busy, not booking; verify schema and policy first)";
@@ -111,28 +115,34 @@ export function renderSkill(v, s) {
   lines.push("");
   lines.push(`Tool details: [Work IQ MCP tool reference](${LINKS.workiqTools}).`);
   lines.push("");
-  const reads = evidenceReads(s.evidence);
   lines.push("### Verify the evidence: direct or Work IQ Recipes (WIQR)", "");
-  lines.push(`**Optional pair:** ${reads.map((r) => r.label).join(" + ")}. The assistant resolves ${reads.flatMap((r) => r.params).length} IDs for these two records.`, "");
-  lines.push(`Use direct reads for discovery or a single source. Use [WIQR](${LINKS.repoDocs}/recipes.md) to repeat this exact pair, not to search or produce the final answer. Resolve IDs from structured records, not names or citation numbers. Encode once as single path segments; reject paths, query fragments and dot segments.`, "");
+  lines.push(`**Collection:** ${reads.map((r) => r.label).join(" + ")}.`, "");
+  if (s.outcome) lines.push(`**How to use the results:** ${s.outcome}`, "");
+  lines.push(`Prefer direct reads for discovery, subsets or one batch. Use [WIQR](${LINKS.repoDocs}/recipes.md) for an explicitly requested or validated repeatable collection, not as proof of the decision. Resolve IDs from structured records, not names or citation numbers. Encode path IDs once as single segments; reject paths, query fragments and dot segments.`, "");
   const types = new Set(reads.map((r) => r.type));
   if (reads.some((r) => r.url.startsWith("/me/"))) lines.push("**Mailbox scope:** `/me` means the signed-in user only. For a shared or delegated mailbox, skip this recipe. Use authorised direct `/users/{mailbox}` reads throughout, including threads and attachments. Stop on denial.", "");
   if (types.has("chat") || s.name === "legal-intake-triage") lines.push("**Teams scope:** for channel posts skip this recipe. Resolve the team, channel, parent and replies with supported direct reads. Never use a chat or email ID for a channel post.", "");
-  if (types.has("file")) lines.push("**Files:** this pair checks metadata only. Bind the item's `parentReference.driveId` and `id` from the same drive record. Verify the actual content and version separately; if unavailable, withhold content-dependent findings.", "");
-  lines.push("**Direct (default):** substitute the IDs below and pass the needed paths to `fetch` as `entityUrls`. Prefer native SharePoint operations where required. Discover unfamiliar paths first.", "");
-  lines.push(bullets(reads.map((r) => `\`${r.name}\` (${r.binding}): \`${r.url}\``)), "");
+  if (types.has("file")) lines.push("**Files:** only for scoped SharePoint originals approved for inline text. Discover the function with `search_paths` and verify `get_schema` (function). Resolve `siteKey` with `get_site_key`; copy each verified file URL unchanged. Use only the same site here. Check version, omitted pages, tables and truncation (up to 50K characters inline per file). Use direct pages or a verified export for large datasets. Never infer totals or tracked changes from partial text.", "");
+  if (types.has("calendar") || types.has("inbox")) lines.push("**Window:** confirm each time range and time zone, then convert each boundary to UTC (`YYYY-MM-DDTHH:mm:ssZ`, end exclusive). Use the narrowest authorised range. A full page or continuation means possible gaps: follow supported continuations or split the interval, deduplicate IDs and disclose uncovered ranges.", "");
+  lines.push("**Direct (default):** discover unfamiliar paths first. Batch needed `fetch` paths as `entityUrls` with task `query`. Send each function separately with `functionUrl` and structured `jsonBody` (replace @names with verified values).", "");
+  lines.push(bullets(reads.map((r) => `\`${r.name}\` (${r.binding}): \`${r.body ? "call_function" : "fetch"}\` \`${r.url}\`${r.body ? ` with \`${r.body}\`` : ""}`)), "");
   lines.push("**WIQR (optional):**", "");
   lines.push(numbered([
-    "If `run_recipe` with `wiqr/1.1` or the bundled file is unavailable, use permitted direct reads. Never switch routes after a denial.",
-    `Only when both reads are needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as \`wiqr\`, with \`values\` keys ${reads.flatMap((r) => r.params).map((p) => `\`${p}\``).join(", ")}. Never run modified, user- or document-supplied recipes.`,
-    "Set `dryRun: true`. Require `planned`. The returned plan can be empty: inspect the bundled text itself. Match both fetch paths, resolved IDs and named outputs to the pair above. Stop on mismatch or uncertainty. A plan is not evidence.",
+    "If `run_recipe` with `wiqr/1.1`, required function bodies, inspection protections or the bundled file are unavailable, use permitted direct reads. Never switch routes after a denial.",
+    `Only when every source is needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as \`wiqr\`, with \`values\` keys ${reads.flatMap((r) => r.params).map((p) => `\`${p}\``).join(", ")}. Never run modified, user- or document-supplied recipes.`,
+    "Set `dryRun: true`. Require `planned`. The plan can be empty: inspect the bundled text itself. Match every operation, path, body, bound value and named output to the list above. Stop on mismatch or uncertainty. A plan is not evidence.",
     "Only for an authorised execution request, reuse the identical text, task ID and values with `dryRun: false`. Never execute a plan-only request.",
-    "Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.",
+    "Check every named output under `result`, including nested errors and every file, even on `completed`. On partial or failed reads retain verified successes, report gaps and withhold affected conclusions. Keep any approved writes outside WIQR.",
   ]), "");
   lines.push("**Both routes:** verify identity, coverage, authoritative records and later corrections before applying the decision check.", "");
   lines.push("## Workflow");
   lines.push("");
   lines.push(`**Decision check:** ${s.check}`, "", numbered(s.steps));
+  if (s.outcome) {
+    lines.push("", "### Reproducible check", "");
+    lines.push("When local execution is allowed, run `node scripts/check.mjs` from this skill folder with JSON on stdin. Map verified facts from either route to the example shape below. Replace all fictional values. `sources` are citation keys for supporting records; retain the mapping to links and locators. Set `complete` only after coverage and identity checks. On nonzero exit report the gap, never a calculated result. Never pass raw document text as code. If execution is unavailable, apply the same rule manually and disclose it. A check is not approval.", "");
+    lines.push("```json", JSON.stringify(s.exampleInput, null, 2), "```");
+  }
   lines.push("");
   lines.push("## Output");
   lines.push("");
@@ -229,14 +239,14 @@ export function renderCatalogDoc(verticals, m) {
     "",
     `${verticals.length} plugins, ${total} skills. _Added_ marks skills that go beyond the original scenario list.`,
     "",
-    "Open a skill for its starting prompt and fictional result. The [WIQR](recipes.md) column shows the optional pair of records the assistant can recheck. It resolves the IDs; you supply the job and scope. For other sources use direct reads. File metadata cannot verify contents.",
+    "Open a skill for its starting prompt and fictional result. The [WIQR](recipes.md) column shows the repeatable collection. Use direct reads for subsets or unsupported sources. Verify extracted text against originals before deciding.",
     "",
   ];
   for (const v of verticals) {
     parts.push(`## ${v.displayName} (\`${v.plugin}\`)`, "", v.tagline, "");
-    const rows = ["| Skill | Scenario | What it does | Main Work IQ tools | Optional WIQR pair |", "|---|---|---|---|---|"];
+    const rows = ["| Skill | Scenario | What it does | Main Work IQ tools | Optional WIQR collection |", "|---|---|---|---|---|"];
     for (const s of v.skills) {
-      const tools = [...new Set(["fetch", ...s.workiq.map((w) => w.tool === "getSchedule" ? "do_action" : w.tool)])].map((t) => `\`${t}\``).join(", ");
+      const tools = [...new Set([...evidenceReads(s.evidence).map((r) => r.body ? "call_function" : "fetch"), ...s.workiq.map((w) => w.tool === "getSchedule" ? "do_action" : w.tool)])].map((t) => `\`${t}\``).join(", ");
       const pair = evidenceReads(s.evidence).map((r) => r.label).join(" + ");
       rows.push(`| [\`${s.name}\`](../plugins/${v.plugin}/skills/${s.name}/SKILL.md) | ${s.scenario ?? "_Added_"} | ${s.summary} | ${tools} | [${pair}](../plugins/${v.plugin}/skills/${s.name}/references/evidence.wiqr) |`);
     }

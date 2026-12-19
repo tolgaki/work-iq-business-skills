@@ -1,5 +1,11 @@
 wiqr/1.1
-params { generalLedgerDriveId: string, generalLedgerItemId: string, subledgerDriveId: string, subledgerItemId: string }
-generalLedgerEvidence = fetch "/drives/${@generalLedgerDriveId}/items/${@generalLedgerItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-subledgerEvidence = fetch "/drives/${@subledgerDriveId}/items/${@subledgerItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { generalLedgerEvidence: $generalLedgerEvidence, subledgerEvidence: $subledgerEvidence }
+params {
+  siteKey: string
+  generalLedgerUrl: string
+  subledgerUrl: string
+  priorReconciliationUrl: string
+  confirmationMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, files: [{ fileUrl: @generalLedgerUrl, returnContent: true }, { fileUrl: @subledgerUrl, returnContent: true }, { fileUrl: @priorReconciliationUrl, returnContent: true }] }
+confirmationEvidence = fetch "/me/messages/${@confirmationMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { documentsEvidence: $documentsEvidence, confirmationEvidence: $confirmationEvidence }

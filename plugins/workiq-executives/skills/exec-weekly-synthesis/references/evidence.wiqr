@@ -1,5 +1,10 @@
 wiqr/1.1
-params { reviewEventId: string, updateMessageId: string }
-reviewEvidence = fetch "/me/events/${@reviewEventId}?$select=id,subject,start,end,organizer,isCancelled,webLink"
-updateEvidence = fetch "/me/messages/${@updateMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+params {
+  reviewStartUtc: string
+  reviewEndUtc: string
+  updateStartUtc: string
+  updateEndUtc: string
+}
+reviewEvidence = fetch "/me/calendarView?startDateTime=${@reviewStartUtc}&endDateTime=${@reviewEndUtc}&$select=id,subject,start,end,isCancelled,organizer,webLink&$top=50"
+updateEvidence = fetch "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge ${@updateStartUtc} and receivedDateTime lt ${@updateEndUtc}&$orderby=receivedDateTime desc&$select=id,subject,from,receivedDateTime,conversationId,importance,webLink&$top=50"
 output { reviewEvidence: $reviewEvidence, updateEvidence: $updateEvidence }

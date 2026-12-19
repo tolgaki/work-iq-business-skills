@@ -1,5 +1,9 @@
 wiqr/1.1
-params { populationDriveId: string, populationItemId: string, approvalMessageId: string }
-populationEvidence = fetch "/drives/${@populationDriveId}/items/${@populationItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  populationUrl: string
+  approvalMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @populationUrl, returnContent: true }
 approvalEvidence = fetch "/me/messages/${@approvalMessageId}?$select=id,subject,from,sentDateTime,receivedDateTime,conversationId,webLink,body"
-output { populationEvidence: $populationEvidence, approvalEvidence: $approvalEvidence }
+output { documentsEvidence: $documentsEvidence, approvalEvidence: $approvalEvidence }

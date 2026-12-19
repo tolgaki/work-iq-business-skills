@@ -1,5 +1,9 @@
 wiqr/1.1
-params { resolutionMessageId: string, validationDriveId: string, validationItemId: string }
+params {
+  siteKey: string
+  validationUrl: string
+  resolutionMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @validationUrl, returnContent: true }
 resolutionEvidence = fetch "/me/messages/${@resolutionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-validationEvidence = fetch "/drives/${@validationDriveId}/items/${@validationItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { resolutionEvidence: $resolutionEvidence, validationEvidence: $validationEvidence }
+output { documentsEvidence: $documentsEvidence, resolutionEvidence: $resolutionEvidence }

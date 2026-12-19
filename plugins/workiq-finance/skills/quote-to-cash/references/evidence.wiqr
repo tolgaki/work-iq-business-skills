@@ -1,5 +1,9 @@
 wiqr/1.1
-params { orderDriveId: string, orderItemId: string, acceptanceMessageId: string }
-orderEvidence = fetch "/drives/${@orderDriveId}/items/${@orderItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  orderUrl: string
+  acceptanceMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @orderUrl, returnContent: true }
 acceptanceEvidence = fetch "/me/messages/${@acceptanceMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { orderEvidence: $orderEvidence, acceptanceEvidence: $acceptanceEvidence }
+output { documentsEvidence: $documentsEvidence, acceptanceEvidence: $acceptanceEvidence }

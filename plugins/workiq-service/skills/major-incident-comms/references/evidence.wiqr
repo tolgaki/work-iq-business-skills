@@ -1,5 +1,9 @@
 wiqr/1.1
-params { incidentChatId: string, incidentMessageId: string, approvalMessageId: string }
+params {
+  incidentChatId: string
+  incidentMessageId: string
+  approvalMessageId: string
+}
 incidentEvidence = fetch "/chats/${@incidentChatId}/messages/${@incidentMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
 approvalEvidence = fetch "/me/messages/${@approvalMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
 output { incidentEvidence: $incidentEvidence, approvalEvidence: $approvalEvidence }

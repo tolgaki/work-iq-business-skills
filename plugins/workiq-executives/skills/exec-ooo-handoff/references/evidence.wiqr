@@ -1,5 +1,8 @@
 wiqr/1.1
-params { meetingEventId: string, coverMessageId: string }
+params {
+  meetingEventId: string
+  coverMessageId: string
+}
 meetingEvidence = fetch "/me/events/${@meetingEventId}?$select=id,subject,start,end,organizer,isCancelled,webLink"
 coverEvidence = fetch "/me/messages/${@coverMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
 output { meetingEvidence: $meetingEvidence, coverEvidence: $coverEvidence }

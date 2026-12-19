@@ -1,5 +1,9 @@
 wiqr/1.1
-params { registerDriveId: string, registerItemId: string, signoffMessageId: string }
-registerEvidence = fetch "/drives/${@registerDriveId}/items/${@registerItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  registerUrl: string
+  signoffMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @registerUrl, returnContent: true }
 signoffEvidence = fetch "/me/messages/${@signoffMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { registerEvidence: $registerEvidence, signoffEvidence: $signoffEvidence }
+output { documentsEvidence: $documentsEvidence, signoffEvidence: $signoffEvidence }

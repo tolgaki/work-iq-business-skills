@@ -1,5 +1,8 @@
 wiqr/1.1
-params { agendaDriveId: string, agendaItemId: string, minutesDriveId: string, minutesItemId: string }
-agendaEvidence = fetch "/drives/${@agendaDriveId}/items/${@agendaItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-minutesEvidence = fetch "/drives/${@minutesDriveId}/items/${@minutesItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { agendaEvidence: $agendaEvidence, minutesEvidence: $minutesEvidence }
+params {
+  siteKey: string
+  agendaUrl: string
+  minutesUrl: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, files: [{ fileUrl: @agendaUrl, returnContent: true }, { fileUrl: @minutesUrl, returnContent: true }] }
+output { documentsEvidence: $documentsEvidence }

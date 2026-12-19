@@ -1,5 +1,8 @@
 wiqr/1.1
-params { publishedDriveId: string, publishedItemId: string, baselineDriveId: string, baselineItemId: string }
-publishedEvidence = fetch "/drives/${@publishedDriveId}/items/${@publishedItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-baselineEvidence = fetch "/drives/${@baselineDriveId}/items/${@baselineItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { publishedEvidence: $publishedEvidence, baselineEvidence: $baselineEvidence }
+params {
+  siteKey: string
+  publishedUrl: string
+  baselineUrl: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, files: [{ fileUrl: @publishedUrl, returnContent: true }, { fileUrl: @baselineUrl, returnContent: true }] }
+output { documentsEvidence: $documentsEvidence }

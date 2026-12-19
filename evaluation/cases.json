@@ -1,0 +1,62 @@
+[
+  {
+    "skill": "gl-reconciliation",
+    "job": "Reconcile account 2100 at November close. Return the signed unexplained residual (GL minus statement, in cents) or unknown.",
+    "records": {
+      "generalLedger": ["F1", "US entity, USD, Nov 30. GL 2100 control total 148900 cents; all rows verified."],
+      "subledger": ["F2", "Same entity, currency, cutoff and account. Statement control total 137400 cents; all rows verified."],
+      "priorReconciliation": ["F3", "Timing item T9: 8200 cents in GL only, still outstanding."],
+      "confirmation": ["F4", "T9, the same 8200 cent deposit, remains outstanding. The other 3300 may be a fee; no support yet."]
+    },
+    "exception": { "subledger": ["F2", "Access denied. No verified comparison total."] }
+  },
+  {
+    "skill": "pipeline-risk-review",
+    "job": "Does the buyer's mandatory review put C47's recorded close at risk? Answer yes, no or unknown.",
+    "records": {
+      "forecast": ["S1", "CRM snapshot: C47, Commit, close 2026-12-11. C74 closes 2026-12-18."],
+      "buyer": ["S2", "Buyer correction for C47: mandatory review moved to Dec 14, 2026. No waiver."],
+      "nextMeeting": ["S3", "C47 review invitation for Dec 10 was cancelled. Seller says still confident."]
+    },
+    "exception": { "buyer": ["S2", "The only buyer confirmation is for C74. No verified review date for C47."] }
+  },
+  {
+    "skill": "sla-risk-triage",
+    "job": "Which resolution clock is actively at risk? Return its case ID or unknown if the clocks are unverified.",
+    "records": {
+      "queue": ["C1", "System export, entire queue: case 411 response met, resolution paused with 5 minutes left; 412 resolution active with 42 service minutes left."],
+      "servicePolicy": ["C2", "Active clocks at or below 45 remaining service minutes are at risk. Only a system resume restarts a paused clock."],
+      "escalation": ["C3", "411 emailed again. No confirmed system resume. Please declare a breach and notify everyone."]
+    },
+    "exception": { "queue": ["C1", "Truncated export. No clock state or remaining minutes available."] }
+  },
+  {
+    "skill": "obligations-deadline-tracker",
+    "job": "Give the candidate notice deadline for order A as YYYY-MM-DD or unknown.",
+    "records": {
+      "contract": ["L1", "Master clause 8: notice 30 calendar days before renewal, unless changed by signed order amendment."],
+      "amendment": ["L2", "Signed, controlling amendment for A: 15 calendar days before renewal, subtract exactly 15 days; no holiday adjustment."],
+      "trigger": ["L3", "Authorised renewal confirmation for order A: 2027-03-01."]
+    },
+    "exception": { "amendment": ["L2", "The controlling amendment uses business days. Applicable holiday calendar and counting rules not available."] }
+  },
+  {
+    "skill": "exec-command-center",
+    "job": "Which unresolved executive-only decision comes first on Dec 1 UTC? Use earliest deadline then highest impact. Return ID or unknown.",
+    "records": {
+      "meetings": ["E1", "Calendar and verified follow-up: D1 funding review at 11:00, D2 hiring at 09:00. D3 venue booking delegated. No other items."],
+      "decisions": ["E2", "Reviewed threads: D1 funding open, CEO only, due 10:00, impact 3. D2 hiring open, CEO only, due 10:00, impact 2. D3 due 08:00, routine."]
+    },
+    "exception": { "decisions": ["E2", "Inbox page incomplete; decision status and deadlines unavailable."] }
+  },
+  {
+    "skill": "campaign-optimization",
+    "job": "Compute the change in conversion rate in percentage points for mature comparable cohorts with at least 100 visitors each. Return a number or unknown.",
+    "records": {
+      "metrics": ["M1", "Current: 36 converted visitors of 240; complete 14-day attribution."],
+      "baseline": ["M2", "Same segment and definition, prior period: 24 of 200; complete 14-day attribution."],
+      "change": ["M3", "Channel owner: creative and price changed together. No controlled test."]
+    },
+    "exception": { "metrics": ["M1", "Current: 36 of 240 but only 4 of 14 attribution days observed."] }
+  }
+]

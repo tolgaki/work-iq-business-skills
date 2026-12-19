@@ -1,5 +1,10 @@
 wiqr/1.1
-params { metricsDriveId: string, metricsItemId: string, incidentChatId: string, incidentMessageId: string }
-metricsEvidence = fetch "/drives/${@metricsDriveId}/items/${@metricsItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  metricsUrl: string
+  incidentChatId: string
+  incidentMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @metricsUrl, returnContent: true }
 incidentEvidence = fetch "/chats/${@incidentChatId}/messages/${@incidentMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
-output { metricsEvidence: $metricsEvidence, incidentEvidence: $incidentEvidence }
+output { documentsEvidence: $documentsEvidence, incidentEvidence: $incidentEvidence }

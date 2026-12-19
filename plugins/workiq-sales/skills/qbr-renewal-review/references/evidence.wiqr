@@ -1,5 +1,9 @@
 wiqr/1.1
-params { outcomesDriveId: string, outcomesItemId: string, renewalMessageId: string }
-outcomesEvidence = fetch "/drives/${@outcomesDriveId}/items/${@outcomesItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  outcomesUrl: string
+  renewalMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @outcomesUrl, returnContent: true }
 renewalEvidence = fetch "/me/messages/${@renewalMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { outcomesEvidence: $outcomesEvidence, renewalEvidence: $renewalEvidence }
+output { documentsEvidence: $documentsEvidence, renewalEvidence: $renewalEvidence }

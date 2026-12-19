@@ -1,5 +1,9 @@
 wiqr/1.1
-params { briefDriveId: string, briefItemId: string, correctionMessageId: string }
-briefEvidence = fetch "/drives/${@briefDriveId}/items/${@briefItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  briefUrl: string
+  correctionMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @briefUrl, returnContent: true }
 correctionEvidence = fetch "/me/messages/${@correctionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { briefEvidence: $briefEvidence, correctionEvidence: $correctionEvidence }
+output { documentsEvidence: $documentsEvidence, correctionEvidence: $correctionEvidence }

@@ -1,5 +1,8 @@
 wiqr/1.1
-params { copyDriveId: string, copyItemId: string, proofDriveId: string, proofItemId: string }
-copyEvidence = fetch "/drives/${@copyDriveId}/items/${@copyItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-proofEvidence = fetch "/drives/${@proofDriveId}/items/${@proofItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { copyEvidence: $copyEvidence, proofEvidence: $proofEvidence }
+params {
+  siteKey: string
+  copyUrl: string
+  proofUrl: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, files: [{ fileUrl: @copyUrl, returnContent: true }, { fileUrl: @proofUrl, returnContent: true }] }
+output { documentsEvidence: $documentsEvidence }

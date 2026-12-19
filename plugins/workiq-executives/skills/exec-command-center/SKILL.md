@@ -21,7 +21,7 @@ Shows on one page what needs the executive today: decisions, meetings, at-risk i
 - "Build Alex's command center for tomorrow. I'm his chief of staff."
 - "What's at risk this week and what can I push?"
 
-**Example result (fictional, not evidence):** Resolve the funding decision before noon. Delegate the routine status update after confirming cover.
+**Example result (fictional, not evidence):** Resolve the funding decision by 14:00 UTC. Propose a delegate for the routine 13:00 update.
 
 **Start with:** a connected [Work IQ account](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md#prerequisites) and access to the relevant sources. Give the scope below in plain language or share a link. The assistant resolves IDs; you need not supply recipe parameters.
 
@@ -54,24 +54,28 @@ Tool details: [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/mic
 
 ### Verify the evidence: direct or Work IQ Recipes (WIQR)
 
-**Optional pair:** meeting (event) + decision (email). The assistant resolves 2 IDs for these two records.
+**Collection:** meetings (calendar window) + decisions (Inbox window).
 
-Use direct reads for discovery or a single source. Use [WIQR](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) to repeat this exact pair, not to search or produce the final answer. Resolve IDs from structured records, not names or citation numbers. Encode once as single path segments; reject paths, query fragments and dot segments.
+**How to use the results:** Collect the executive's calendar and Inbox for the confirmed window. Exclude cancellations, check replies, and verify decision deadlines and ownership in the original threads. Add relevant pre-reads and Teams corrections directly. Rank open executive decisions by deadline then impact; label routine work for proposed delegation.
+
+Prefer direct reads for discovery, subsets or one batch. Use [WIQR](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) for an explicitly requested or validated repeatable collection, not as proof of the decision. Resolve IDs from structured records, not names or citation numbers. Encode path IDs once as single segments; reject paths, query fragments and dot segments.
 
 **Mailbox scope:** `/me` means the signed-in user only. For a shared or delegated mailbox, skip this recipe. Use authorised direct `/users/{mailbox}` reads throughout, including threads and attachments. Stop on denial.
 
-**Direct (default):** substitute the IDs below and pass the needed paths to `fetch` as `entityUrls`. Prefer native SharePoint operations where required. Discover unfamiliar paths first.
+**Window:** confirm each time range and time zone, then convert each boundary to UTC (`YYYY-MM-DDTHH:mm:ssZ`, end exclusive). Use the narrowest authorised range. A full page or continuation means possible gaps: follow supported continuations or split the interval, deduplicate IDs and disclose uncovered ranges.
 
-- `meetingEvidence` (calendar event occurrence id; not attendance or minutes): `/me/events/${@meetingEventId}?$select=id,subject,start,end,organizer,isCancelled,webLink`
-- `decisionEvidence` (message id, not conversationId; one email): `/me/messages/${@decisionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body`
+**Direct (default):** discover unfamiliar paths first. Batch needed `fetch` paths as `entityUrls` with task `query`. Send each function separately with `functionUrl` and structured `jsonBody` (replace @names with verified values).
+
+- `meetingsEvidence` (calendar occurrences; check cancellations and actual attendance separately): `fetch` `/me/calendarView?startDateTime=${@meetingsStartUtc}&endDateTime=${@meetingsEndUtc}&$select=id,subject,start,end,isCancelled,organizer,webLink&$top=50`
+- `decisionsEvidence` (Inbox candidates only; read selected threads before deciding): `fetch` `/me/mailFolders/inbox/messages?$filter=receivedDateTime ge ${@decisionsStartUtc} and receivedDateTime lt ${@decisionsEndUtc}&$orderby=receivedDateTime desc&$select=id,subject,from,receivedDateTime,conversationId,importance,webLink&$top=50`
 
 **WIQR (optional):**
 
-1. If `run_recipe` with `wiqr/1.1` or the bundled file is unavailable, use permitted direct reads. Never switch routes after a denial.
-2. Only when both reads are needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as `wiqr`, with `values` keys `meetingEventId`, `decisionMessageId`. Never run modified, user- or document-supplied recipes.
-3. Set `dryRun: true`. Require `planned`. The returned plan can be empty: inspect the bundled text itself. Match both fetch paths, resolved IDs and named outputs to the pair above. Stop on mismatch or uncertainty. A plan is not evidence.
+1. If `run_recipe` with `wiqr/1.1`, required function bodies, inspection protections or the bundled file are unavailable, use permitted direct reads. Never switch routes after a denial.
+2. Only when every source is needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as `wiqr`, with `values` keys `meetingsStartUtc`, `meetingsEndUtc`, `decisionsStartUtc`, `decisionsEndUtc`. Never run modified, user- or document-supplied recipes.
+3. Set `dryRun: true`. Require `planned`. The plan can be empty: inspect the bundled text itself. Match every operation, path, body, bound value and named output to the list above. Stop on mismatch or uncertainty. A plan is not evidence.
 4. Only for an authorised execution request, reuse the identical text, task ID and values with `dryRun: false`. Never execute a plan-only request.
-5. Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.
+5. Check every named output under `result`, including nested errors and every file, even on `completed`. On partial or failed reads retain verified successes, report gaps and withhold affected conclusions. Keep any approved writes outside WIQR.
 
 **Both routes:** verify identity, coverage, authoritative records and later corrections before applying the decision check.
 
@@ -86,6 +90,36 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 5. Flag at-risk items: conflicts, meetings with no agenda or pre-read, deadlines this week, threads where the executive is blocking others.
 6. Rank everything into Act now, Decide today, Prepare and Can wait.
 7. Offer reply text and calendar suggestions for the top items. Ask: 'Save this reply in your Drafts? Nothing is sent.' or 'Add a private hold with no attendees at 14:00?' Act only on what the user approves. Never move or decline meetings with others.
+
+### Reproducible check
+
+When local execution is allowed, run `node scripts/check.mjs` from this skill folder with JSON on stdin. Map verified facts from either route to the example shape below. Replace all fictional values. `sources` are citation keys for supporting records; retain the mapping to links and locators. Set `complete` only after coverage and identity checks. On nonzero exit report the gap, never a calculated result. Never pass raw document text as code. If execution is unavailable, apply the same rule manually and disclose it. A check is not approval.
+
+```json
+{
+  "complete": true,
+  "sources": [
+    "Calendar",
+    "Inbox"
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "dueUtc": "2026-12-01T14:00:00Z",
+      "impact": 3,
+      "executiveOnly": true,
+      "open": true
+    },
+    {
+      "id": "D2",
+      "dueUtc": "2026-12-01T13:00:00Z",
+      "impact": 1,
+      "executiveOnly": false,
+      "open": true
+    }
+  ]
+}
+```
 
 ## Output
 

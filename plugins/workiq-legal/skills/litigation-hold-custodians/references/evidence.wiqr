@@ -1,5 +1,9 @@
 wiqr/1.1
-params { noticeMessageId: string, scopeDriveId: string, scopeItemId: string }
+params {
+  siteKey: string
+  scopeUrl: string
+  noticeMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @scopeUrl, returnContent: true }
 noticeEvidence = fetch "/me/messages/${@noticeMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-scopeEvidence = fetch "/drives/${@scopeDriveId}/items/${@scopeItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { noticeEvidence: $noticeEvidence, scopeEvidence: $scopeEvidence }
+output { documentsEvidence: $documentsEvidence, noticeEvidence: $noticeEvidence }

@@ -1,5 +1,8 @@
 wiqr/1.1
-params { memoDriveId: string, memoItemId: string, deckDriveId: string, deckItemId: string }
-memoEvidence = fetch "/drives/${@memoDriveId}/items/${@memoItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-deckEvidence = fetch "/drives/${@deckDriveId}/items/${@deckItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { memoEvidence: $memoEvidence, deckEvidence: $deckEvidence }
+params {
+  siteKey: string
+  memoUrl: string
+  deckUrl: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, files: [{ fileUrl: @memoUrl, returnContent: true }, { fileUrl: @deckUrl, returnContent: true }] }
+output { documentsEvidence: $documentsEvidence }

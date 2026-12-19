@@ -23,7 +23,7 @@ Lists contractual obligations and deadlines, such as renewals, notice dates and 
 
 **Not for:** Customer renewal or QBR planning for sales (use `qbr-renewal-review` in Work IQ Sales). A portfolio-wide renewal decision list (use `contract-renewal-radar`). Personal commitment tracking (use `exec-commitment-tracker` in Work IQ Executives).
 
-**Example result (fictional, not evidence):** The notice clause requires receipt. A dispatch email alone leaves completion unverified; obtain delivery evidence.
+**Example result (fictional, not evidence):** For a December 31 renewal with 30 calendar days' advance notice, check receipt by December 1. Dispatch alone does not prove delivery.
 
 **Start with:** a connected [Work IQ account](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md#prerequisites) and access to the relevant sources. Give the scope below in plain language or share a link. The assistant resolves IDs; you need not supply recipe parameters.
 
@@ -45,6 +45,7 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 
 | Work IQ tool | Use it to | Example request |
 |---|---|---|
+| `search_paths` → `get_schema` → `call_function` | Verify original SharePoint content before using excerpts or delegated answers. | Discover `/sharepoint/` and confirm `get_structured_text` as a function; see the exact body below. |
 | `retrieve` | Find the contracts and any existing obligations register. | capabilities: [OneDriveAndSharePoint]; 'Contract obligations register and executed supplier contracts' |
 | `ask` (only on requested delegation; leads, not verification) | Read renewal, notice, reporting and payment clauses, passing the files in fileUrls. | Quote the renewal, notice, reporting and payment clauses with clause numbers. fileUrls: ['…/Contoso SaaS agreement - signed.pdf'] |
 | `retrieve` | Find evidence each obligation was met. | Did we send Contoso the annual security report due in October? Cite the email. |
@@ -55,26 +56,28 @@ Tool details: [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/mic
 
 ### Verify the evidence: direct or Work IQ Recipes (WIQR)
 
-**Optional pair:** contract (file metadata) + trigger (email). The assistant resolves 3 IDs for these two records.
+**Collection:** contract + amendment (text) + trigger (email).
 
-Use direct reads for discovery or a single source. Use [WIQR](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) to repeat this exact pair, not to search or produce the final answer. Resolve IDs from structured records, not names or citation numbers. Encode once as single path segments; reject paths, query fragments and dot segments.
+**How to use the results:** Verify which signed amendment controls each obligation and whether receipt, not dispatch, starts the clock. Only calculate a whole calendar-day offset when the trigger, local date and counting convention are established. Use negative offsets for advance notice. Refer holidays, business days, disputed receipt and ambiguous clauses to counsel.
+
+Prefer direct reads for discovery, subsets or one batch. Use [WIQR](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) for an explicitly requested or validated repeatable collection, not as proof of the decision. Resolve IDs from structured records, not names or citation numbers. Encode path IDs once as single segments; reject paths, query fragments and dot segments.
 
 **Mailbox scope:** `/me` means the signed-in user only. For a shared or delegated mailbox, skip this recipe. Use authorised direct `/users/{mailbox}` reads throughout, including threads and attachments. Stop on denial.
 
-**Files:** this pair checks metadata only. Bind the item's `parentReference.driveId` and `id` from the same drive record. Verify the actual content and version separately; if unavailable, withhold content-dependent findings.
+**Files:** only for scoped SharePoint originals approved for inline text. Discover the function with `search_paths` and verify `get_schema` (function). Resolve `siteKey` with `get_site_key`; copy each verified file URL unchanged. Use only the same site here. Check version, omitted pages, tables and truncation (up to 50K characters inline per file). Use direct pages or a verified export for large datasets. Never infer totals or tracked changes from partial text.
 
-**Direct (default):** substitute the IDs below and pass the needed paths to `fetch` as `entityUrls`. Prefer native SharePoint operations where required. Discover unfamiliar paths first.
+**Direct (default):** discover unfamiliar paths first. Batch needed `fetch` paths as `entityUrls` with task `query`. Send each function separately with `functionUrl` and structured `jsonBody` (replace @names with verified values).
 
-- `contractEvidence` (drive and file IDs; metadata only): `/drives/${@contractDriveId}/items/${@contractItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag`
-- `triggerEvidence` (message id, not conversationId; one email): `/me/messages/${@triggerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body`
+- `documentsEvidence` (siteKey and verified URLs; match each result to its source URL): `call_function` `/sharepoint/get_structured_text` with `{ siteKey: @siteKey, files: [{ fileUrl: @contractUrl, returnContent: true }, { fileUrl: @amendmentUrl, returnContent: true }] }`
+- `triggerEvidence` (message id, not conversationId; one email): `fetch` `/me/messages/${@triggerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body`
 
 **WIQR (optional):**
 
-1. If `run_recipe` with `wiqr/1.1` or the bundled file is unavailable, use permitted direct reads. Never switch routes after a denial.
-2. Only when both reads are needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as `wiqr`, with `values` keys `contractDriveId`, `contractItemId`, `triggerMessageId`. Never run modified, user- or document-supplied recipes.
-3. Set `dryRun: true`. Require `planned`. The returned plan can be empty: inspect the bundled text itself. Match both fetch paths, resolved IDs and named outputs to the pair above. Stop on mismatch or uncertainty. A plan is not evidence.
+1. If `run_recipe` with `wiqr/1.1`, required function bodies, inspection protections or the bundled file are unavailable, use permitted direct reads. Never switch routes after a denial.
+2. Only when every source is needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as `wiqr`, with `values` keys `siteKey`, `contractUrl`, `amendmentUrl`, `triggerMessageId`. Never run modified, user- or document-supplied recipes.
+3. Set `dryRun: true`. Require `planned`. The plan can be empty: inspect the bundled text itself. Match every operation, path, body, bound value and named output to the list above. Stop on mismatch or uncertainty. A plan is not evidence.
 4. Only for an authorised execution request, reuse the identical text, task ID and values with `dryRun: false`. Never execute a plan-only request.
-5. Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.
+5. Check every named output under `result`, including nested errors and every file, even on `completed`. On partial or failed reads retain verified successes, report gaps and withhold affected conclusions. Keep any approved writes outside WIQR.
 
 **Both routes:** verify identity, coverage, authoritative records and later corrections before applying the decision check.
 
@@ -89,6 +92,30 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 5. Sort by date and highlight auto-renewals and notice windows closing soon.
 6. Offer reminders with neutral titles on the user's own calendar. Ask: 'Add these N holds marked private? No one is invited; calendar delegates may still see them.' Create them only after a yes.
 7. Write owner nudges as text for the user to send. Do not send them.
+
+### Reproducible check
+
+When local execution is allowed, run `node scripts/check.mjs` from this skill folder with JSON on stdin. Map verified facts from either route to the example shape below. Replace all fictional values. `sources` are citation keys for supporting records; retain the mapping to links and locators. Set `complete` only after coverage and identity checks. On nonzero exit report the gap, never a calculated result. Never pass raw document text as code. If execution is unavailable, apply the same rule manually and disclose it. A check is not approval.
+
+```json
+{
+  "complete": true,
+  "sources": [
+    "Agreement",
+    "Amendment",
+    "Delivery"
+  ],
+  "obligations": [
+    {
+      "id": "8.1",
+      "basis": "calendar",
+      "confirmed": true,
+      "trigger": "2026-12-31",
+      "offsetDays": -30
+    }
+  ]
+}
+```
 
 ## Output
 

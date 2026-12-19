@@ -11,7 +11,7 @@ This plugin has **15 skills**: 10 cover the original Executives scenarios and 5 
 
 | Skill | Scenario | What it does | Example result (fictional) |
 |---|---|---|---|
-| [`exec-command-center`](skills/exec-command-center/SKILL.md) | Executive command center | Shows on one page what needs the executive today: decisions, meetings, at-risk items and messages from key people. | Resolve the funding decision before noon. Delegate the routine status update after confirming cover. |
+| [`exec-command-center`](skills/exec-command-center/SKILL.md) | Executive command center | Shows on one page what needs the executive today: decisions, meetings, at-risk items and messages from key people. | Resolve the funding decision by 14:00 UTC. Propose a delegate for the routine 13:00 update. |
 | [`exec-inbox-triage`](skills/exec-inbox-triage/SKILL.md) | Inbox triage at scale | Recommends which threads to answer, delegate or defer and drafts replies without moving mail. | The thread is unread but a delegate answered yesterday. Review the remaining pricing question only. |
 | [`board-meeting-prep`](skills/board-meeting-prep/SKILL.md) | Board prep | Assembles the board pre-read, tracks open actions from the last meeting, and prepares talking points and likely questions. | Two papers disagree on headcount. Ask Finance to reconcile versions before distributing the pack. |
 | [`cross-org-leadership-brief`](skills/cross-org-leadership-brief/SKILL.md) | Cross-org leadership briefs | Summarises what is happening across several organisations: progress, risks, dependencies and asks of leadership. | Engineering expects Friday; Operations has not accepted the handoff. Ask both leads to confirm readiness. |

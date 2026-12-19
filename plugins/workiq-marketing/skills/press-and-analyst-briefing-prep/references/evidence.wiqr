@@ -1,5 +1,9 @@
 wiqr/1.1
-params { interviewEventId: string, linesDriveId: string, linesItemId: string }
+params {
+  siteKey: string
+  linesUrl: string
+  interviewEventId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @linesUrl, returnContent: true }
 interviewEvidence = fetch "/me/events/${@interviewEventId}?$select=id,subject,start,end,organizer,isCancelled,webLink"
-linesEvidence = fetch "/drives/${@linesDriveId}/items/${@linesItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { interviewEvidence: $interviewEvidence, linesEvidence: $linesEvidence }
+output { documentsEvidence: $documentsEvidence, interviewEvidence: $interviewEvidence }

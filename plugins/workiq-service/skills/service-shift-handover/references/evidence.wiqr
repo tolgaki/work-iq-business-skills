@@ -1,5 +1,10 @@
 wiqr/1.1
-params { queueDriveId: string, queueItemId: string, handoverChatId: string, handoverMessageId: string }
-queueEvidence = fetch "/drives/${@queueDriveId}/items/${@queueItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  queueUrl: string
+  handoverChatId: string
+  handoverMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @queueUrl, returnContent: true }
 handoverEvidence = fetch "/chats/${@handoverChatId}/messages/${@handoverMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
-output { queueEvidence: $queueEvidence, handoverEvidence: $handoverEvidence }
+output { documentsEvidence: $documentsEvidence, handoverEvidence: $handoverEvidence }

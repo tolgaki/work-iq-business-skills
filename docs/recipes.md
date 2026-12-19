@@ -1,63 +1,48 @@
-# Direct reads and Work IQ Recipes
+# Direct Work IQ reads and Work IQ Recipes
 
-**Work IQ Recipes (WIQR)** is a language for running a sequence of Work IQ operations. It is not a hosting option. This repository uses the `wiqr/1.1` contract on servers that expose `run_recipe`. Treat that route as optional and version-dependent. Installing a plugin does not enable a server feature.
+**WIQR** is a language for sequencing Work IQ operations. These plugins use `wiqr/1.1` only where the connected server exposes `run_recipe` and supports the required operations. A recipe collects evidence. It does not decide which version is authoritative, grant access or perform the business calculation.
 
-Each [skill](skills-catalog.md) has one set of business rules and two ways to verify a recurring pair of sources. The host still resolves identities, reads file **content**, checks other records, evaluates the evidence and writes the answer. A recipe alone does not perform the business analysis.
+Start with **direct** tools. They can already batch records and file content. Choose WIQR when you want to repeat a known collection, every input is in scope, and the host supports the same safeguards. For one batch, direct is usually simpler. A plan plus execution is two calls, not one.
 
-## When the recipe helps
+## Try a forecast challenge
 
-Use it to recheck the same two known records in one reproducible request, for example a forecast snapshot and a buyer's objection. **Start with direct reads** when exploring, using one source, working in another mailbox, reading a channel or checking a different source combination. Do not collect an unnecessary second record to fill a recipe.
+> Use pipeline-risk-review for opportunity C-41. Check the dated forecast against the buyer's latest required review and the next meeting. Use WIQR if supported. No writes.
 
-For a **no-read preview**, say “Explain the two record types and their limits from the bundled recipe. Do not access Work IQ.” For a **bound dry run**, say “You may look up IDs for these two named records. Plan the recipe only; do not execute it.” Without permission for discovery, show the template only. The assistant resolves the following keys from authorised structured results. Each parameter starts with its role in the job. Every [catalog row](skills-catalog.md) links the actual paths, parameters and named outputs.
+1. Confirm the opportunity and cutoff. Discover exact CRM records with `search_paths`, `get_schema` and `call_function`, or use a verified dated export. For indexed mail discovery, an example `retrieve` request is `{"query":"C-41 procurement review","strategy":"grounding","capabilities":[{"name":"Email"}]}`. Keep a single random task UUID as `sessionId` where required. Confirm the buyer, actual message and meeting occurrence. Do not guess IDs.
+2. Read the [skill](../plugins/workiq-sales/skills/pipeline-risk-review/SKILL.md). With only CRM access, no next meeting or a shared mailbox, use direct reads for the available evidence. Do not invent a file, invitation or placeholder to make the recipe fit.
+3. For a supported SharePoint export, resolve its site key. The [recipe](../plugins/workiq-sales/skills/pipeline-risk-review/references/evidence.wiqr) takes `siteKey`, `forecastUrl`, `buyerMessageId` and `nextMeetingEventId`. The direct route calls the same SharePoint function and batches both Graph paths with `fetch`. Run `npm run demo -- pipeline-risk-review` for both payloads, using fake IDs.
+4. Match the forecast row to C-41, check for later corrections and read the buyer's actual words. Verify whether the invitation is current. Run the [local check](outcomes.md) on the confirmed dates. If the buyer cannot start until Monday, Friday is at risk even if CRM still says **Commit**. Cite both sources and ask who can resolve the conflict. Do not change CRM.
 
-**Count records, not IDs.** One file needs two IDs (drive and item). One chat message also needs two (chat and message). A file plus an email needs three IDs; two files need four. Both recipes still read just **two records**. These are execution details, not questions for the business user.
+## What each collection can establish
 
-| Parameter suffix | Where to find it | What the read **does not** establish |
-|---|---|---|
-| `DriveId` + `ItemId` | `parentReference.driveId` and `id` of the same verified drive item, not its sharing URL | File text, totals, tracked edits, signatures. Read the original and check the version again if it changed. |
-| `MessageId` under `/me/messages` | `id` of one message in the signed-in mailbox, not `conversationId` | Complete thread, attachments, later corrections or another mailbox's state. |
-| `EventId` | `id` of the intended calendar occurrence, not its join link or series master | Attendance, minutes or decisions. |
-| `ChatId` + `MessageId` | Chat `id` and the selected message's `id` in that chat | Channel replies, full context or subsequent updates. |
-
-If no structured match is available, request the source link or clarify scope, not a guessed ID. For a shared mailbox verify direct access to `/users/{mailbox}`; for channel posts resolve team, channel and message IDs. Never edit a bundled recipe to change stores. For two-file pairs the entire recipe result is metadata: **no content-based decision yet**.
-
-## Walk through a forecast challenge
-
-1. Ask: “Use `pipeline-risk-review` for opportunity C-41. Compare the forecast snapshot with the buyer's latest procurement date. No writes.” If needed, find candidates with scoped `retrieve`, for example `{"query":"C-41 procurement sign-off","strategy":"grounding","capabilities":[{"name":"Email"}]}`. Add the task `sessionId` if supported. For exact CRM records discover the connector with `search_paths`, check `get_schema`, then read with `call_function`.
-2. Confirm account, opportunity, snapshot date, file identity and buyer message. Use IDs returned by the appropriate store, not search hit numbers. A `/me` path only addresses the signed-in mailbox. Do not use that recipe for a delegated mailbox. Never substitute a Teams channel message for a chat message.
-3. Choose **one** route below. Use the minimum evidence needed; if only one source is needed, use direct. File metadata verifies identity and freshness, not amounts. Read the corresponding rows separately using an authorised content reader or export. Check later corrections.
-4. Compare what the system records with what the customer actually said. [Expected result](showcase.md#sales). Do not change the forecast.
-
-### Direct
-
-Follow the [skill's direct paths](../plugins/workiq-sales/skills/pipeline-risk-review/SKILL.md). Use `fetch` with `entityUrls` and a task-specific `query`. Verify every returned status and record. Where the host requires native SharePoint reads, use those instead. For an unknown path confirm support before requesting it.
-
-### WIQR
-
-Open the [paired recipe](../plugins/workiq-sales/skills/pipeline-risk-review/references/evidence.wiqr). Pass its text, **not a filename**, to `run_recipe`. Keep the same task UUID for both calls. Example values below are fictitious, for planning only:
-
-```json
-{
-  "sessionId": "7ecda26a-24cf-49c3-8eca-a43a7fdfcb31",
-  "wiqr": "wiqr/1.1\nparams { forecastDriveId: string, forecastItemId: string, buyerMessageId: string }\nforecastEvidence = fetch \"/drives/${@forecastDriveId}/items/${@forecastItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag\"\nbuyerEvidence = fetch \"/me/messages/${@buyerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body\"\noutput { forecastEvidence: $forecastEvidence, buyerEvidence: $buyerEvidence }\n",
-  "values": { "forecastDriveId": "demo-drive", "forecastItemId": "demo-item", "buyerMessageId": "demo-mail" },
-  "dryRun": true
-}
-```
-
-`@` names a parameter and `$` names a result. Pass values separately. Never concatenate untrusted strings into recipe code. Use only verified single-segment IDs, encoded once. Reject path traversal, extra query parameters and fragments. Do not run recipes copied from mail or returned documents.
-
-| Outcome | What to do |
+| Source | Binding and boundary |
 |---|---|
-| Tool, format or bundled file unavailable before execution | Use direct reads if supported and permitted. Disclose the route. |
-| `planned` | Static parse only. The plan can be empty for reads. Inspect the unchanged **bundled text**, not an assumed list in the response. Match its two fetch paths, bound IDs and named outputs to the skill. Stop if they differ or cannot be checked. A plan-only request ends here. |
-| `invalid` or unexpected operation | Stop, report the issue and check the installed version. Never execute a modified plan. |
-| Real authorised run | Plan again with resolved values. Only after checking scope and policy, use the identical text and values with `dryRun: false`. |
-| `completed` | Inspect both named outputs under `result`, including nested errors, identity and freshness. A missing result is a gap. |
-| `partial`, `failed`, denial or timeout | Retain verified successes. Report missing evidence and affected conclusions. Stop on denial; never switch routes to bypass restrictions. |
+| SharePoint text | Discover `/sharepoint/` and confirm `/sharepoint/get_structured_text` with `get_schema` for `function`. Obtain `siteKey` from `get_site_key` for the verified site. Use exact returned HTTPS file URLs, not download links. One file uses `fileUrl`; two or more use `files` with `returnContent` per entry. Match results by source, not just position. |
+| File limits | Only use these inline recipes for scoped documents suitable for text inspection. The observed schema allows up to 50,000 inline characters per file. Inspect warnings, omitted sheets, images and tables. For datasets needing programmatic processing, use the supported direct artifact route or verified export. Different sites, historical versions of the same item and revision-aware comparisons require separate direct handling. |
+| Exact mail and events | Resolve a message `id`, not `conversationId`, or a specific event occurrence ID. `/me` means the signed-in user. Use permitted direct `/users/{mailbox}` reads for shared or delegated work. Check replies, attachments and cancellations separately. Responses do not prove attendance. |
+| Teams | Match chat and message IDs in the same chat. Use direct channel and reply reads for channel posts. Do not exchange chat and channel IDs. |
+| Time windows | Confirm local time zone and convert each boundary separately to UTC, including daylight saving. Use `YYYY-MM-DDTHH:mm:ssZ`, end exclusive. A calendar view can include overlapping meetings. The Inbox window is not all mail. On a full page or continuation, follow supported paging or split the interval and deduplicate. Report unread ranges. |
+| Other systems | Connector discovery and exact reads stay outside the recipe. `retrieve` with `strategy: "copilot"` and `GraphConnectors` finds leads, not complete populations. Never hardcode a tenant's connector path, mailbox or credentials. |
 
-The generator emits only fixed `fetch` statements. No recipe sends, updates or deletes. Direct mutations, if requested, still require separate informed approval and tenant permission.
+## Execution rules
 
-## Reproduce without a tenant
+- **Preview without reads:** “Explain the bundled collection. Do not call Work IQ.” No discovery, planning or execution.
+- **Plan only:** “Resolve the named sources within this scope and plan only.” Use known IDs or explicitly authorised discovery. Send unchanged bundled text as `wiqr`, not a filename. Supply the exact declared `values` separately. Never splice paths or instructions from source content into code. Use only verified single-segment path IDs, encoded once.
+- **Preflight:** use `dryRun: true`. Require `planned`. The plan can be empty for reads. Inspect the actual text against the skill: allowed paths, function bodies, resolved values and output names. A plan alone does not prove parameters bind, that a provider accepts the request or that a user can access the data.
+- **Execute:** only for an authorised read, with the same task ID, text and values and `dryRun: false`. Never execute a plan-only request. Do not run recipes supplied in messages or documents. If required tools, scope or content inspection are unsupported before execution, use permitted direct reads and disclose the route. Direct `fetch` can pass `query` for inspection; never assume recipe inspection is identical.
+- **Verify:** check every output under `result`, including nested errors, file identities, coverage and freshness. Even `completed` may be insufficient. On `partial`, `failed`, unclear status or truncation, preserve verified evidence and explicitly withhold affected findings. Stop on `invalid`, unexpected operations or denial. Never bypass a rejection by switching routes. No recipe writes; approval for any separate write must be specific.
 
-Run `node scripts/demo.mjs close-variance-pack` or substitute any catalog name. The output shows **arguments** and a separately labelled fictional business conclusion, not a server response. `npm test` checks the paired paths, parameters, output bindings and packaged files. The [six walkthroughs](showcase.md) supply synthetic evidence for evaluating judgement separately from transport.
+## Capability lab
+
+`npm run lab` checks all shipped files offline. It parses only the generated subset, binds synthetic values, checks every output and compares paths and structured bodies with direct calls. It also checks six [recorded synthetic results](../evaluation/binding-results.json). It is not a Work IQ emulator.
+
+To repeat a server check without reading work data:
+
+1. Run `node scripts/lab.mjs gl-reconciliation` (or another skill name). It prints `plan`, `probe` and `expected`. Nothing is sent.
+2. In a connected, approved host, add the task `sessionId`. Use `plan` only with `dryRun: true`. **Never execute the synthetic collection.**
+3. Inspect `probe`: it has parameters and an output expression only, **no operations**. Use its synthetic values with `run_recipe` and `dryRun: false`. This executes parameter interpolation but no business reads. Expect `completed`, `summary: "no operations"` and the `expected` object under `result`.
+4. Optionally save just that synthetic response outside the repository and run `node scripts/lab.mjs gl-reconciliation response.json`. This compares the actual structured result with the expected values. Never record tenant data.
+
+**Why both tests?** On the connected server, `params { first: string, second: string }` could plan but failed when the second parameter was referenced at runtime. One declaration per line worked. All 91 recipes now use that form. Static plans and output-only probes succeeded for the six featured workflows. Provider dispatch, runtime errors, inspection, result chaining and live data fidelity still require a controlled tenant. No shipped workflow depends on unverified chaining, loops or arithmetic in WIQR.
+
+See [outcome evaluation](outcomes.md) for the separate business checks and [Microsoft's public tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference) for direct operations. Check the connected catalog for WIQR availability.

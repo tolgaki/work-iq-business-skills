@@ -1,5 +1,10 @@
 wiqr/1.1
-params { checklistDriveId: string, checklistItemId: string, blockerChatId: string, blockerMessageId: string }
-checklistEvidence = fetch "/drives/${@checklistDriveId}/items/${@checklistItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  checklistUrl: string
+  blockerChatId: string
+  blockerMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @checklistUrl, returnContent: true }
 blockerEvidence = fetch "/chats/${@blockerChatId}/messages/${@blockerMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
-output { checklistEvidence: $checklistEvidence, blockerEvidence: $blockerEvidence }
+output { documentsEvidence: $documentsEvidence, blockerEvidence: $blockerEvidence }

@@ -1,5 +1,9 @@
 wiqr/1.1
-params { invoiceDriveId: string, invoiceItemId: string, disputeMessageId: string }
-invoiceEvidence = fetch "/drives/${@invoiceDriveId}/items/${@invoiceItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  invoiceUrl: string
+  disputeMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @invoiceUrl, returnContent: true }
 disputeEvidence = fetch "/me/messages/${@disputeMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { invoiceEvidence: $invoiceEvidence, disputeEvidence: $disputeEvidence }
+output { documentsEvidence: $documentsEvidence, disputeEvidence: $disputeEvidence }

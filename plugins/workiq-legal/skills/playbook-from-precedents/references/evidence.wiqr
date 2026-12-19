@@ -1,5 +1,9 @@
 wiqr/1.1
-params { signedFormDriveId: string, signedFormItemId: string, exceptionMessageId: string }
-signedFormEvidence = fetch "/drives/${@signedFormDriveId}/items/${@signedFormItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  signedFormUrl: string
+  exceptionMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @signedFormUrl, returnContent: true }
 exceptionEvidence = fetch "/me/messages/${@exceptionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { signedFormEvidence: $signedFormEvidence, exceptionEvidence: $exceptionEvidence }
+output { documentsEvidence: $documentsEvidence, exceptionEvidence: $exceptionEvidence }

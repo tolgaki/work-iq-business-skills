@@ -18,7 +18,7 @@ export const MARKETPLACE = {
   repository: "https://github.com/tolgaki/work-iq-business-skills",
   description:
     "Role-based plugins for Finance, Sales, Service, Legal, Executives and Marketing. Each skill is grounded in Microsoft 365 work data through Work IQ.",
-  version: "1.2.0",
+  version: "1.3.0",
   license: "MIT",
 };
 
@@ -83,6 +83,11 @@ export function validate(verticals) {
     }
     for (const s of v.skills ?? []) {
       const sw = `${where}/${s.name ?? "?"}`;
+      if (s.outcome !== undefined || s.exampleInput !== undefined) {
+        if (!s.outcome?.trim() || !s.exampleInput?.complete || !s.exampleInput.sources?.length) {
+          errors.push(`${sw}: an outcome check requires instructions and a complete example with sources`);
+        }
+      }
       try {
         evidenceReads(s.evidence);
       } catch (error) {
@@ -218,6 +223,11 @@ function pluginFiles(v) {
     const dir = `${base}/skills/${s.name}`;
     files[`${dir}/SKILL.md`] = renderSkill(v, s);
     files[`${dir}/references/evidence.wiqr`] = renderRecipe(s);
+    if (s.outcome) {
+      for (const [name, source] of [["check.mjs", `${s.name}.mjs`], ["common.mjs", "common.mjs"]]) {
+        files[`${dir}/scripts/${name}`] = readFileSync(join(ROOT, "scripts", "checks", source), "utf8").replaceAll("\r\n", "\n");
+      }
+    }
   }
   return files;
 }

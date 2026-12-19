@@ -178,8 +178,10 @@ export default {
     },
     {
       name: "campaign-optimization",
-      sample: "The newer cohort has not completed its conversion window. Wait before shifting spend.",
-      evidence: ["metrics:file", "change:chat"],
+      sample: "Conversion rose from 10% to 12.5%, a gain of 2.5 percentage points. Test the change before shifting spend.",
+      evidence: ["metrics:file", "baseline:file", "change:chat"],
+      exampleInput: { complete: true, sources: ["Export", "Baseline", "Change"], comparable: true, minimum: 100, baseline: { visitors: 200, conversions: 20, mature: true }, current: { visitors: 200, conversions: 25, mature: true } },
+      outcome: "Join the performance export and baseline to the dated change log by campaign and cohort. Require equivalent definitions, mature attribution windows and an agreed minimum sample. Compute conversion rates and percentage-point change. Treat a change as a hypothesis for a controlled test, not causal proof or authority to move budget.",
       check: "Compare mature cohorts with matching attribution windows. Check sample size, spend and conversion denominators before proposing a controlled test.",
       scenario: "Campaign optimization",
       title: "Campaign optimisation",

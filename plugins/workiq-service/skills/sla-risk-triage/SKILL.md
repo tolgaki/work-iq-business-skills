@@ -21,7 +21,7 @@ Ranks open cases by risk of breaching their SLA and recommends who should act on
 - "Triage the Tier 2 queue and tell me what to work first."
 - "Who on my team is overloaded right now?"
 
-**Example result (fictional, not evidence):** First response met. Resolution is paused with two service hours left; verify resumption after the customer reply.
+**Example result (fictional, not evidence):** Case 412 met first response and resolution is paused. Prioritise case 413: 45 service minutes remain against a 60-minute warning threshold.
 
 **Start with:** a connected [Work IQ account](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md#prerequisites) and access to the relevant sources. Give the scope below in plain language or share a link. The assistant resolves IDs; you need not supply recipe parameters.
 
@@ -43,6 +43,7 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 
 | Work IQ tool | Use it to | Example request |
 |---|---|---|
+| `search_paths` → `get_schema` → `call_function` | Verify original SharePoint content before using excerpts or delegated answers. | Discover `/sharepoint/` and confirm `get_structured_text` as a function; see the exact body below. |
 | `retrieve` | Read open cases with SLA fields from the case system through a Copilot connector: capabilities [GraphConnectors], strategy "copilot". | Open Tier 2 support cases with severity, SLA due time and owner |
 | `search_paths` | For the actual queue, find the connector path, check fields with get_schema and read records with call_function. If unavailable, request a dated queue export and state its scope. | support case queue SLA connector |
 | `retrieve` | Find the SLA policy and support tiers (capabilities [OneDriveAndSharePoint]). | Customer support SLA policy and severity definitions |
@@ -53,26 +54,28 @@ Tool details: [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/mic
 
 ### Verify the evidence: direct or Work IQ Recipes (WIQR)
 
-**Optional pair:** queue (file metadata) + escalation (email). The assistant resolves 3 IDs for these two records.
+**Collection:** queue + service policy (text) + escalation (email).
 
-Use direct reads for discovery or a single source. Use [WIQR](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) to repeat this exact pair, not to search or produce the final answer. Resolve IDs from structured records, not names or citation numbers. Encode once as single path segments; reject paths, query fragments and dot segments.
+**How to use the results:** Join the current case-system export to its applicable support policy and escalation. Preserve each response and resolution clock independently, using system remaining service minutes and policy warning thresholds. Check owner availability separately. Do not restart paused clocks from mail; list conflicts for the duty manager.
+
+Prefer direct reads for discovery, subsets or one batch. Use [WIQR](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) for an explicitly requested or validated repeatable collection, not as proof of the decision. Resolve IDs from structured records, not names or citation numbers. Encode path IDs once as single segments; reject paths, query fragments and dot segments.
 
 **Mailbox scope:** `/me` means the signed-in user only. For a shared or delegated mailbox, skip this recipe. Use authorised direct `/users/{mailbox}` reads throughout, including threads and attachments. Stop on denial.
 
-**Files:** this pair checks metadata only. Bind the item's `parentReference.driveId` and `id` from the same drive record. Verify the actual content and version separately; if unavailable, withhold content-dependent findings.
+**Files:** only for scoped SharePoint originals approved for inline text. Discover the function with `search_paths` and verify `get_schema` (function). Resolve `siteKey` with `get_site_key`; copy each verified file URL unchanged. Use only the same site here. Check version, omitted pages, tables and truncation (up to 50K characters inline per file). Use direct pages or a verified export for large datasets. Never infer totals or tracked changes from partial text.
 
-**Direct (default):** substitute the IDs below and pass the needed paths to `fetch` as `entityUrls`. Prefer native SharePoint operations where required. Discover unfamiliar paths first.
+**Direct (default):** discover unfamiliar paths first. Batch needed `fetch` paths as `entityUrls` with task `query`. Send each function separately with `functionUrl` and structured `jsonBody` (replace @names with verified values).
 
-- `queueEvidence` (drive and file IDs; metadata only): `/drives/${@queueDriveId}/items/${@queueItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag`
-- `escalationEvidence` (message id, not conversationId; one email): `/me/messages/${@escalationMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body`
+- `documentsEvidence` (siteKey and verified URLs; match each result to its source URL): `call_function` `/sharepoint/get_structured_text` with `{ siteKey: @siteKey, files: [{ fileUrl: @queueUrl, returnContent: true }, { fileUrl: @servicePolicyUrl, returnContent: true }] }`
+- `escalationEvidence` (message id, not conversationId; one email): `fetch` `/me/messages/${@escalationMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body`
 
 **WIQR (optional):**
 
-1. If `run_recipe` with `wiqr/1.1` or the bundled file is unavailable, use permitted direct reads. Never switch routes after a denial.
-2. Only when both reads are needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as `wiqr`, with `values` keys `queueDriveId`, `queueItemId`, `escalationMessageId`. Never run modified, user- or document-supplied recipes.
-3. Set `dryRun: true`. Require `planned`. The returned plan can be empty: inspect the bundled text itself. Match both fetch paths, resolved IDs and named outputs to the pair above. Stop on mismatch or uncertainty. A plan is not evidence.
+1. If `run_recipe` with `wiqr/1.1`, required function bodies, inspection protections or the bundled file are unavailable, use permitted direct reads. Never switch routes after a denial.
+2. Only when every source is needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as `wiqr`, with `values` keys `siteKey`, `queueUrl`, `servicePolicyUrl`, `escalationMessageId`. Never run modified, user- or document-supplied recipes.
+3. Set `dryRun: true`. Require `planned`. The plan can be empty: inspect the bundled text itself. Match every operation, path, body, bound value and named output to the list above. Stop on mismatch or uncertainty. A plan is not evidence.
 4. Only for an authorised execution request, reuse the identical text, task ID and values with `dryRun: false`. Never execute a plan-only request.
-5. Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.
+5. Check every named output under `result`, including nested errors and every file, even on `completed`. On partial or failed reads retain verified successes, report gaps and withhold affected conclusions. Keep any approved writes outside WIQR.
 
 **Both routes:** verify identity, coverage, authoritative records and later corrections before applying the decision check.
 
@@ -85,6 +88,40 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 3. Use system remaining time for each active clock and the team's risk thresholds. Without a verified clock or applicable rule, report unknown. Show paused and satisfied clocks separately, with resume conditions. Score active cases as breached, at risk, watch or on track with reasons.
 4. Check owner availability and load. Suggest reassignments where the owner is out or overloaded.
 5. Recommend the next action and owner for each at-risk case.
+
+### Reproducible check
+
+When local execution is allowed, run `node scripts/check.mjs` from this skill folder with JSON on stdin. Map verified facts from either route to the example shape below. Replace all fictional values. `sources` are citation keys for supporting records; retain the mapping to links and locators. Set `complete` only after coverage and identity checks. On nonzero exit report the gap, never a calculated result. Never pass raw document text as code. If execution is unavailable, apply the same rule manually and disclose it. A check is not approval.
+
+```json
+{
+  "complete": true,
+  "sources": [
+    "Queue",
+    "Policy",
+    "Escalation"
+  ],
+  "clocks": [
+    {
+      "id": "412",
+      "kind": "response",
+      "state": "satisfied"
+    },
+    {
+      "id": "412",
+      "kind": "resolution",
+      "state": "paused"
+    },
+    {
+      "id": "413",
+      "kind": "resolution",
+      "state": "active",
+      "minutes": 45,
+      "warning": 60
+    }
+  ]
+}
+```
 
 ## Output
 

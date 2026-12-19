@@ -1,5 +1,9 @@
 wiqr/1.1
-params { analysisDriveId: string, analysisItemId: string, sponsorMessageId: string }
-analysisEvidence = fetch "/drives/${@analysisDriveId}/items/${@analysisItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  analysisUrl: string
+  sponsorMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @analysisUrl, returnContent: true }
 sponsorEvidence = fetch "/me/messages/${@sponsorMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { analysisEvidence: $analysisEvidence, sponsorEvidence: $sponsorEvidence }
+output { documentsEvidence: $documentsEvidence, sponsorEvidence: $sponsorEvidence }

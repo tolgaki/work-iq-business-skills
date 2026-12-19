@@ -1,5 +1,9 @@
 wiqr/1.1
-params { certificateDriveId: string, certificateItemId: string, requestMessageId: string }
-certificateEvidence = fetch "/drives/${@certificateDriveId}/items/${@certificateItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  certificateUrl: string
+  requestMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @certificateUrl, returnContent: true }
 requestEvidence = fetch "/me/messages/${@requestMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { certificateEvidence: $certificateEvidence, requestEvidence: $requestEvidence }
+output { documentsEvidence: $documentsEvidence, requestEvidence: $requestEvidence }

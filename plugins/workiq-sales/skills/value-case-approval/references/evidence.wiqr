@@ -1,5 +1,9 @@
 wiqr/1.1
-params { modelDriveId: string, modelItemId: string, assumptionsMessageId: string }
-modelEvidence = fetch "/drives/${@modelDriveId}/items/${@modelItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  modelUrl: string
+  assumptionsMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @modelUrl, returnContent: true }
 assumptionsEvidence = fetch "/me/messages/${@assumptionsMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { modelEvidence: $modelEvidence, assumptionsEvidence: $assumptionsEvidence }
+output { documentsEvidence: $documentsEvidence, assumptionsEvidence: $assumptionsEvidence }

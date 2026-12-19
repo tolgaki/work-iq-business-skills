@@ -1,5 +1,9 @@
 wiqr/1.1
-params { baselineDriveId: string, baselineItemId: string, changeMessageId: string }
-baselineEvidence = fetch "/drives/${@baselineDriveId}/items/${@baselineItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  baselineUrl: string
+  changeMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @baselineUrl, returnContent: true }
 changeEvidence = fetch "/me/messages/${@changeMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { baselineEvidence: $baselineEvidence, changeEvidence: $changeEvidence }
+output { documentsEvidence: $documentsEvidence, changeEvidence: $changeEvidence }

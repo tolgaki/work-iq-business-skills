@@ -12,7 +12,18 @@ Use the same playbooks in **GitHub Copilot**, **Claude**, **ChatGPT** (and Codex
 
 In a [worked example](docs/showcase.md), the seller's forecast says **Commit**, but the buyer's latest mail puts procurement review **after** Friday. The skill keeps the recorded category, flags the conflicting date with both sources, and drafts the question to resolve it. It doesn't change CRM or invent a probability.
 
-From a clone, run `npm run demo -- pipeline-risk-review` to see the prompt, direct request, WIQR dry-run request and a fictional result with synthetic IDs. No tenant, sign-in or package install required. [Try all six examples](docs/showcase.md) or [browse every skill and recipe](docs/skills-catalog.md).
+From a clone, run `npm run demo -- pipeline-risk-review` to see the prompt, equivalent direct and WIQR requests, fictional evidence inputs and a computed decision. No tenant, sign-in or package install required. [Try the six executable workflows](docs/outcomes.md) or [browse every skill and recipe](docs/skills-catalog.md).
+
+| Try this job | What to check |
+|---|---|
+| [Reconcile a ledger](plugins/workiq-finance/skills/gl-reconciliation/SKILL.md) | How much of the gap remains after supported items? |
+| [Review a forecast](plugins/workiq-sales/skills/pipeline-risk-review/SKILL.md) | Does the buyer's review date contradict the recorded close? |
+| [Triage service deadlines](plugins/workiq-service/skills/sla-risk-triage/SKILL.md) | Which active clocks need attention, excluding paused cases? |
+| [Track contract obligations](plugins/workiq-legal/skills/obligations-deadline-tracker/SKILL.md) | When is notice due under the controlling amendment? |
+| [Prioritise executive decisions](plugins/workiq-executives/skills/exec-command-center/SKILL.md) | Which open decision needs this executive first? |
+| [Compare campaign cohorts](plugins/workiq-marketing/skills/campaign-optimization/SKILL.md) | Did conversion change after comparable measurement windows? |
+
+`npm run lab` checks parameter binding and request parity offline. `npm run evaluate` replays a controlled comparison with missing and conflicting evidence. Neither command connects to your tenant. Direct reads remain the default; the comparison does not establish a live speed advantage for WIQR.
 
 ## What's inside
 
@@ -119,6 +130,8 @@ catalog/            Source of truth: one file per function (skills, prompts, Wor
 scripts/build.mjs   Validates the catalog and generates every plugin, skill and manifest
 scripts/package.mjs Builds Claude, ChatGPT and standard ZIPs into dist/
 scripts/recipes.mjs Generates direct paths and read-only WIQR from the same evidence roles
+scripts/checks/     Offline calculations bundled with the six featured skills
+evaluation/         Synthetic scenarios, recorded answers and output-only binding results
 scripts/*.test.mjs  Validator and packaging tests (npm test)
 plugins/<name>/     Generated plugin (do not edit by hand)
   plugin.json         Agent Plugins manifest (Copilot, VS Code, ChatGPT, Codex)

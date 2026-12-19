@@ -188,8 +188,10 @@ export default {
     },
     {
       name: "sla-risk-triage",
-      sample: "First response met. Resolution is paused with two service hours left; verify resumption after the customer reply.",
-      evidence: ["queue:file", "escalation:mail"],
+      sample: "Case 412 met first response and resolution is paused. Prioritise case 413: 45 service minutes remain against a 60-minute warning threshold.",
+      evidence: ["queue:file", "servicePolicy:file", "escalation:mail"],
+      exampleInput: { complete: true, sources: ["Queue", "Policy", "Escalation"], clocks: [{ id: "412", kind: "response", state: "satisfied" }, { id: "412", kind: "resolution", state: "paused" }, { id: "413", kind: "resolution", state: "active", minutes: 45, warning: 60 }] },
+      outcome: "Join the current case-system export to its applicable support policy and escalation. Preserve each response and resolution clock independently, using system remaining service minutes and policy warning thresholds. Check owner availability separately. Do not restart paused clocks from mail; list conflicts for the duty manager.",
       check: "Evaluate response and resolution separately using contractual hours, time zone, holidays, pauses and resumptions. Prefer the system clock; flag conflicts rather than subtracting wall time.",
       scenario: "SLA-risk triage",
       title: "SLA-risk triage",

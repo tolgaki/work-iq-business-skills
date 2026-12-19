@@ -1,5 +1,9 @@
 # Review and fix list
 
+## Version 1.3: from metadata to evidence
+
+The earlier static checks missed a binding failure. See [the capability lab](recipes.md#capability-lab) for the reproduction and [controlled outcome checks](outcomes.md) for what was measured. The paired fetch implementation described below is historical.
+
 ## Version 1.1: evidence before conclusions
 
 GPT-6.3 Astra and Claude Opus 5.5 reviewed the `9e70056` baseline independently for strengths and failure modes, then challenged each other's findings. Both agreed on the goal: **the same standard of evidence and explicit gaps for each job, not identical calls on every host**. This is an engineering review, not professional certification.

@@ -1,0 +1,27 @@
+{
+  "gl-reconciliation": {
+    "documentsEvidence": {"siteKey":"demo-siteKey","files":[{"fileUrl":"https://example.invalid/generalLedgerUrl.xlsx","returnContent":true},{"fileUrl":"https://example.invalid/subledgerUrl.xlsx","returnContent":true},{"fileUrl":"https://example.invalid/priorReconciliationUrl.xlsx","returnContent":true}]},
+    "confirmationEvidence": "/me/messages/demo-confirmationMessageId?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+  },
+  "pipeline-risk-review": {
+    "documentsEvidence": {"siteKey":"demo-siteKey","fileUrl":"https://example.invalid/forecastUrl.xlsx","returnContent":true},
+    "buyerEvidence": "/me/messages/demo-buyerMessageId?$select=id,subject,from,receivedDateTime,conversationId,webLink,body",
+    "nextMeetingEvidence": "/me/events/demo-nextMeetingEventId?$select=id,subject,start,end,organizer,isCancelled,attendees,webLink"
+  },
+  "sla-risk-triage": {
+    "documentsEvidence": {"siteKey":"demo-siteKey","files":[{"fileUrl":"https://example.invalid/queueUrl.xlsx","returnContent":true},{"fileUrl":"https://example.invalid/servicePolicyUrl.xlsx","returnContent":true}]},
+    "escalationEvidence": "/me/messages/demo-escalationMessageId?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+  },
+  "obligations-deadline-tracker": {
+    "documentsEvidence": {"siteKey":"demo-siteKey","files":[{"fileUrl":"https://example.invalid/contractUrl.xlsx","returnContent":true},{"fileUrl":"https://example.invalid/amendmentUrl.xlsx","returnContent":true}]},
+    "triggerEvidence": "/me/messages/demo-triggerMessageId?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+  },
+  "exec-command-center": {
+    "meetingsEvidence": "/me/calendarView?startDateTime=2026-12-01T00:00:00Z&endDateTime=2026-12-02T00:00:00Z&$select=id,subject,start,end,isCancelled,organizer,webLink&$top=50",
+    "decisionsEvidence": "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-12-01T00:00:00Z and receivedDateTime lt 2026-12-02T00:00:00Z&$orderby=receivedDateTime desc&$select=id,subject,from,receivedDateTime,conversationId,importance,webLink&$top=50"
+  },
+  "campaign-optimization": {
+    "documentsEvidence": {"siteKey":"demo-siteKey","files":[{"fileUrl":"https://example.invalid/metricsUrl.xlsx","returnContent":true},{"fileUrl":"https://example.invalid/baselineUrl.xlsx","returnContent":true}]},
+    "changeEvidence": "/chats/demo-changeChatId/messages/demo-changeMessageId?$select=id,createdDateTime,lastModifiedDateTime,from,body"
+  }
+}

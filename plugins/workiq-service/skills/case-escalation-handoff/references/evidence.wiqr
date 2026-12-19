@@ -1,5 +1,10 @@
 wiqr/1.1
-params { reproductionDriveId: string, reproductionItemId: string, engineerChatId: string, engineerMessageId: string }
-reproductionEvidence = fetch "/drives/${@reproductionDriveId}/items/${@reproductionItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  reproductionUrl: string
+  engineerChatId: string
+  engineerMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @reproductionUrl, returnContent: true }
 engineerEvidence = fetch "/chats/${@engineerChatId}/messages/${@engineerMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
-output { reproductionEvidence: $reproductionEvidence, engineerEvidence: $engineerEvidence }
+output { documentsEvidence: $documentsEvidence, engineerEvidence: $engineerEvidence }

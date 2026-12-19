@@ -37,7 +37,7 @@ Every plugin folder and every ZIP includes the MIT `LICENSE`.
 
 ## How a skill uses Work IQ
 
-Each skill has an **Evidence plan**. Its `evidence` roles generate direct paths and a matching [read-only WIQR recipe](recipes.md) from `scripts/recipes.mjs`. Its `check` describes what must be verified before drawing a conclusion. The pair is optional, not a limit on evidence gathering.
+Each skill has an **Evidence plan**. Its `evidence` roles generate direct calls and a matching [read-only WIQR recipe](recipes.md) from `scripts/recipes.mjs`. An ordered list of roles can become one same-site text batch, bounded mail/calendar windows and exact record reads. The host resolves identities, checks permissions, handles missing pages and reconciles evidence. `check` sets the decision rule. Six skills also package local [outcome checks](outcomes.md) for verified inputs. Neither the host nor the recipe gets authority to write from a successful check.
 
 | Tool | Used for |
 |---|---|
@@ -69,10 +69,10 @@ The same guardrails are written into every skill and enforced by the generator:
 - plugin and skill names are valid, lowercase and unique across the repository;
 - descriptions are between 120 and 1,024 characters and contain no angle brackets (some hosts reject them);
 - every skill has inputs, Work IQ calls, steps, output and examples;
-- catalog tool names are allowlisted. Arbitrary `run_recipe` rows are rejected; only generated fetch-only recipes ship. `fetch_blob` is not a text reader;
+- catalog tool names are allowlisted. Arbitrary `run_recipe` rows are rejected; recipes use fixed `fetch` templates and the one `call_function` path `/sharepoint/get_structured_text`. `fetch_blob` is not a text reader;
 - write tools have `approval: true`, a declared effect, and no "draft" wording for posts or invitations;
 - `create_entity` is not used to write Office files;
-- catalog Graph examples use `/me`, `/users` or `/sites`; generated exact reads can also use `/drives` and `/chats` where supported;
+- catalog Graph examples use `/me`, `/users` or `/sites`; generated chat reads use `/chats` only where supported;
 - every scenario in a vertical's `scenarios` list maps to exactly one skill.
 
 `node scripts/build.mjs --check` also fails when generated files are out of date or a renamed skill left an empty folder. `npm test` runs negative tests for each rule above plus the ZIP layout. CI runs both on every pull request (`.github/workflows/validate.yml`).

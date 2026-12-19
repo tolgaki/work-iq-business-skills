@@ -1,5 +1,9 @@
 wiqr/1.1
-params { lastReplyMessageId: string, handoffChatId: string, handoffMessageId: string }
+params {
+  lastReplyMessageId: string
+  handoffChatId: string
+  handoffMessageId: string
+}
 lastReplyEvidence = fetch "/me/messages/${@lastReplyMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
 handoffEvidence = fetch "/chats/${@handoffChatId}/messages/${@handoffMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
 output { lastReplyEvidence: $lastReplyEvidence, handoffEvidence: $handoffEvidence }

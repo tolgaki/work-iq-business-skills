@@ -1,5 +1,9 @@
 wiqr/1.1
-params { questionMessageId: string, articleDriveId: string, articleItemId: string }
+params {
+  siteKey: string
+  articleUrl: string
+  questionMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @articleUrl, returnContent: true }
 questionEvidence = fetch "/me/messages/${@questionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-articleEvidence = fetch "/drives/${@articleDriveId}/items/${@articleItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { questionEvidence: $questionEvidence, articleEvidence: $articleEvidence }
+output { documentsEvidence: $documentsEvidence, questionEvidence: $questionEvidence }

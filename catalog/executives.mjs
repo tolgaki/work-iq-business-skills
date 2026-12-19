@@ -32,8 +32,10 @@ export default {
   skills: [
     {
       name: "exec-command-center",
-      sample: "Resolve the funding decision before noon. Delegate the routine status update after confirming cover.",
-      evidence: ["meeting:event", "decision:mail"],
+      sample: "Resolve the funding decision by 14:00 UTC. Propose a delegate for the routine 13:00 update.",
+      evidence: ["meetings:calendar", "decisions:inbox"],
+      exampleInput: { complete: true, sources: ["Calendar", "Inbox"], decisions: [{ id: "D1", dueUtc: "2026-12-01T14:00:00Z", impact: 3, executiveOnly: true, open: true }, { id: "D2", dueUtc: "2026-12-01T13:00:00Z", impact: 1, executiveOnly: false, open: true }] },
+      outcome: "Collect the executive's calendar and Inbox for the confirmed window. Exclude cancellations, check replies, and verify decision deadlines and ownership in the original threads. Add relevant pre-reads and Teams corrections directly. Rank open executive decisions by deadline then impact; label routine work for proposed delegation.",
       check: "Rank by decision deadline and impact, not sender seniority. Separate items only the executive can decide from proposed delegation.",
       scenario: "Executive command center",
       title: "Executive command center",
@@ -241,7 +243,7 @@ export default {
     {
       name: "exec-weekly-synthesis",
       sample: "The pilot decision slipped to Tuesday. Prepare the revised cost options rather than reporting approval this week.",
-      evidence: ["review:event", "update:mail"],
+      evidence: ["review:calendar", "update:inbox"],
       check: "Separate actual outcomes from scheduled meetings. Show carry-over decisions, next deadline and changes since last week.",
       scenario: "Weekly synthesis and prep",
       title: "Weekly synthesis and prep",

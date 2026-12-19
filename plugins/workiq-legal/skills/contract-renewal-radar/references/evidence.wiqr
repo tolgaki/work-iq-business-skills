@@ -1,5 +1,8 @@
 wiqr/1.1
-params { agreementDriveId: string, agreementItemId: string, amendmentDriveId: string, amendmentItemId: string }
-agreementEvidence = fetch "/drives/${@agreementDriveId}/items/${@agreementItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-amendmentEvidence = fetch "/drives/${@amendmentDriveId}/items/${@amendmentItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { agreementEvidence: $agreementEvidence, amendmentEvidence: $amendmentEvidence }
+params {
+  siteKey: string
+  agreementUrl: string
+  amendmentUrl: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, files: [{ fileUrl: @agreementUrl, returnContent: true }, { fileUrl: @amendmentUrl, returnContent: true }] }
+output { documentsEvidence: $documentsEvidence }

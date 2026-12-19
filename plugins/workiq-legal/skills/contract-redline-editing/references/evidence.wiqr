@@ -1,5 +1,9 @@
 wiqr/1.1
-params { currentDraftDriveId: string, currentDraftItemId: string, instructionsMessageId: string }
-currentDraftEvidence = fetch "/drives/${@currentDraftDriveId}/items/${@currentDraftItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  currentDraftUrl: string
+  instructionsMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @currentDraftUrl, returnContent: true }
 instructionsEvidence = fetch "/me/messages/${@instructionsMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { currentDraftEvidence: $currentDraftEvidence, instructionsEvidence: $instructionsEvidence }
+output { documentsEvidence: $documentsEvidence, instructionsEvidence: $instructionsEvidence }

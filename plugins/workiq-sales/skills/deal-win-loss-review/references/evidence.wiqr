@@ -1,5 +1,9 @@
 wiqr/1.1
-params { decisionMessageId: string, retrospectiveDriveId: string, retrospectiveItemId: string }
+params {
+  siteKey: string
+  retrospectiveUrl: string
+  decisionMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, fileUrl: @retrospectiveUrl, returnContent: true }
 decisionEvidence = fetch "/me/messages/${@decisionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-retrospectiveEvidence = fetch "/drives/${@retrospectiveDriveId}/items/${@retrospectiveItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { decisionEvidence: $decisionEvidence, retrospectiveEvidence: $retrospectiveEvidence }
+output { documentsEvidence: $documentsEvidence, decisionEvidence: $decisionEvidence }

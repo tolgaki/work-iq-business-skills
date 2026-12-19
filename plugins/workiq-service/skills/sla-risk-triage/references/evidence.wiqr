@@ -1,5 +1,10 @@
 wiqr/1.1
-params { queueDriveId: string, queueItemId: string, escalationMessageId: string }
-queueEvidence = fetch "/drives/${@queueDriveId}/items/${@queueItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+params {
+  siteKey: string
+  queueUrl: string
+  servicePolicyUrl: string
+  escalationMessageId: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, files: [{ fileUrl: @queueUrl, returnContent: true }, { fileUrl: @servicePolicyUrl, returnContent: true }] }
 escalationEvidence = fetch "/me/messages/${@escalationMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
-output { queueEvidence: $queueEvidence, escalationEvidence: $escalationEvidence }
+output { documentsEvidence: $documentsEvidence, escalationEvidence: $escalationEvidence }

@@ -1,5 +1,8 @@
 wiqr/1.1
-params { contractDriveId: string, contractItemId: string, playbookDriveId: string, playbookItemId: string }
-contractEvidence = fetch "/drives/${@contractDriveId}/items/${@contractItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-playbookEvidence = fetch "/drives/${@playbookDriveId}/items/${@playbookItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-output { contractEvidence: $contractEvidence, playbookEvidence: $playbookEvidence }
+params {
+  siteKey: string
+  contractUrl: string
+  playbookUrl: string
+}
+documentsEvidence = call_function "/sharepoint/get_structured_text" { siteKey: @siteKey, files: [{ fileUrl: @contractUrl, returnContent: true }, { fileUrl: @playbookUrl, returnContent: true }] }
+output { documentsEvidence: $documentsEvidence }

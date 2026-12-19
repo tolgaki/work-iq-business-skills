@@ -85,7 +85,9 @@ export default {
     {
       name: "gl-reconciliation",
       sample: "The $900 ledger gap falls to $100 after matching an $800 deposit in transit. Keep the account open.",
-      evidence: ["generalLedger:file", "subledger:file"],
+      evidence: ["generalLedger:file", "subledger:file", "priorReconciliation:file", "confirmation:mail"],
+      exampleInput: { complete: true, sources: ["GL", "Statement", "Prior", "Owner"], ledger: 205000, statement: 115000, ledgerRows: [{ id: "A", amount: 125000 }, { id: "T1", amount: 80000 }], statementRows: [{ id: "A", amount: 115000 }], items: [{ id: "T1", amount: 80000, supported: true }] },
+      outcome: "Tie both extracts to control totals for one account, entity, period and currency. Use signed integer minor units, positive for GL minus statement. For detail, provide both complete row sets keyed by verified common transaction IDs. Match each supported difference once against prior items and confirmation. If only balances are verified, omit both row sets and label the result balance-only. Investigate unmatched or offsetting items via scoped Work IQ correspondence even when the net gap is zero.",
       check: "Match entity, currency and cutoff. Bridge the signed gap with non-duplicated reconciling items; show the residual, not just matching totals.",
       scenario: "GL reconciliation",
       title: "General ledger reconciliation",
