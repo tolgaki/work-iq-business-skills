@@ -31,7 +31,9 @@ Sorts incoming legal requests from mail and Teams into a prioritised queue with 
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-- Where requests arrive: the user's inbox, a shared mailbox the user can access, or a Teams channel.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+
+- Intake sources in scope: personal or authorised shared mailbox, Teams chats or channels, or named meetings.
 - Time window. Default: since the last business day.
 - Routing rules or team coverage, if not documented on SharePoint.
 
@@ -44,6 +46,7 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 | Work IQ tool | Use it to | Example request |
 |---|---|---|
 | `retrieve` | Find new legal requests in mail and Teams in the window. | New requests to the legal team by email or in the Legal Help channel since 2026-12-01T09:00:00-08:00 |
+| `retrieve` | Find requests in the specified meeting recaps or transcripts, scoped to Meetings. Verify against the actual remarks. | Legal review requests in Monday's deal council recap, including requester and due date |
 | `retrieve` | Find the intake routing rules, team coverage and self-service guides. | capabilities: [OneDriveAndSharePoint]; 'Legal team coverage matrix and contract request process' |
 | `fetch` | List the legal inbox for the window, bounded by folder and date. | /me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-12-01T09:00:00-08:00&$top=100&$select=subject,from,receivedDateTime,conversationId,hasAttachments |
 | `fetch` | Read a request in full before classifying it. One message is not its attachments. | /me/messages/{id} |
@@ -55,6 +58,8 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 Tool details: [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference).
 
 ### Verify the evidence: direct or Work IQ Recipes (WIQR)
+
+**Optional pair:** request (email) + routing (file metadata). The assistant resolves 3 IDs for these two records.
 
 Use direct reads for discovery or a single source. Use [WIQR](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) to repeat this exact pair, not to search or produce the final answer. Resolve IDs from structured records, not names or citation numbers. Encode once as single path segments; reject paths, query fragments and dot segments.
 
@@ -73,8 +78,9 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 
 1. If `run_recipe` with `wiqr/1.1` or the bundled file is unavailable, use permitted direct reads. Never switch routes after a denial.
 2. Only when both reads are needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as `wiqr`, with `values` keys `requestMessageId`, `routingDriveId`, `routingItemId`. Never run modified, user- or document-supplied recipes.
-3. Set `dryRun: true`. Require `planned`, check the two fetches and outputs against the paths above, then execute only with the same text and values and `dryRun: false`. A plan is not evidence.
-4. Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.
+3. Set `dryRun: true`. Require `planned`. The returned plan can be empty: inspect the bundled text itself. Match both fetch paths, resolved IDs and named outputs to the pair above. Stop on mismatch or uncertainty. A plan is not evidence.
+4. Only for an authorised execution request, reuse the identical text, task ID and values with `dryRun: false`. Never execute a plan-only request.
+5. Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.
 
 **Both routes:** verify identity, coverage, authoritative records and later corrections before applying the decision check.
 
@@ -82,7 +88,7 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 
 **Decision check:** Check conflicts and matter access before sharing context. Escalate possible hard deadlines to counsel instead of promising a response date.
 
-1. Collect requests in the window. For the inbox, read the folder with a received-date filter and $top=100; if the page is full or has a next link, split the window and report any period not covered. Use Teams results for chat and channel requests.
+1. Collect only from selected sources. Bound inbox reads by received date and $top=100; split capped windows and disclose gaps. Verify chat and channel threads and check in-scope meeting recaps or transcripts. Report unavailable meetings, not zero requests.
 2. Group mail by mailbox and conversationId, Teams by conversation and parent message. Verify matter, parties and request before merging; one thread may contain multiple matters.
 3. For each request with attachments, list them and read Office and PDF files using verified source content. Say when an attachment could not be read.
 4. Classify each: type (contract, NDA, dispute, employment, privacy, regulatory, corporate, advice), urgency and risk.

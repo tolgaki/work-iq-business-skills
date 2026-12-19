@@ -56,7 +56,7 @@ export default {
         { tool: "create_entity", use: "Block approved focus or prep time as a private hold without attendees.", example: "/me/events with subject 'Prep: board pre-read', showAs busy, no attendees", approval: true, effect: "creates-private-item" },
       ],
       steps: [
-        "Confirm whose day it is. Read that calendar for the window with an offset time window and $top=100. If the page is full or has @odata.nextLink, split the window by day and report any range not read.",
+        "Confirm the executive and their time zone before resolving today. Read that calendar with offset-aware boundaries and $top=100. If capped, split by day and report any range not read.",
         "For each meeting note the purpose, organiser, attendees and any pre-read.",
         "Ask Work IQ for decisions and approvals waiting on the executive, with who asked and when.",
         "Find urgent or escalated messages from key people and summarise each in one line.",
@@ -65,7 +65,7 @@ export default {
         "Offer reply text and calendar suggestions for the top items. Ask: 'Save this reply in your Drafts? Nothing is sent.' or 'Add a private hold with no attendees at 14:00?' Act only on what the user approves. Never move or decline meetings with others.",
       ],
       output: [
-        "Today at a glance: meetings, decisions due, top risks.",
+        "Today at a glance: executive, as-of time and zone, meetings, decisions due, top risks.",
         "Meetings table: time, meeting, purpose, what is needed from the executive, pre-read link.",
         "Decisions and approvals waiting: item, requester, since, source.",
         "At-risk and escalated items with owner and source.",
@@ -161,7 +161,7 @@ export default {
         { tool: "retrieve", use: "Find questions and concerns directors raised since the last meeting.", example: "What have board members asked or raised by email since the September meeting?" },
         { tool: "retrieve", use: "Check paper status with owners.", example: "Status of the FY27 plan paper and the cyber risk paper for the December board" },
         { tool: "retrieve", use: "Locate candidate figures. Check the original papers, units and reporting dates before calling a discrepancy.", example: "Revenue, headcount and capex in the FY27 plan and risk papers" },
-        { tool: "create_entity", use: "Save an approved reminder to a late paper owner as a mail draft.", example: "/me/messages to the FY27 plan paper owner, subject 'Board paper due Friday'", approval: true, effect: "saves-mail-draft" },
+        { tool: "create_entity", use: "Save an approved reminder only with permission in the confirmed mailbox.", example: "/users/{exec}/messages for a delegated mailbox with draft access; /me/messages only for your own", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
         "Build the agenda tracker: item, owner, paper due, paper status, presenter.",
@@ -169,7 +169,7 @@ export default {
         "Read the draft papers using verified source content. Flag numbers that differ between papers and messages that conflict.",
         "Collect directors' recent questions and concerns and map them to agenda items.",
         "Draft talking points for the executive's items and a list of likely questions with suggested answers and sources.",
-        "Write reminders to late paper owners. Ask: 'Save these reminders in your Drafts? Nothing is sent.'",
+        "Draft reminder text for late paper owners. Only if the user requests saving, confirm the target mailbox and specific drafts before saving. Nothing is sent.",
       ],
       output: [
         "Readiness summary: papers in, late and missing; open actions.",

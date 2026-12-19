@@ -10,6 +10,8 @@ Use it to recheck the same two known records in one reproducible request, for ex
 
 Ask the assistant: “Show me the two records this skill would check and what they can prove. Plan only; don't execute.” The assistant, not the business user, resolves the following keys from authorised structured results. Each parameter starts with its role in the job. Every [catalog row](skills-catalog.md) links the actual paths, parameters and named outputs.
 
+**Count records, not IDs.** One file needs two IDs (drive and item). One chat message also needs two (chat and message). A file plus an email needs three IDs; two files need four. Both recipes still read just **two records**. These are execution details, not questions for the business user.
+
 | Parameter suffix | Where to find it | What the read **does not** establish |
 |---|---|---|
 | `DriveId` + `ItemId` | `parentReference.driveId` and `id` of the same verified drive item, not its sharing URL | File text, totals, tracked edits, signatures. Read the original and check the version again if it changed. |
@@ -48,7 +50,7 @@ Open the [paired recipe](../plugins/workiq-sales/skills/pipeline-risk-review/ref
 | Outcome | What to do |
 |---|---|
 | Tool, format or bundled file unavailable before execution | Use direct reads if supported and permitted. Disclose the route. |
-| `planned` | Static parse only. The plan can be empty for reads. Inspect the actual two fetch paths and outputs. This proves neither access nor content. |
+| `planned` | Static parse only. The plan can be empty for reads. Inspect the unchanged **bundled text**, not an assumed list in the response. Match its two fetch paths, bound IDs and named outputs to the skill. Stop if they differ or cannot be checked. A plan-only request ends here. |
 | `invalid` or unexpected operation | Stop, report the issue and check the installed version. Never execute a modified plan. |
 | Real authorised run | Plan again with resolved values. Only after checking scope and policy, use the identical text and values with `dryRun: false`. |
 | `completed` | Inspect both named outputs under `result`, including nested errors, identity and freshness. A missing result is a gap. |

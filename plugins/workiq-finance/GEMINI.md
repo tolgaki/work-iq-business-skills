@@ -25,7 +25,7 @@ Activate the matching skill before starting a task.
 - `reconciliation-checks`: Reviews a batch of completed reconciliations for staleness, missing evidence, aged items and sign-off gaps.
 - `audit-evidence-pack`: Assembles evidence for an audit request or control test, with an index that maps each request to its source.
 - `supplier-evaluation`: Scores suppliers on cost, performance, risk and relationship, using contracts, invoices, issues and stakeholder feedback.
-- `opex-forecasting`: Updates the operating expense forecast with the hiring, project and vendor changes people have discussed but not yet entered.
+- `opex-forecasting`: Proposes operating expense forecast changes based on hiring, project and vendor decisions not yet reflected in the baseline.
 - `quote-to-cash`: Traces a deal from quote to cash and finds where billing, collection or revenue recognition is stuck.
 - `budget-consolidation`: Consolidates budget submissions and owner assumptions, flags gaps and drafts reminders.
 - `expense-reconciliation`: Matches card and expense transactions to receipts, approvals and policy, and writes the queries for exceptions.

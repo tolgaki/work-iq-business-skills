@@ -155,8 +155,8 @@ export default {
         { tool: "retrieve", use: "Check what has already been sent to this customer on the case.", example: "What troubleshooting steps have we already sent Fabrikam about the login issue?" },
         { tool: "list_agents", use: "Find a specialised Copilot agent for support knowledge, if one exists.", example: "Agents for product support or knowledge base" },
         { tool: "fetch", use: "Read the customer's last message, passing query with the task's intent, and follow its conversationId to see the whole thread.", example: "/me/messages/{id}" },
-        { tool: "do_action", use: "Optionally create a threaded reply draft to the customer's last message, only after approval.", example: "/me/messages/{id}/createReply", approval: true, effect: "saves-mail-draft" },
-        { tool: "update_entity", use: "Fill the body of the reply draft that createReply returned, only after approval.", example: "/me/messages/{draft-id} with the approved reply body", approval: true, effect: "saves-mail-draft" },
+        { tool: "do_action", use: "Create a threaded draft only in the confirmed source mailbox after approval. Use /me only for personal mail.", example: "/users/{mailbox}/messages/{id}/createReply", approval: true, effect: "saves-mail-draft" },
+        { tool: "update_entity", use: "Fill the returned draft in that same mailbox only after approval. Confirm it is still a draft.", example: "/users/{mailbox}/messages/{draft-id} with the approved reply body", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
         "Identify every question or request in the customer's message.",
@@ -164,7 +164,7 @@ export default {
         "Check the case history so the reply does not repeat steps already tried.",
         "Draft the reply: acknowledge, answer each point, give numbered steps, set expectations for next contact.",
         "Attach a citation to each step and list the articles at the end in customer-safe form.",
-        "Ask: 'Save this as a reply draft in your Outlook Drafts folder? Nothing will be sent.' Only after approval, call createReply on the customer's message and fill the draft body. If the write is blocked, give the text to paste.",
+        "If saving is requested and supported, name the mailbox, source message, recipients and text. Ask separately to create the threaded draft and populate it; neither sends mail. On a blocked write stop, report any existing empty draft and return the text. Never switch mailboxes.",
       ],
       output: [
         "Draft reply, ready to edit.",
@@ -370,7 +370,7 @@ export default {
         "Do not overstate severity to speed up acceptance. Use the impact the evidence supports.",
       ],
       examples: [
-        "Escalate case 02231 to Sync engineering.",
+        "Draft an escalation handoff for case 02231 to Sync engineering.",
         "Write the Tier 3 handoff for the Contoso outage case.",
         "What's missing before engineering will accept this escalation?",
       ],
@@ -430,7 +430,7 @@ export default {
       name: "service-operations-review",
       sample: "Backlog rose by 12, but flows explain only 10. Reconcile transfers before reporting the trend.",
       evidence: ["metrics:file", "incident:chat"],
-      check: "Reconcile opening backlog plus new and reopened cases minus closures and net transfers to closing backlog. Show exclusions and survey response rate.",
+      check: "Reconcile opening backlog plus new cases, reopenings and inbound transfers, minus closures and outbound transfers, to closing backlog. Show exclusions and survey response rate.",
       scenario: "Service operations review",
       title: "Service operations review",
       summary: "Prepares the weekly, monthly or quarterly service review with metrics, the stories behind them and actions.",

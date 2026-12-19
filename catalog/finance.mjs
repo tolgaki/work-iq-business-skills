@@ -158,7 +158,7 @@ export default {
       ],
       output: [
         "Health summary: counts by Green, Amber, Red and Unknown, with rubric and coverage.",
-        "Exceptions table: account, issue, amount, age, owner, evidence.",
+        "Exceptions table: account, issue, amount, age, owner, reviewer, reviewed version, sign-off date, overdue or reopened status, evidence.",
         "Recurring issues and suggested process fixes.",
         "Reminder text for owners (unsent).",
       ],
@@ -273,7 +273,7 @@ export default {
       check: "Bridge actuals through cutoff plus remaining commitments and scenarios. Do not double count an invoice already in actuals or put proposed hires in the approved baseline.",
       scenario: "OpEx forecasting",
       title: "OpEx forecast update",
-      summary: "Updates the operating expense forecast with the hiring, project and vendor changes people have discussed but not yet entered.",
+      summary: "Proposes operating expense forecast changes based on hiring, project and vendor decisions not yet reflected in the baseline.",
       description:
         "Builds or refreshes an operating expense forecast. Starts from actuals and the last forecast, then uses Work IQ to find drivers discussed in Microsoft 365, such as hiring plans, project starts and delays, vendor renewals, price increases and travel plans. Use when FP&A asks to update the OpEx forecast, run a reforecast, explain forecast changes or test a scenario.",
       inputs: [

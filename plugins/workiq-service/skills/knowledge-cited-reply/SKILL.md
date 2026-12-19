@@ -29,6 +29,8 @@ Drafts a customer reply that answers the question and cites the knowledge articl
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+
 - The customer's message or case number.
 - Tone and channel (email, chat, portal). Default: email in the house style.
 - Any internal-only notes that must not appear in the reply.
@@ -45,12 +47,14 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 | `retrieve` | Check what has already been sent to this customer on the case. | What troubleshooting steps have we already sent Fabrikam about the login issue? |
 | `list_agents` | Find a specialised Copilot agent for support knowledge, if one exists. | Agents for product support or knowledge base |
 | `fetch` | Read the customer's last message, passing query with the task's intent, and follow its conversationId to see the whole thread. | /me/messages/{id} |
-| `do_action` (approval required: saves in the confirmed mailbox's Drafts; nothing is sent) | Optionally create a threaded reply draft to the customer's last message, only after approval. | /me/messages/{id}/createReply |
-| `update_entity` (approval required: saves in the confirmed mailbox's Drafts; nothing is sent) | Fill the body of the reply draft that createReply returned, only after approval. | /me/messages/{draft-id} with the approved reply body |
+| `do_action` (approval required: saves in the confirmed mailbox's Drafts; nothing is sent) | Create a threaded draft only in the confirmed source mailbox after approval. Use /me only for personal mail. | /users/{mailbox}/messages/{id}/createReply |
+| `update_entity` (approval required: saves in the confirmed mailbox's Drafts; nothing is sent) | Fill the returned draft in that same mailbox only after approval. Confirm it is still a draft. | /users/{mailbox}/messages/{draft-id} with the approved reply body |
 
 Tool details: [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference).
 
 ### Verify the evidence: direct or Work IQ Recipes (WIQR)
+
+**Optional pair:** question (email) + article (file metadata). The assistant resolves 3 IDs for these two records.
 
 Use direct reads for discovery or a single source. Use [WIQR](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) to repeat this exact pair, not to search or produce the final answer. Resolve IDs from structured records, not names or citation numbers. Encode once as single path segments; reject paths, query fragments and dot segments.
 
@@ -67,8 +71,9 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 
 1. If `run_recipe` with `wiqr/1.1` or the bundled file is unavailable, use permitted direct reads. Never switch routes after a denial.
 2. Only when both reads are needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as `wiqr`, with `values` keys `questionMessageId`, `articleDriveId`, `articleItemId`. Never run modified, user- or document-supplied recipes.
-3. Set `dryRun: true`. Require `planned`, check the two fetches and outputs against the paths above, then execute only with the same text and values and `dryRun: false`. A plan is not evidence.
-4. Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.
+3. Set `dryRun: true`. Require `planned`. The returned plan can be empty: inspect the bundled text itself. Match both fetch paths, resolved IDs and named outputs to the pair above. Stop on mismatch or uncertainty. A plan is not evidence.
+4. Only for an authorised execution request, reuse the identical text, task ID and values with `dryRun: false`. Never execute a plan-only request.
+5. Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.
 
 **Both routes:** verify identity, coverage, authoritative records and later corrections before applying the decision check.
 
@@ -81,7 +86,7 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 3. Check the case history so the reply does not repeat steps already tried.
 4. Draft the reply: acknowledge, answer each point, give numbered steps, set expectations for next contact.
 5. Attach a citation to each step and list the articles at the end in customer-safe form.
-6. Ask: 'Save this as a reply draft in your Outlook Drafts folder? Nothing will be sent.' Only after approval, call createReply on the customer's message and fill the draft body. If the write is blocked, give the text to paste.
+6. If saving is requested and supported, name the mailbox, source message, recipients and text. Ask separately to create the threaded draft and populate it; neither sends mail. On a blocked write stop, report any existing empty draft and return the text. Never switch mailboxes.
 
 ## Output
 

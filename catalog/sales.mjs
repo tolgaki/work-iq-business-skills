@@ -299,7 +299,8 @@ export default {
         "For sales managers and sellers. Reviews a seller's or team's pipeline for risk. Compares each deal's stage, amount and close date from CRM with the real evidence in Microsoft 365 through Work IQ: last customer contact, next meeting booked, decision process, champion activity and competitor mentions. Use when a sales manager or seller asks for a pipeline review, forecast call prep, deals at risk, commit versus upside, slipped deals or a deal inspection.",
       notFor: "Finance revenue or opex forecasting; use `opex-forecasting` (Work IQ Finance).",
       inputs: [
-        "Start with deal IDs, stages and close dates from CRM or a dated export. For totals also obtain categories, amounts, currencies and rollup rules; require dated FX only for conversion and adjustment rules only for adjusted totals.",
+        "Start with deal IDs, stages and close dates from CRM or a dated export.",
+        "For totals add forecast categories, amounts, currencies and rollup rules. Require dated FX only for conversion and adjustment rules only for adjusted totals.",
         "Period: quarter or month in scope.",
         "Qualification method used by the team, such as MEDDICC or BANT. Default: a simple evidence checklist.",
       ],
@@ -472,7 +473,7 @@ export default {
       ],
       output: [
         "Handover document in Markdown: what was sold, why the customer bought and what success looks like.",
-        "Commitments register: commitment, made by, date, in contract (yes or no), source.",
+        "Commitments register: commitment, made by, date, in contract (yes, no or unknown), source. Flag unreadable schedules and name who must verify scope before kickoff.",
         "Stakeholder list for both sides.",
         "Risks and open items.",
         "Kickoff agenda, proposed slots and meeting text, and the first-90-days plan.",
@@ -499,6 +500,7 @@ export default {
       inputs: [
         "Customer, opportunity, products and proposed price.",
         "Customer baseline figures (costs, volumes, time spent), if known. Work IQ can find what the customer shared.",
+        "Agreed horizon and cash-flow period. For net present value (NPV) or discounted payback, also confirm the discount rate and its period.",
         "What needs approval: discount, payment terms, free services, other non-standard terms.",
       ],
       workiqValue:
@@ -512,7 +514,7 @@ export default {
       steps: [
         "Confirm the deal, price and what needs approval.",
         "Collect the customer's baseline and goals with sources. Mark any figure that is our estimate.",
-        "Build the value model: benefits, costs, payback, ROI and NPV, showing each formula and assumption.",
+        "Use the agreed horizon and timed cash flows for simple payback and ROI. Withhold unsupported calculations. NPV and discounted payback require a period-matched discount rate; simple payback does not. Show formulas and assumptions.",
         "Run a conservative and an expected case.",
         "Check the requested terms against policy and identify the approver from the approval matrix.",
         "Write the customer-facing value summary and the internal approval request with precedents.",

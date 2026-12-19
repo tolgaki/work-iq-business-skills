@@ -29,6 +29,8 @@ Assembles the board pre-read, tracks open actions from the last meeting, and pre
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+
 - Meeting: board or committee, date and agenda (Work IQ can find it).
 - Paper owners and the submission deadline.
 - The executive's role in the meeting (presenter, sponsor, observer).
@@ -45,11 +47,13 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 | `retrieve` | Find questions and concerns directors raised since the last meeting. | What have board members asked or raised by email since the September meeting? |
 | `retrieve` | Check paper status with owners. | Status of the FY27 plan paper and the cyber risk paper for the December board |
 | `retrieve` | Locate candidate figures. Check the original papers, units and reporting dates before calling a discrepancy. | Revenue, headcount and capex in the FY27 plan and risk papers |
-| `create_entity` (approval required: saves in the confirmed mailbox's Drafts; nothing is sent) | Save an approved reminder to a late paper owner as a mail draft. | /me/messages to the FY27 plan paper owner, subject 'Board paper due Friday' |
+| `create_entity` (approval required: saves in the confirmed mailbox's Drafts; nothing is sent) | Save an approved reminder only with permission in the confirmed mailbox. | /users/{exec}/messages for a delegated mailbox with draft access; /me/messages only for your own |
 
 Tool details: [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference).
 
 ### Verify the evidence: direct or Work IQ Recipes (WIQR)
+
+**Optional pair:** agenda (file metadata) + minutes (file metadata). The assistant resolves 4 IDs for these two records.
 
 Use direct reads for discovery or a single source. Use [WIQR](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) to repeat this exact pair, not to search or produce the final answer. Resolve IDs from structured records, not names or citation numbers. Encode once as single path segments; reject paths, query fragments and dot segments.
 
@@ -64,8 +68,9 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 
 1. If `run_recipe` with `wiqr/1.1` or the bundled file is unavailable, use permitted direct reads. Never switch routes after a denial.
 2. Only when both reads are needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as `wiqr`, with `values` keys `agendaDriveId`, `agendaItemId`, `minutesDriveId`, `minutesItemId`. Never run modified, user- or document-supplied recipes.
-3. Set `dryRun: true`. Require `planned`, check the two fetches and outputs against the paths above, then execute only with the same text and values and `dryRun: false`. A plan is not evidence.
-4. Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.
+3. Set `dryRun: true`. Require `planned`. The returned plan can be empty: inspect the bundled text itself. Match both fetch paths, resolved IDs and named outputs to the pair above. Stop on mismatch or uncertainty. A plan is not evidence.
+4. Only for an authorised execution request, reuse the identical text, task ID and values with `dryRun: false`. Never execute a plan-only request.
+5. Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.
 
 **Both routes:** verify identity, coverage, authoritative records and later corrections before applying the decision check.
 
@@ -78,7 +83,7 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 3. Read the draft papers using verified source content. Flag numbers that differ between papers and messages that conflict.
 4. Collect directors' recent questions and concerns and map them to agenda items.
 5. Draft talking points for the executive's items and a list of likely questions with suggested answers and sources.
-6. Write reminders to late paper owners. Ask: 'Save these reminders in your Drafts? Nothing is sent.'
+6. Draft reminder text for late paper owners. Only if the user requests saving, confirm the target mailbox and specific drafts before saving. Nothing is sent.
 
 ## Output
 

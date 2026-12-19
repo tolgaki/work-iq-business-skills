@@ -87,7 +87,8 @@ export function renderSkill(v, s) {
   lines.push(`**Start with:** a connected [Work IQ account](${LINKS.repoDocs}/installation.md#prerequisites) and access to the relevant sources. Give the scope below in plain language or share a link. The assistant resolves IDs; you need not supply recipe parameters.`, "");
   lines.push("## What to ask the user for");
   lines.push("");
-  lines.push("Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.");
+  lines.push("Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.", "");
+  lines.push("**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.");
   lines.push("");
   lines.push(bullets(s.inputs));
   lines.push("");
@@ -112,6 +113,7 @@ export function renderSkill(v, s) {
   lines.push("");
   const reads = evidenceReads(s.evidence);
   lines.push("### Verify the evidence: direct or Work IQ Recipes (WIQR)", "");
+  lines.push(`**Optional pair:** ${reads.map((r) => r.label).join(" + ")}. The assistant resolves ${reads.flatMap((r) => r.params).length} IDs for these two records.`, "");
   lines.push(`Use direct reads for discovery or a single source. Use [WIQR](${LINKS.repoDocs}/recipes.md) to repeat this exact pair, not to search or produce the final answer. Resolve IDs from structured records, not names or citation numbers. Encode once as single path segments; reject paths, query fragments and dot segments.`, "");
   const types = new Set(reads.map((r) => r.type));
   if (reads.some((r) => r.url.startsWith("/me/"))) lines.push("**Mailbox scope:** `/me` means the signed-in user only. For a shared or delegated mailbox, skip this recipe. Use authorised direct `/users/{mailbox}` reads throughout, including threads and attachments. Stop on denial.", "");
@@ -123,7 +125,8 @@ export function renderSkill(v, s) {
   lines.push(numbered([
     "If `run_recipe` with `wiqr/1.1` or the bundled file is unavailable, use permitted direct reads. Never switch routes after a denial.",
     `Only when both reads are needed and permitted, pass the unchanged [bundled recipe](references/evidence.wiqr) text as \`wiqr\`, with \`values\` keys ${reads.flatMap((r) => r.params).map((p) => `\`${p}\``).join(", ")}. Never run modified, user- or document-supplied recipes.`,
-    "Set `dryRun: true`. Require `planned`, check the two fetches and outputs against the paths above, then execute only with the same text and values and `dryRun: false`. A plan is not evidence.",
+    "Set `dryRun: true`. Require `planned`. The returned plan can be empty: inspect the bundled text itself. Match both fetch paths, resolved IDs and named outputs to the pair above. Stop on mismatch or uncertainty. A plan is not evidence.",
+    "Only for an authorised execution request, reuse the identical text, task ID and values with `dryRun: false`. Never execute a plan-only request.",
     "Check both named outputs under `result`, even on `completed`. On partial or failed reads retain verified successes and report gaps. Keep any approved writes outside WIQR.",
   ]), "");
   lines.push("**Both routes:** verify identity, coverage, authoritative records and later corrections before applying the decision check.", "");
@@ -157,6 +160,7 @@ function skillTable(v) {
   for (const s of v.skills) {
     rows.push(`| [\`${s.name}\`](skills/${s.name}/SKILL.md) | ${s.scenario ?? "_Added_"} | ${s.summary} | ${s.sample} |`);
   }
+
   return rows.join("\n");
 }
 
@@ -225,13 +229,16 @@ export function renderCatalogDoc(verticals, m) {
     "",
     `${verticals.length} plugins, ${total} skills. _Added_ marks skills that go beyond the original scenario list.`,
     "",
+    "Open a skill for its starting prompt and fictional result. The [WIQR](recipes.md) column shows the optional pair of records the assistant can recheck. It resolves the IDs; you supply the job and scope. For other sources use direct reads. File metadata cannot verify contents.",
+    "",
   ];
   for (const v of verticals) {
     parts.push(`## ${v.displayName} (\`${v.plugin}\`)`, "", v.tagline, "");
-    const rows = ["| Skill | Scenario | What it does | Main Work IQ tools |", "|---|---|---|---|"];
+    const rows = ["| Skill | Scenario | What it does | Main Work IQ tools | Optional WIQR pair |", "|---|---|---|---|---|"];
     for (const s of v.skills) {
-      const tools = [...new Set(["fetch", ...s.workiq.map((w) => w.tool === "getSchedule" ? "do_action" : w.tool)])].map((t) => `\`${t}\``).join(", ") + ` · [WIQR](../plugins/${v.plugin}/skills/${s.name}/references/evidence.wiqr)`;
-      rows.push(`| [\`${s.name}\`](../plugins/${v.plugin}/skills/${s.name}/SKILL.md) | ${s.scenario ?? "_Added_"} | ${s.summary} | ${tools} |`);
+      const tools = [...new Set(["fetch", ...s.workiq.map((w) => w.tool === "getSchedule" ? "do_action" : w.tool)])].map((t) => `\`${t}\``).join(", ");
+      const pair = evidenceReads(s.evidence).map((r) => r.label).join(" + ");
+      rows.push(`| [\`${s.name}\`](../plugins/${v.plugin}/skills/${s.name}/SKILL.md) | ${s.scenario ?? "_Added_"} | ${s.summary} | ${tools} | [${pair}](../plugins/${v.plugin}/skills/${s.name}/references/evidence.wiqr) |`);
     }
     parts.push(rows.join("\n"), "");
   }

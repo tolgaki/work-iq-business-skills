@@ -128,7 +128,7 @@ export default {
         "Never overwrite the precedent or template. Always work in a new document.",
       ],
       examples: [
-        "Draft a reseller agreement for Tailspin from our latest signed reseller deal.",
+        "Draft a reseller agreement for Tailspin from our closest approved reusable form.",
         "Give me a limitation of liability clause like the one we agreed with Contoso, but with a 2x cap.",
         "Prepare the first amendment to the Fabrikam services agreement to extend the term by a year.",
       ],
@@ -316,7 +316,7 @@ export default {
         "Otherwise, label the table 'Unapplied change list' and tell the user to apply it in Word with Track Changes on.",
       ],
       output: [
-        "Summary: number of changes proposed, counterparty changes accepted, rejected and countered.",
+        "Summary: proposed changes and recommended responses to counterparty edits (accept, reject or counter). Report verified saved revisions separately.",
         "Redline table (labelled 'Unapplied change list' unless applied to a copy): clause, current text, proposed text, change type, comment, reason or source.",
         "Responses to the counterparty's tracked changes.",
         "Internal notes that must not go to the counterparty.",
@@ -421,7 +421,7 @@ export default {
       ],
       output: [
         "Comparison status, version IDs, method, scope, blockers and required human review.",
-        "Differences from the agreed draft: location, agreed text, execution text, material or not.",
+        "Differences from the agreed draft: location, agreed text, execution text and potential impact. Leave materiality to counsel.",
         "Commercial terms check against the approval.",
         "Mechanical checks: defined terms, cross-references, schedules, blanks, signature blocks.",
       ],
@@ -596,7 +596,7 @@ export default {
       description:
         "For legal operations and counsel who run the legal front door. Triages incoming legal requests that arrive by email, Teams chats and channels, and meeting asks. Classifies each request by type, urgency and risk, spots duplicates, suggests the right lawyer or self-service route, and lists what information is missing. Uses Work IQ to read the requests and the team's routing rules. Use when legal ops or counsel asks to triage the legal inbox, what requests are waiting, who should take a request, or for a daily legal intake summary.",
       inputs: [
-        "Where requests arrive: the user's inbox, a shared mailbox the user can access, or a Teams channel.",
+        "Intake sources in scope: personal or authorised shared mailbox, Teams chats or channels, or named meetings.",
         "Time window. Default: since the last business day.",
         "Routing rules or team coverage, if not documented on SharePoint.",
       ],
@@ -604,6 +604,7 @@ export default {
         "Legal requests land in many places and often repeat. Work IQ reads mail and Teams together, links follow-ups to the original request and finds the routing rules and who covers what, so nothing is missed or handled twice.",
       workiq: [
         { tool: "retrieve", use: "Find new legal requests in mail and Teams in the window.", example: "New requests to the legal team by email or in the Legal Help channel since 2026-12-01T09:00:00-08:00" },
+        { tool: "retrieve", use: "Find requests in the specified meeting recaps or transcripts, scoped to Meetings. Verify against the actual remarks.", example: "Legal review requests in Monday's deal council recap, including requester and due date" },
         { tool: "retrieve", use: "Find the intake routing rules, team coverage and self-service guides.", example: "capabilities: [OneDriveAndSharePoint]; 'Legal team coverage matrix and contract request process'" },
         { tool: "fetch", use: "List the legal inbox for the window, bounded by folder and date.", example: "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-12-01T09:00:00-08:00&$top=100&$select=subject,from,receivedDateTime,conversationId,hasAttachments" },
         { tool: "fetch", use: "Read a request in full before classifying it. One message is not its attachments.", example: "/me/messages/{id}" },
@@ -613,7 +614,7 @@ export default {
         { tool: "getSchedule", use: "Check a lawyer's availability before suggesting assignment.", example: "/me/calendar/getSchedule for the commercial counsel, 2026-12-02T09:00:00-08:00 to 2026-12-04T17:00:00-08:00" },
       ],
       steps: [
-        "Collect requests in the window. For the inbox, read the folder with a received-date filter and $top=100; if the page is full or has a next link, split the window and report any period not covered. Use Teams results for chat and channel requests.",
+        "Collect only from selected sources. Bound inbox reads by received date and $top=100; split capped windows and disclose gaps. Verify chat and channel threads and check in-scope meeting recaps or transcripts. Report unavailable meetings, not zero requests.",
         "Group mail by mailbox and conversationId, Teams by conversation and parent message. Verify matter, parties and request before merging; one thread may contain multiple matters.",
         "For each request with attachments, list them and read Office and PDF files using verified source content. Say when an attachment could not be read.",
         "Classify each: type (contract, NDA, dispute, employment, privacy, regulatory, corporate, advice), urgency and risk.",
