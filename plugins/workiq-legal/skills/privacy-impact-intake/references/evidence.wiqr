@@ -1,0 +1,5 @@
+wiqr/1.1
+params { designDriveId: string, designItemId: string, vendorMessageId: string }
+designEvidence = fetch "/drives/${@designDriveId}/items/${@designItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+vendorEvidence = fetch "/me/messages/${@vendorMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { designEvidence: $designEvidence, vendorEvidence: $vendorEvidence }

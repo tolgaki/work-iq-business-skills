@@ -1,0 +1,5 @@
+wiqr/1.1
+params { calendarDriveId: string, calendarItemId: string, approvalMessageId: string }
+calendarEvidence = fetch "/drives/${@calendarDriveId}/items/${@calendarItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+approvalEvidence = fetch "/me/messages/${@approvalMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { calendarEvidence: $calendarEvidence, approvalEvidence: $approvalEvidence }

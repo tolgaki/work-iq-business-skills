@@ -1,0 +1,5 @@
+wiqr/1.1
+params { escalationMessageId: string, ownerChatId: string, ownerMessageId: string }
+escalationEvidence = fetch "/me/messages/${@escalationMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+ownerEvidence = fetch "/chats/${@ownerChatId}/messages/${@ownerMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
+output { escalationEvidence: $escalationEvidence, ownerEvidence: $ownerEvidence }

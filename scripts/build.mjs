@@ -6,6 +6,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { renderSkill, renderPluginReadme, renderGeminiContext, renderCatalogDoc, WRITE_EFFECTS } from "./templates.mjs";
+import { evidenceReads, renderRecipe } from "./recipes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
@@ -17,27 +18,27 @@ export const MARKETPLACE = {
   repository: "https://github.com/tolgaki/work-iq-business-skills",
   description:
     "Role-based plugins for Finance, Sales, Service, Legal, Executives and Marketing. Each skill is grounded in Microsoft 365 work data through Work IQ.",
-  version: "1.0.0",
+  version: "1.1.0",
   license: "MIT",
 };
 
 const AGENT_PLUGINS_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 const AGENT_PLUGINS_MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
-const WORKIQ_STDIO = { command: "npx", args: ["-y", "@microsoft/workiq@latest", "mcp"] };
+const WORKIQ_STDIO = { command: "npx", args: ["-y", "@microsoft/workiq@1.0.1", "mcp"] };
 
 const NAME_RE = /^[a-z0-9](?:[a-z0-9]|-(?!-))*[a-z0-9]$/;
 const REQUIRED_SKILL_FIELDS = ["name", "title", "summary", "description", "inputs", "workiq", "steps", "output", "examples"];
 // Tools documented in the Work IQ MCP tool reference.
 // https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference
 const WORKIQ_TOOLS = new Set([
-  "ask", "retrieve", "list_agents", "fetch", "search_paths", "get_schema",
+  "ask", "retrieve", "list_agents", "fetch", "search_paths", "get_schema", "discover",
   "call_function", "do_action", "create_entity", "update_entity", "delete_entity",
 ]);
-// Tools skills must not use. discover and run_recipe are undocumented; fetch_blob returns raw Base64 bytes.
+// getSchedule is a fixed read-only operation, not a general do_action exemption.
+WORKIQ_TOOLS.add("getSchedule");
 const BANNED_TOOLS = {
-  fetch_blob: "it returns raw Base64 bytes the model cannot read; read file text with ask (fileUrls) or retrieve (OneDriveAndSharePoint)",
-  discover: 'it is not in the Work IQ tool reference; use retrieve with capabilities [GraphConnectors] and strategy "copilot", or search_paths + get_schema + call_function for connector records',
-  run_recipe: "it is not in the Work IQ tool reference; use the documented entity tools, each behind its own approval",
+  fetch_blob: "raw Base64 bytes are not verified text; use a supported content reader",
+  run_recipe: "use the generated read-only recipe instead of arbitrary recipe code",
 };
 // Tools that change Microsoft 365 data. Skills may only use them behind an explicit approval step.
 const WRITE_TOOLS = new Set(["do_action", "create_entity", "update_entity", "delete_entity"]);
@@ -45,7 +46,7 @@ const PRIVATE_EFFECTS = new Set(["saves-mail-draft", "creates-private-item"]);
 // Graph path prefixes Work IQ allows by default.
 const ALLOWED_PATH_RE = /^\/(me|users|sites)(\/|$)/;
 
-async function loadCatalog() {
+export async function loadCatalog() {
   const dir = join(ROOT, "catalog");
   const files = readdirSync(dir).filter((f) => f.endsWith(".mjs")).sort();
   const verticals = [];
@@ -82,6 +83,12 @@ export function validate(verticals) {
     }
     for (const s of v.skills ?? []) {
       const sw = `${where}/${s.name ?? "?"}`;
+      try {
+        evidenceReads(s.evidence);
+      } catch (error) {
+        errors.push(`${sw}: ${error.message}`);
+      }
+      if (typeof s.check !== "string" || !s.check.trim()) errors.push(`${sw}: missing domain check`);
       for (const k of REQUIRED_SKILL_FIELDS) {
         if (s[k] === undefined || (Array.isArray(s[k]) && s[k].length === 0)) errors.push(`${sw}: missing "${k}"`);
       }
@@ -146,7 +153,7 @@ function pluginFiles(v) {
   const base = `plugins/${v.plugin}`;
   const files = {};
   const version = v.version ?? MARKETPLACE.version;
-  const keywords = ["work-iq", "microsoft-365", v.id, ...(v.keywords ?? [])];
+  const keywords = [...new Set(["work-iq", "microsoft-365", v.id, ...(v.keywords ?? [])])];
   const author = { name: MARKETPLACE.owner.name, url: MARKETPLACE.owner.url };
   const homepage = `${MARKETPLACE.repository}/tree/main/${base}`;
 
@@ -205,8 +212,12 @@ function pluginFiles(v) {
   files[`${base}/GEMINI.md`] = renderGeminiContext(v);
 
   files[`${base}/README.md`] = renderPluginReadme(v, MARKETPLACE);
-  files[`${base}/LICENSE`] = readFileSync(join(ROOT, "LICENSE"), "utf8");
-  for (const s of v.skills) files[`${base}/skills/${s.name}/SKILL.md`] = renderSkill(v, s);
+  files[`${base}/LICENSE`] = readFileSync(join(ROOT, "LICENSE"), "utf8").replaceAll("\r\n", "\n");
+  for (const s of v.skills) {
+    const dir = `${base}/skills/${s.name}`;
+    files[`${dir}/SKILL.md`] = renderSkill(v, s);
+    files[`${dir}/references/evidence.wiqr`] = renderRecipe(s);
+  }
   return files;
 }
 
@@ -296,7 +307,7 @@ async function main() {
 
   if (CHECK) {
     const stale = Object.entries(files)
-      .filter(([p, c]) => !existsSync(join(ROOT, p)) || readFileSync(join(ROOT, p), "utf8") !== c)
+      .filter(([p, c]) => !existsSync(join(ROOT, p)) || readFileSync(join(ROOT, p), "utf8").replaceAll("\r\n", "\n") !== c)
       .map(([p]) => p);
     const empties = emptySkillDirs();
     if (stale.length || strays.length || empties.length) {

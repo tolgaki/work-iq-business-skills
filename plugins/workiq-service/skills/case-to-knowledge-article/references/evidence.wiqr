@@ -1,0 +1,5 @@
+wiqr/1.1
+params { resolutionMessageId: string, validationDriveId: string, validationItemId: string }
+resolutionEvidence = fetch "/me/messages/${@resolutionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+validationEvidence = fetch "/drives/${@validationDriveId}/items/${@validationItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { resolutionEvidence: $resolutionEvidence, validationEvidence: $validationEvidence }

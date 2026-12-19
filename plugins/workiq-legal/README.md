@@ -5,7 +5,7 @@ Legal skills for in-house counsel, contract managers, legal operations and litig
 
 **For:** In-house counsel, contract managers, legal operations, paralegals, litigation and compliance teams.
 
-This plugin has **15 skills**: 10 cover the original Legal scenarios and 5 are additions. Every skill grounds its work in Microsoft 365 through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and drafts for your approval. Nothing is sent or changed without you.
+This plugin has **16 skills**: 10 cover the original Legal scenarios and 6 are additions. Use direct [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) reads or [Work IQ Recipes](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) for repeatable evidence checks. Nothing is sent or changed without you.
 
 ## Skills
 
@@ -21,11 +21,12 @@ This plugin has **15 skills**: 10 cover the original Legal scenarios and 5 are a
 | [`final-draft-verification`](skills/final-draft-verification/SKILL.md) | Final draft verification | Checks the execution version against the agreed draft and the deal terms before signature. |
 | [`case-chronology`](skills/case-chronology/SKILL.md) | Case chronology | Builds a dated, sourced chronology of a dispute or investigation from mail, meetings, chats and documents. |
 | [`regulatory-gap-analysis`](skills/regulatory-gap-analysis/SKILL.md) | Regulatory gaps | Compares a regulation's requirements with current policies, contracts and practice, and lists the gaps with owners. |
-| [`nda-fast-track`](skills/nda-fast-track/SKILL.md) | _Added_ | Triages an incoming NDA against the standard positions and says whether it can be signed, needs light edits or needs a lawyer. |
+| [`nda-fast-track`](skills/nda-fast-track/SKILL.md) | _Added_ | Routes an NDA for standard review, playbook edits or escalation to counsel. |
 | [`legal-intake-triage`](skills/legal-intake-triage/SKILL.md) | _Added_ | Sorts incoming legal requests from mail and Teams into a prioritised queue with type, urgency, owner and missing information. |
 | [`litigation-hold-custodians`](skills/litigation-hold-custodians/SKILL.md) | _Added_ | Identifies likely custodians and data locations for a legal hold and drafts the hold notice for counsel. |
 | [`contract-renewal-radar`](skills/contract-renewal-radar/SKILL.md) | _Added_ | Lists upcoming renewals and closing notice windows across the contract portfolio, with a recommended action and owner for each. |
 | [`privacy-impact-intake`](skills/privacy-impact-intake/SKILL.md) | _Added_ | Gathers the processing details for a privacy or DPIA review from project mail, documents and meetings, flags high-risk factors and lists open questions. |
+| [`signature-status-tracker`](skills/signature-status-tracker/SKILL.md) | _Added_ | Reconciles signature requests with completion certificates, missing parties and superseded envelopes. |
 
 ## Install
 
@@ -38,6 +39,7 @@ You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/wo
 | Claude.ai and Claude Desktop | Upload the skill ZIPs from `node scripts/package.mjs` and add the Work IQ connector |
 | ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-business-skills`, then install **Work IQ Legal** from the Plugins Directory |
 | Gemini CLI | `gemini extensions install ./plugins/workiq-legal` from a clone of this repository |
+| Agent Plugins 1.0 | Load the plugin folder or extract `dist/standard/workiq-legal.zip` |
 
 Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md).
 

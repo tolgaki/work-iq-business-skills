@@ -1,0 +1,5 @@
+wiqr/1.1
+params { scorecardDriveId: string, scorecardItemId: string, complaintMessageId: string }
+scorecardEvidence = fetch "/drives/${@scorecardDriveId}/items/${@scorecardItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+complaintEvidence = fetch "/me/messages/${@complaintMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { scorecardEvidence: $scorecardEvidence, complaintEvidence: $complaintEvidence }

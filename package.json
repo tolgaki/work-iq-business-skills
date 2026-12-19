@@ -1,6 +1,6 @@
 {
   "name": "work-iq-business-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Role-based Work IQ plugins for Finance, Sales, Service, Legal, Executives and Marketing.",
   "type": "module",
@@ -9,6 +9,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
+    "demo": "node scripts/demo.mjs",
     "package": "node scripts/package.mjs",
     "test": "node --test scripts/*.test.mjs"
   }

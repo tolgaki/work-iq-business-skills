@@ -1,0 +1,5 @@
+wiqr/1.1
+params { modelDriveId: string, modelItemId: string, assumptionsMessageId: string }
+modelEvidence = fetch "/drives/${@modelDriveId}/items/${@modelItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+assumptionsEvidence = fetch "/me/messages/${@assumptionsMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { modelEvidence: $modelEvidence, assumptionsEvidence: $assumptionsEvidence }

@@ -1,0 +1,5 @@
+wiqr/1.1
+params { requestMessageId: string, routingDriveId: string, routingItemId: string }
+requestEvidence = fetch "/me/messages/${@requestMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+routingEvidence = fetch "/drives/${@routingDriveId}/items/${@routingItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { requestEvidence: $requestEvidence, routingEvidence: $routingEvidence }

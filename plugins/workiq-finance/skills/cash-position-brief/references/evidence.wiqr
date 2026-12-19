@@ -1,0 +1,5 @@
+wiqr/1.1
+params { bankReportDriveId: string, bankReportItemId: string, remittanceMessageId: string }
+bankReportEvidence = fetch "/drives/${@bankReportDriveId}/items/${@bankReportItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+remittanceEvidence = fetch "/me/messages/${@remittanceMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { bankReportEvidence: $bankReportEvidence, remittanceEvidence: $remittanceEvidence }

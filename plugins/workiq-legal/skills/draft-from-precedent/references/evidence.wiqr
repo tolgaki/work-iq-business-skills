@@ -1,0 +1,5 @@
+wiqr/1.1
+params { precedentDriveId: string, precedentItemId: string, instructionsMessageId: string }
+precedentEvidence = fetch "/drives/${@precedentDriveId}/items/${@precedentItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+instructionsEvidence = fetch "/me/messages/${@instructionsMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { precedentEvidence: $precedentEvidence, instructionsEvidence: $instructionsEvidence }

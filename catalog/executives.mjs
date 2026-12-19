@@ -32,6 +32,8 @@ export default {
   skills: [
     {
       name: "exec-command-center",
+      evidence: ["meeting:event", "decision:mail"],
+      check: "Rank by decision deadline and impact, not sender seniority. Separate items only the executive can decide from proposed delegation.",
       scenario: "Executive command center",
       title: "Executive command center",
       summary: "Shows on one page what needs the executive today: decisions, meetings, at-risk items and messages from key people.",
@@ -46,7 +48,7 @@ export default {
         "An executive's day is spread across calendar, mail, Teams and shared files. Work IQ reads them together, so the brief connects each meeting to the thread, deck or decision behind it instead of listing events.",
       workiq: [
         { tool: "fetch", use: "Read today's and this week's calendar, bounded by an offset time window. Use /users/{exec}/calendarView when working for another executive.", example: "/me/calendarView?startDateTime=2026-12-03T00:00:00-08:00&endDateTime=2026-12-06T00:00:00-08:00&$top=100&$select=subject,start,end,organizer,attendees,isOnlineMeeting,bodyPreview" },
-        { tool: "ask", use: "Find decisions, approvals and replies waiting on the executive.", example: "What decisions or approvals are people waiting on me for? Check mail and Teams from the last 7 days." },
+        { tool: "retrieve", use: "Find decisions, approvals and replies waiting on the executive.", example: "What decisions or approvals are people waiting on me for? Check mail and Teams from the last 7 days." },
         { tool: "retrieve", use: "Find escalations and urgent items from key people, scoped with capabilities Email and TeamsMessages.", example: "capabilities [Email, TeamsMessages]: urgent or escalated messages from my direct reports and the CFO since yesterday" },
         { tool: "retrieve", use: "Find pre-reads and decks attached to today's meetings, scoped with capabilities Meetings and OneDriveAndSharePoint.", example: "capabilities [Meetings, OneDriveAndSharePoint]: pre-read for the 10:00 product portfolio review" },
         { tool: "do_action", use: "Save an approved reply to one top item in Drafts.", example: "/me/messages/{id}/createReply", approval: true, effect: "saves-mail-draft" },
@@ -81,6 +83,8 @@ export default {
     },
     {
       name: "exec-inbox-triage",
+      evidence: ["request:mail", "response:mail"],
+      check: "Reconcile the latest ask with replies in the same mailbox. Unread is not unanswered; flag incomplete sent-item visibility.",
       scenario: "Inbox triage at scale",
       title: "Executive inbox triage",
       summary: "Sorts a large executive inbox into reply, delegate, read and archive, and drafts the replies and handoffs.",
@@ -95,18 +99,18 @@ export default {
       workiqValue:
         "Triage needs more than the message. Work IQ knows who the sender is, how often the executive works with them, and whether a thread was already handled in a meeting or by a delegate, so fewer items need the executive.",
       workiq: [
-        { tool: "ask", use: "Rank unread Inbox mail by what needs the executive, and say what each sender is asking for.", example: "Which unread emails in my Inbox since Monday need a reply or decision from me? Rank by sender importance and urgency." },
+        { tool: "retrieve", use: "Rank unread Inbox mail by what needs the executive, and say what each sender is asking for.", example: "Which unread emails in my Inbox since Monday need a reply or decision from me? Rank by sender importance and urgency." },
         { tool: "retrieve", use: "Pull grounding passages for ranking and summaries, scoped with capabilities Email.", example: "capabilities [Email]: the Contoso pricing escalation thread and what they need from me" },
-        { tool: "fetch", use: "List unread Inbox messages in an offset time window, newest first, capped at 100.", example: "/me/mailFolders/inbox/messages?$filter=isRead eq false and receivedDateTime ge 2026-11-30T00:00:00-08:00&$top=100&$orderby=receivedDateTime desc&$select=subject,from,importance,conversationId,receivedDateTime" },
-        { tool: "fetch", use: "For an EA or chief of staff, read the executive's Inbox through delegate access. If access is denied, say so and stop.", example: "/users/{exec}/mailFolders/inbox/messages?$filter=isRead eq false and receivedDateTime ge 2026-11-30T00:00:00-08:00&$top=100&$orderby=receivedDateTime desc" },
+        { tool: "fetch", use: "List unread Inbox messages in an offset time window, newest first, capped at 100.", example: "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-11-30T00:00:00-08:00 and isRead eq false&$top=100&$orderby=receivedDateTime desc&$select=subject,from,importance,conversationId,receivedDateTime" },
+        { tool: "fetch", use: "For an EA or chief of staff, read the executive's Inbox through delegate access. If access is denied, say so and stop.", example: "/users/{exec}/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-11-30T00:00:00-08:00 and isRead eq false&$top=100&$orderby=receivedDateTime desc" },
         { tool: "fetch", use: "Read one specific thread in full by its conversation ID.", example: "/me/messages?$filter=conversationId eq '{conversationId}'&$top=50" },
-        { tool: "ask", use: "Check whether an item was already handled elsewhere.", example: "Has anyone already answered Fabrikam's question about the delivery date, in mail or Teams?" },
+        { tool: "retrieve", use: "Check whether an item was already handled elsewhere.", example: "Has anyone already answered Fabrikam's question about the delivery date, in mail or Teams?" },
         { tool: "do_action", use: "Save an approved reply as a threaded draft in the mailbox that received the message: /me for your own mail, /users/{exec} for a delegated mailbox.", example: "/users/{exec}/messages/{id}/createReply (or /me/messages/{id}/createReply for your own mailbox)", approval: true, effect: "saves-mail-draft" },
         { tool: "create_entity", use: "Save an approved delegation note as a new draft to the delegate.", example: "/me/messages with toRecipients the CFO's chief of staff, subject 'Over to you: Northwind invoice query'", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
         "Confirm whose mailbox to read and state it at the top of the output. For another executive, use /users/{exec}/... and report clearly if access is denied.",
-        "Ask Work IQ to rank unread Inbox mail in the window. Use fetch on the Inbox folder only, with an offset start time and $top=100. If a page comes back full, split the window by day and report any range not read.",
+        "Fetch unread Inbox mail and rank it locally. Bound receivedDateTime to the requested window before isRead in the filter; omit isRead if the user includes read mail. Use $top=100. If a page comes back full, split by day and report any range not read.",
         "Collapse messages into threads by conversation ID. Fetch a whole thread only when the ranking needs it.",
         "Score each thread on sender importance, explicit asks, deadlines and age.",
         "Check Work IQ for whether the thread was already handled in a meeting, chat or by a delegate.",
@@ -135,6 +139,8 @@ export default {
     },
     {
       name: "board-meeting-prep",
+      evidence: ["agenda:file", "minutes:file"],
+      check: "Reconcile agenda asks to prior resolutions and the approved pack version. Keep restricted session material out of general circulation.",
       scenario: "Board prep",
       title: "Board meeting prep",
       summary: "Assembles the board pre-read, tracks open actions from the last meeting, and prepares talking points and likely questions.",
@@ -149,15 +155,15 @@ export default {
         "Board packs come together from many owners over weeks. Work IQ finds each draft, the last minutes and what directors have asked by email, so the executive sees gaps and likely questions before the pack is locked.",
       workiq: [
         { tool: "retrieve", use: "Find the agenda, last minutes, action log and draft papers, scoped with capabilities OneDriveAndSharePoint.", example: "capabilities [OneDriveAndSharePoint]: December board agenda, September board minutes and action log" },
-        { tool: "ask", use: "Find questions and concerns directors raised since the last meeting.", example: "What have board members asked or raised by email since the September meeting?" },
-        { tool: "ask", use: "Check paper status with owners.", example: "Status of the FY27 plan paper and the cyber risk paper for the December board" },
+        { tool: "retrieve", use: "Find questions and concerns directors raised since the last meeting.", example: "What have board members asked or raised by email since the September meeting?" },
+        { tool: "retrieve", use: "Check paper status with owners.", example: "Status of the FY27 plan paper and the cyber risk paper for the December board" },
         { tool: "ask", use: "Read draft papers by passing them in fileUrls, to check numbers and messages are consistent.", example: "fileUrls [FY27 plan paper, cyber risk paper]: list every revenue, headcount and capex figure in each paper with its page" },
         { tool: "create_entity", use: "Save an approved reminder to a late paper owner as a mail draft.", example: "/me/messages to the FY27 plan paper owner, subject 'Board paper due Friday'", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
         "Build the agenda tracker: item, owner, paper due, paper status, presenter.",
         "List open actions from the last minutes and find evidence of closure for each.",
-        "Read the draft papers with ask and fileUrls. Flag numbers that differ between papers and messages that conflict.",
+        "Read the draft papers using verified source content. Flag numbers that differ between papers and messages that conflict.",
         "Collect directors' recent questions and concerns and map them to agenda items.",
         "Draft talking points for the executive's items and a list of likely questions with suggested answers and sources.",
         "Write reminders to late paper owners. Ask: 'Save these reminders in your Drafts? Nothing is sent.'",
@@ -183,6 +189,8 @@ export default {
     },
     {
       name: "cross-org-leadership-brief",
+      evidence: ["update:file", "dependency:chat"],
+      check: "Check both teams agree on the dependency, date and owner. Flag divergent status instead of averaging traffic lights.",
       scenario: "Cross-org leadership briefs",
       title: "Cross-org leadership brief",
       summary: "Summarises what is happening across several organisations: progress, risks, dependencies and asks of leadership.",
@@ -197,8 +205,8 @@ export default {
         "Each org reports in its own format and channel. Work IQ reads status decks, Teams posts and meeting recaps together and finds where one team's slip is another team's blocker, which no single report shows.",
       workiq: [
         { tool: "retrieve", use: "Find each org's latest status report, scorecard or business review deck.", example: "Latest monthly business review decks from Cloud, Devices and Services orgs" },
-        { tool: "ask", use: "Find risks, slips and escalations raised by each org.", example: "Risks or delays raised by the Devices leadership team in the last two weeks, with sources" },
-        { tool: "ask", use: "Find dependencies and conflicts between orgs.", example: "Where are Cloud and Services waiting on each other? Check meeting recaps and leadership channels." },
+        { tool: "retrieve", use: "Find risks, slips and escalations raised by each org.", example: "Risks or delays raised by the Devices leadership team in the last two weeks, with sources" },
+        { tool: "retrieve", use: "Find dependencies and conflicts between orgs.", example: "Where are Cloud and Services waiting on each other? Check meeting recaps and leadership channels." },
         { tool: "retrieve", use: "Read leadership channel posts the brief relies on, scoped with capabilities TeamsMessages.", example: "capabilities [TeamsMessages]: posts in the Devices leadership channel in the last two weeks about risks, slips or asks" },
       ],
       steps: [
@@ -228,6 +236,8 @@ export default {
     },
     {
       name: "exec-weekly-synthesis",
+      evidence: ["review:event", "update:mail"],
+      check: "Separate actual outcomes from scheduled meetings. Show carry-over decisions, next deadline and changes since last week.",
       scenario: "Weekly synthesis and prep",
       title: "Weekly synthesis and prep",
       summary: "Looks back at what happened this week and forward at what next week needs, with prep for each key meeting.",
@@ -242,8 +252,8 @@ export default {
         "A week of meetings leaves decisions and promises scattered across recaps and threads. Work IQ pulls them together and links next week's meetings to the material they need, so prep starts from what actually happened.",
       workiq: [
         { tool: "fetch", use: "Read this week's and next week's calendar with an offset time window, capped at 100 events.", example: "/me/calendarView?startDateTime=2026-11-30T00:00:00-08:00&endDateTime=2026-12-12T00:00:00-08:00&$top=100&$select=subject,start,end,organizer,attendees" },
-        { tool: "ask", use: "Summarise decisions, actions and open questions from this week's meetings.", example: "Decisions and action items from my meetings this week, with meeting names and dates" },
-        { tool: "ask", use: "Find what moved or slipped on the executive's priorities.", example: "Progress or delays on the FY27 planning and the Northwind acquisition this week" },
+        { tool: "retrieve", use: "Summarise decisions, actions and open questions from this week's meetings.", example: "Decisions and action items from my meetings this week, with meeting names and dates" },
+        { tool: "retrieve", use: "Find what moved or slipped on the executive's priorities.", example: "Progress or delays on the FY27 planning and the Northwind acquisition this week" },
         { tool: "retrieve", use: "Find pre-reads and prior material for next week's key meetings, scoped with capabilities Meetings and OneDriveAndSharePoint.", example: "capabilities [Meetings, OneDriveAndSharePoint]: material for next Tuesday's operating review" },
         { tool: "create_entity", use: "Save the approved team note as a mail draft to the executive's team.", example: "/me/messages to the leadership team, subject 'Week of 30 November: what moved'", approval: true, effect: "saves-mail-draft" },
       ],
@@ -275,6 +285,8 @@ export default {
     },
     {
       name: "exec-topic-briefing",
+      evidence: ["brief:file", "correction:mail"],
+      check: "Identify the latest authorised position and what superseded earlier advice. Limit personal context to relevant professional facts.",
       scenario: "Topic and relationship briefings",
       title: "Topic and relationship briefing",
       summary: "Briefs the executive on a topic, account or person: history, current state, open issues and who is involved.",
@@ -288,8 +300,8 @@ export default {
       workiqValue:
         "Relationship history sits in other people's meetings and threads as well as the executive's own. Work IQ finds the last interactions, the promises made and the colleagues who own the relationship, so the executive does not walk in cold.",
       workiq: [
-        { tool: "ask", use: "Summarise the relationship history and recent interactions.", example: "Summarise our relationship with Fabrikam in the last 6 months: meetings, escalations, commitments" },
-        { tool: "ask", use: "Find who internally knows the topic or person best.", example: "Who at our company works most with Fabrikam's CIO?" },
+        { tool: "retrieve", use: "Summarise the relationship history and recent interactions.", example: "Summarise our relationship with Fabrikam in the last 6 months: meetings, escalations, commitments" },
+        { tool: "retrieve", use: "Find who internally knows the topic or person best.", example: "Who at our company works most with Fabrikam's CIO?" },
         { tool: "retrieve", use: "Find account plans, contracts, prior briefings and decks, scoped with capabilities OneDriveAndSharePoint.", example: "capabilities [OneDriveAndSharePoint]: Fabrikam account plan and last executive briefing" },
         { tool: "retrieve", use: "Read account records from a connected CRM with capabilities GraphConnectors and strategy copilot. If no connector exists, say so.", example: "capabilities [GraphConnectors], strategy copilot: Fabrikam open opportunities, renewals and support escalations" },
         { tool: "fetch", use: "Read an internal person's work profile.", example: "/users/{id}?$select=displayName,jobTitle,department,officeLocation" },
@@ -324,6 +336,8 @@ export default {
     },
     {
       name: "exec-performance-exceptions",
+      evidence: ["scorecard:file", "owner:mail"],
+      check: "Check KPI definition, direction, denominator, period and restatements. Distinguish percentage points from relative change and label proposed causes.",
       scenario: "Performance and exception analytics",
       title: "Performance and exception analytics",
       summary: "Finds the metrics that are off plan, explains why using the discussion behind them, and names who owns the fix.",
@@ -340,11 +354,11 @@ export default {
         { tool: "retrieve", use: "Find the scorecard, KPI workbook and plan, scoped with capabilities OneDriveAndSharePoint.", example: "capabilities [OneDriveAndSharePoint]: November operating scorecard and FY27 plan targets" },
         { tool: "retrieve", use: "Read connected business data such as sales, support or finance records with capabilities GraphConnectors and strategy copilot.", example: "capabilities [GraphConnectors], strategy copilot: November bookings by region versus plan" },
         { tool: "search_paths", use: "If a specific connector record set is needed, find its path, then inspect it with get_schema and read it with call_function.", example: "connector paths for pipeline or revenue data" },
-        { tool: "ask", use: "Find the explanations and actions discussed for each exception.", example: "Why did EMEA bookings miss plan in November? Cite business reviews and emails." },
+        { tool: "retrieve", use: "Find the explanations and actions discussed for each exception.", example: "Why did EMEA bookings miss plan in November? Cite business reviews and emails." },
         { tool: "ask", use: "Read the scorecard workbook by passing it in fileUrls and list each KPI with actual and target.", example: "fileUrls [November operating scorecard]: each KPI with actual, target and prior period" },
       ],
       steps: [
-        "Load the KPIs and the comparison from the scorecard (ask with fileUrls) and apply the threshold.",
+        "Load the KPIs and the comparison from the scorecard (verified workbook rows) and apply the threshold.",
         "Add connected business data if a connector exists. If none exists, say so and work from the scorecard only.",
         "List exceptions with size, direction and how many periods they have persisted.",
         "For each exception, ask Work IQ for the explanation, the owner and any recovery plan.",
@@ -372,6 +386,8 @@ export default {
     },
     {
       name: "exec-decision-brief",
+      evidence: ["analysis:file", "sponsor:mail"],
+      check: "Include the status quo, decision owner, irreversible costs and what evidence would change the recommendation.",
       scenario: "Cited decision briefs",
       title: "Cited decision brief",
       summary: "Frames a decision with options, evidence, trade-offs and a recommendation, every claim linked to its source.",
@@ -386,8 +402,8 @@ export default {
         "The evidence for a decision is spread across analyses, meeting debates and stakeholder emails. Work IQ gathers it with citations and shows who supports which option, so the brief is traceable and fair.",
       workiq: [
         { tool: "retrieve", use: "Find analyses, business cases and prior decisions on the topic, scoped with capabilities OneDriveAndSharePoint.", example: "capabilities [OneDriveAndSharePoint]: business case and analysis for consolidating the EMEA support centres" },
-        { tool: "ask", use: "Summarise the arguments and stakeholder positions from meetings and mail.", example: "Who has argued for and against consolidating EMEA support centres, and why? Cite sources." },
-        { tool: "ask", use: "Check for earlier related decisions that constrain the options.", example: "Previous leadership decisions about EMEA support locations" },
+        { tool: "retrieve", use: "Summarise the arguments and stakeholder positions from meetings and mail.", example: "Who has argued for and against consolidating EMEA support centres, and why? Cite sources." },
+        { tool: "retrieve", use: "Check for earlier related decisions that constrain the options.", example: "Previous leadership decisions about EMEA support locations" },
         { tool: "ask", use: "Read the key analysis file by passing it in fileUrls, to quote figures accurately.", example: "fileUrls [EMEA support cost model]: annual cost, headcount and one-off costs for each option" },
       ],
       steps: [
@@ -417,6 +433,8 @@ export default {
     },
     {
       name: "exec-memo-and-deck",
+      evidence: ["memo:file", "deck:file"],
+      check: "Match figures, units and as-of dates across memo and slides. Flag differences and keep speaker-only caveats out of public copy.",
       scenario: "Delegated memo and deck",
       title: "Delegated memo and deck",
       summary: "Turns an executive's brief into a draft memo and a slide outline grounded in the source material.",
@@ -431,7 +449,7 @@ export default {
         "A delegated memo must sound like the executive and use the agreed numbers. Work IQ finds the executive's past memos, the latest figures and the approved messaging, so the draft needs fewer rounds.",
       workiq: [
         { tool: "retrieve", use: "Find source documents, latest figures and approved messaging, scoped with capabilities OneDriveAndSharePoint.", example: "capabilities [OneDriveAndSharePoint]: approved FY27 strategy messaging and latest headcount figures" },
-        { tool: "ask", use: "Learn the executive's voice and structure from their recent memos and posts.", example: "My last three all-staff memos and how I usually structure them" },
+        { tool: "retrieve", use: "Learn the executive's voice and structure from their recent memos and posts.", example: "My last three all-staff memos and how I usually structure them" },
         { tool: "retrieve", use: "Find the house slide template and a recent deck to match.", example: "capabilities [OneDriveAndSharePoint]: corporate PowerPoint template and last quarter's leadership deck" },
         { tool: "ask", use: "Read a reference deck or memo by passing it in fileUrls, to match its structure and numbers.", example: "fileUrls [Q3 leadership deck]: slide titles, key message per slide and every figure used" },
         { tool: "create_entity", use: "Optionally save the memo text as a mail draft to the executive for review.", example: "/me/messages to the executive, subject 'For review: FY27 priorities memo', memo text as the body", approval: true, effect: "saves-mail-draft" },
@@ -466,6 +484,8 @@ export default {
     },
     {
       name: "exec-ooo-handoff",
+      evidence: ["meeting:event", "cover:mail"],
+      check: "Verify the target mailbox and delegate acceptance. Do not infer permission to disclose restricted items or change another person's settings.",
       scenario: "Out-of-office handoffs",
       title: "Out-of-office handoff",
       summary: "Prepares an executive's time away: handoff notes for delegates, meeting coverage, automatic replies and a return catch-up.",
@@ -480,14 +500,14 @@ export default {
         "A good handoff carries context, not just a forwarding address. Work IQ finds every live thread, decision and meeting in the absence window and the person closest to each one, so delegates get the background they need.",
       workiq: [
         { tool: "fetch", use: "Read meetings in the absence window with offset times, capped at 100 events.", example: "/me/calendarView?startDateTime=2026-12-21T00:00:00-08:00&endDateTime=2027-01-04T00:00:00-08:00&$top=100&$select=subject,start,end,organizer,attendees,isOrganizer" },
-        { tool: "ask", use: "Find open threads, pending decisions and deadlines in the window.", example: "Threads waiting on me and deadlines between 21 December and 4 January" },
-        { tool: "ask", use: "Suggest the best delegate for each item.", example: "Who else is most involved in the Northwind renewal thread?" },
+        { tool: "retrieve", use: "Find open threads, pending decisions and deadlines in the window.", example: "Threads waiting on me and deadlines between 21 December and 4 January" },
+        { tool: "retrieve", use: "Suggest the best delegate for each item.", example: "Who else is most involved in the Northwind renewal thread?" },
         { tool: "update_entity", use: "Turn on automatic replies in mailbox settings for the absence window, only after approval.", example: "/me/mailboxSettings automaticRepliesSetting: status scheduled, scheduledStartDateTime 2026-12-21T00:00:00 and scheduledEndDateTime 2027-01-04T00:00:00 in the user's time zone, internal and external messages", approval: true, effect: "changes-setting" },
         { tool: "create_entity", use: "Save each approved handoff note as a mail draft to its delegate.", example: "/me/messages to the COO, subject 'Handoff while I'm out: Northwind renewal'", approval: true, effect: "saves-mail-draft" },
         { tool: "create_entity", use: "Block the absence on the executive's calendar as a private out-of-office hold without attendees.", example: "/me/events subject 'Out of office', showAs oof, isAllDay, 21 December to 4 January, no attendees", approval: true, effect: "creates-private-item" },
       ],
       steps: [
-        "Confirm dates, availability level and delegates.",
+        "Confirm mailbox, dates, availability and accepted cover. For a delegate, use only verified, permitted /users/{exec} reads; never substitute /me. Return wording only, skipping all writes and write prompts below.",
         "List meetings in the window with offset times and $top=100. If the page is full, read one week at a time and report any range not read.",
         "Suggest decline, delegate or move for each meeting, with a reason. Do not change meetings with others; give the user the wording instead.",
         "List open threads, decisions and deadlines. Assign each a delegate and write a short context note.",
@@ -515,6 +535,8 @@ export default {
     },
     {
       name: "exec-commitment-tracker",
+      evidence: ["promise:mail", "update:chat"],
+      check: "Match commitments by deliverable and parties. Separate requests from acceptances and record changed dates without erasing the original.",
       title: "Commitment tracker",
       summary: "Lists what the executive has promised others and what others owe the executive, from mail, chats and meetings.",
       description:
@@ -527,9 +549,9 @@ export default {
       workiqValue:
         "Commitments are made in passing: a line in an email, a promise in a meeting. Work IQ finds them across mail, chats and meeting recaps and checks whether they were met, so nothing relies on memory.",
       workiq: [
-        { tool: "ask", use: "Find commitments the executive made.", example: "What did I commit to do in emails, chats or meetings in the last 30 days? Include who and when." },
-        { tool: "ask", use: "Find commitments others made to the executive.", example: "What have people promised to send or do for me in the last 30 days?" },
-        { tool: "ask", use: "Check for evidence a commitment was met.", example: "Did Priya send the revised pricing model she promised on 14 November?" },
+        { tool: "retrieve", use: "Find commitments the executive made.", example: "What did I commit to do in emails, chats or meetings in the last 30 days? Include who and when." },
+        { tool: "retrieve", use: "Find commitments others made to the executive.", example: "What have people promised to send or do for me in the last 30 days?" },
+        { tool: "retrieve", use: "Check for evidence a commitment was met.", example: "Did Priya send the revised pricing model she promised on 14 November?" },
         { tool: "do_action", use: "Save an approved nudge as a threaded reply draft on the original message.", example: "/me/messages/{id}/createReply", approval: true, effect: "saves-mail-draft" },
         { tool: "create_entity", use: "Save an approved nudge as a new mail draft when there is no original message to reply to.", example: "/me/messages to Priya, subject 'Revised pricing model'", approval: true, effect: "saves-mail-draft" },
       ],
@@ -562,6 +584,8 @@ export default {
     },
     {
       name: "exec-one-on-one-prep",
+      evidence: ["meeting:event", "followup:mail"],
+      check: "Use shared commitments, not private hearsay. Confirm the correct participant and keep sensitive topics out of shareable notes.",
       title: "One-on-one prep",
       summary: "Prepares the executive for a one-on-one with a direct report, peer or manager: open items, recent work and topics to raise.",
       description:
@@ -575,8 +599,8 @@ export default {
         "Good one-on-ones pick up where the last one ended. Work IQ finds the last notes, what the person has shipped or escalated since, and anything they asked the executive for, so the meeting is about what matters now.",
       workiq: [
         { tool: "fetch", use: "Find the meeting and previous one-on-ones with the person in a bounded, offset time window.", example: "/me/calendarView?startDateTime=2026-09-01T00:00:00-07:00&endDateTime=2026-12-05T00:00:00-08:00&$top=100&$select=subject,start,attendees" },
-        { tool: "ask", use: "Summarise notes and actions from previous one-on-ones.", example: "Actions and topics from my last three 1:1s with Priya" },
-        { tool: "ask", use: "Find recent work, wins, escalations and asks from the person.", example: "What has Priya shipped, escalated or asked me for in the last two weeks?" },
+        { tool: "retrieve", use: "Summarise notes and actions from previous one-on-ones.", example: "Actions and topics from my last three 1:1s with Priya" },
+        { tool: "retrieve", use: "Find recent work, wins, escalations and asks from the person.", example: "What has Priya shipped, escalated or asked me for in the last two weeks?" },
       ],
       steps: [
         "Find the meeting and the last few one-on-ones with the person. Read the calendar with offset times and $top=100, keep the events where the person attends, and say if the window was too full to read in one page.",
@@ -606,6 +630,8 @@ export default {
     },
     {
       name: "exec-meeting-debrief",
+      evidence: ["meeting:event", "correction:chat"],
+      check: "Check decisions against the actual recap and subsequent corrections. Invitations do not prove attendance and silence is not agreement.",
       title: "Meeting debrief and actions",
       summary: "Turns a meeting's transcript, recap and chat into decisions, owners, deadlines and draft follow-ups.",
       description:
@@ -618,7 +644,7 @@ export default {
         "Transcripts are long and decisions are easy to miss. Work IQ reads the recap, transcript and meeting chat together and links each action to the moment it was agreed, so follow-ups are accurate.",
       workiq: [
         { tool: "fetch", use: "Identify the meeting and its attendees in an offset time window.", example: "/me/calendarView?startDateTime=2026-12-02T00:00:00-08:00&endDateTime=2026-12-03T00:00:00-08:00&$top=100&$select=subject,start,end,organizer,attendees" },
-        { tool: "ask", use: "Extract decisions, actions, owners and open questions from the recap and transcript.", example: "Decisions and action items with owners from today's pricing council meeting" },
+        { tool: "retrieve", use: "Extract decisions, actions, owners and open questions from the recap and transcript.", example: "Decisions and action items with owners from today's pricing council meeting" },
         { tool: "retrieve", use: "Find files shared in the meeting, scoped with capabilities Meetings and OneDriveAndSharePoint.", example: "capabilities [Meetings, OneDriveAndSharePoint]: files shared in the pricing council meeting on 2 December" },
         { tool: "create_entity", use: "Save the approved follow-up note as a mail draft addressed to the meeting's participants.", example: "/me/messages to the pricing council participants, subject 'Pricing council 2 December: decisions and actions'", approval: true, effect: "saves-mail-draft" },
       ],
@@ -651,6 +677,8 @@ export default {
     },
     {
       name: "town-hall-follow-up",
+      evidence: ["session:event", "question:chat"],
+      check: "Group duplicate questions but preserve unanswered variants. Remove author identifiers and route sensitive questions privately.",
       title: "Town hall follow-up",
       summary: "After an all-hands, collects the questions left unanswered from Q&A, chat and mail, groups them into themes and prepares answers and an FAQ for approval.",
       description:
@@ -665,11 +693,11 @@ export default {
         "Unanswered questions are split across the live Q&A, the meeting chat, the transcript and mail that arrives afterwards. Work IQ reads them together, finds the approved messaging and the right owner for each theme, so the follow-up is complete and consistent with what leadership already said.",
       workiq: [
         { tool: "fetch", use: "Identify the town hall event in an offset time window.", example: "/me/calendarView?startDateTime=2026-12-03T00:00:00-08:00&endDateTime=2026-12-04T00:00:00-08:00&$top=100&$select=subject,start,end,organizer,onlineMeeting" },
-        { tool: "ask", use: "List questions asked in the Q&A, transcript and meeting chat, and whether each was answered live.", example: "Questions asked in the 3 December all-hands Q&A, chat and transcript. Mark each answered live or not answered." },
+        { tool: "retrieve", use: "List questions asked in the Q&A, transcript and meeting chat, and whether each was answered live.", example: "Questions asked in the 3 December all-hands Q&A, chat and transcript. Mark each answered live or not answered." },
         { tool: "retrieve", use: "Find questions sent by mail or Teams after the event, scoped with capabilities Email and TeamsMessages.", example: "capabilities [Email, TeamsMessages]: questions about the 3 December all-hands, reorg or FY27 priorities sent to me since 3 December" },
         { tool: "fetch", use: "Read Inbox mail in the follow-up window, newest first and capped at 100, to check nothing about the town hall was missed.", example: "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-12-03T00:00:00-08:00 and receivedDateTime lt 2026-12-10T00:00:00-08:00&$top=100&$orderby=receivedDateTime desc&$select=subject,from,receivedDateTime,conversationId,bodyPreview" },
         { tool: "retrieve", use: "Find the town hall deck, approved messaging and earlier FAQs to ground answers, scoped with capabilities OneDriveAndSharePoint.", example: "capabilities [OneDriveAndSharePoint]: all-hands deck, FY27 priorities messaging and the last all-hands FAQ" },
-        { tool: "ask", use: "Find the best owner for each theme.", example: "Who leads the hybrid work policy and the FY27 hiring plan? Cite recent documents or announcements." },
+        { tool: "retrieve", use: "Find the best owner for each theme.", example: "Who leads the hybrid work policy and the FY27 hiring plan? Cite recent documents or announcements." },
         { tool: "create_entity", use: "Save the approved FAQ as a mail draft to the executive or the comms lead for sign-off.", example: "/me/messages to the internal comms lead, subject 'For sign-off: 3 December all-hands FAQ'", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
@@ -702,6 +730,28 @@ export default {
       notFor:
         "customer or prospect webinars and marketing events; use `webinar-follow-up` (Work IQ Marketing).",
       related: ["exec-meeting-debrief", "exec-memo-and-deck", "exec-commitment-tracker"],
+    },
+    {
+      name: "exec-decision-recheck",
+      evidence: ["minutes:file", "revision:mail"],
+      check: "Match the same decision, scope and authority before treating a later statement as superseding. Keep unresolved contradictions visible.",
+      title: "Is that decision still in force?",
+      summary: "Checks a recorded decision against later approvals and identifies work still following the old direction.",
+      description: "Use when a leader asks whether a decision still stands, what reversed it or which teams need to change course. Trace minutes, later approvals and downstream plans through Work IQ.",
+      inputs: ["Decision or meeting, responsible forum, scope and as-of date."],
+      workiq: [
+        { tool: "retrieve", use: "Find the original resolution and plans relying on it.", example: "Pricing council minutes and rollout plan for the July pilot" },
+        { tool: "retrieve", use: "Look for later amendments, dissent and ratification in mail and Teams.", example: "July pilot delay approved, exception, superseded or proposed" },
+      ],
+      steps: [
+        "Record the original call, date, decision maker, scope and effective date.",
+        "Order later evidence by effective date. Check authority and whether a change applies to the whole decision or a named exception.",
+        "Classify each scope as confirmed, amended, superseded or unresolved. No later hit means last known, not reconfirmed.",
+        "Trace affected plans to their owners and draft one clarification for disputed items. Do not edit the record.",
+      ],
+      output: ["Current position by scope and confidence.", "Decision history: date, authority, exact change, source.", "Stale plans, owners and proposed clarification."],
+      examples: ["Does the July pilot freeze still stand for France?", "Which launch plans still assume the original pricing decision?"],
+      related: ["exec-decision-brief", "exec-meeting-debrief"],
     },
   ],
 };

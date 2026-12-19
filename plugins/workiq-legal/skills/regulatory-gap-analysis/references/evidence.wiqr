@@ -1,0 +1,5 @@
+wiqr/1.1
+params { regulationDriveId: string, regulationItemId: string, policyDriveId: string, policyItemId: string }
+regulationEvidence = fetch "/drives/${@regulationDriveId}/items/${@regulationItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+policyEvidence = fetch "/drives/${@policyDriveId}/items/${@policyItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { regulationEvidence: $regulationEvidence, policyEvidence: $policyEvidence }

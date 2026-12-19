@@ -32,6 +32,8 @@ export default {
   skills: [
     {
       name: "close-variance-pack",
+      evidence: ["ledger:file", "owner:mail"],
+      check: "Compute actual minus comparator, divide by the absolute comparator and show N/A for zero. Flag zero bases separately by amount. Confirm threshold logic and expense versus revenue direction; tie to the ledger before crediting an explanation.",
       scenario: "Close variance packs",
       title: "Close variance pack",
       summary: "Explains period-over-period and budget-versus-actual variances with the business reasons found in mail, meetings and files.",
@@ -40,7 +42,7 @@ export default {
       inputs: [
         "Period and comparison basis (prior month, prior year, budget or forecast).",
         "The variance data: a trial balance, P&L extract or file link. Work IQ can find the latest close workbook if the user names it.",
-        "Materiality threshold (default: 5% and a currency amount the user sets).",
+        "Reporting threshold, currency and whether amount and percentage tests combine with AND or OR. Treat 5% only as a proposed screening rule, not accounting materiality.",
         "Entity, cost centre or account scope.",
       ],
       workiqValue:
@@ -48,12 +50,12 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Find the close workbook, prior commentary and the budget file (capabilities: OneDriveAndSharePoint).", example: "October close flux workbook and September variance commentary" },
         { tool: "ask", use: "Read the variance workbook's lines and totals by passing the file in fileUrls.", example: "List every account with actual, budget and variance from this workbook (fileUrls: the flux workbook link)" },
-        { tool: "ask", use: "Find explanations for each material variance from owners' mail, chats and meeting recaps.", example: "Why did marketing spend in EMEA rise in October? Cite emails or meetings." },
+        { tool: "retrieve", use: "Find explanations for each material variance from owners' mail, chats and meeting recaps.", example: "Why did marketing spend in EMEA rise in October? Cite emails or meetings." },
         { tool: "fetch", use: "Read the whole thread behind an explanation by following its conversationId, then list the message's attachments.", example: "/me/messages?$filter=conversationId eq '{conversationId}'&$top=100 then /me/messages/{id}/attachments" },
         { tool: "do_action", use: "Save a reply to an owner's thread asking about an unexplained line, after the user approves.", example: "/me/messages/{id}/createReply with the question about account 6100", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
-        "Load the variance data and apply the threshold. If the user gives a workbook link, read it with `ask` and the file in `fileUrls`. List the material lines with amount and percentage.",
+        "Load the variance data and apply the threshold. If the user gives a workbook link, read it using verified source content. List the material lines with amount and percentage.",
         "For each material line, ask Work IQ for explanations from the account or cost-centre owner, related deals, invoices, accruals and meetings in the period.",
         "Before quoting an email, read its whole conversation (by `conversationId`, `$top=100`) and its attachments. Note if the thread came back full.",
         "Classify each explanation: timing, volume, price or rate, one-off, reclassification, error or unexplained.",
@@ -81,6 +83,8 @@ export default {
     },
     {
       name: "gl-reconciliation",
+      evidence: ["generalLedger:file", "subledger:file"],
+      check: "Match entity, currency and cutoff. Bridge the signed gap with non-duplicated reconciling items; show the residual, not just matching totals.",
       scenario: "GL reconciliation",
       title: "General ledger reconciliation",
       summary: "Reconciles GL balances to sub-ledgers or statements and documents each reconciling item with its source.",
@@ -95,11 +99,11 @@ export default {
         "Most reconciling items are explained somewhere in Microsoft 365: an AP email about a disputed invoice, a treasury chat about a wire in transit, a prior-month reconciliation on SharePoint. Work IQ attaches that evidence to each item.",
       workiq: [
         { tool: "retrieve", use: "Find the prior reconciliation, statements and supporting schedules (capabilities: OneDriveAndSharePoint).", example: "September reconciliation for account 2100 accrued liabilities" },
-        { tool: "ask", use: "Explain specific reconciling items from mail and chats.", example: "Any emails about the 48,200 wire to Contoso not cleared at month end?" },
+        { tool: "retrieve", use: "Explain specific reconciling items from mail and chats.", example: "Any emails about the 48,200 wire to Contoso not cleared at month end?" },
         { tool: "ask", use: "Read balances and open items from statements or schedules the user links, passing each file in fileUrls.", example: "List the closing balance and every uncleared item in this bank statement PDF (fileUrls: the Treasury site link)" },
       ],
       steps: [
-        "Read the GL and comparison balances. For linked statements or schedules, use `ask` with the file in `fileUrls`. Compute the difference.",
+        "Read the GL and comparison balances. For linked statements or schedules, verify the source rows and totals. Compute the difference.",
         "Roll forward open items from the prior reconciliation and check whether each has cleared.",
         "Identify new reconciling items from the detail provided. Classify them as timing, error, unrecorded or under investigation.",
         "For each item, ask Work IQ for supporting evidence and the responsible person.",
@@ -125,6 +129,8 @@ export default {
     },
     {
       name: "reconciliation-checks",
+      evidence: ["register:file", "signoff:mail"],
+      check: "Match each account to the period register and an independent review of that version. A later file edit reopens the sign-off question.",
       scenario: "Reconciliation checks",
       title: "Reconciliation quality checks",
       summary: "Reviews a batch of completed reconciliations for staleness, missing evidence, aged items and sign-off gaps.",
@@ -137,11 +143,11 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Locate reconciliation files and the tracker for the period (capabilities: OneDriveAndSharePoint).", example: "Balance sheet reconciliations folder for FY26 P10" },
         { tool: "ask", use: "Read each reconciliation's summary tab by passing the file in fileUrls.", example: "Give the GL balance, support balance, unexplained difference, oldest item age and sign-off names (fileUrls: reconciliation for account 1200)" },
-        { tool: "ask", use: "Find sign-off emails, reviewer questions and unresolved threads.", example: "Has anyone signed off the intercompany reconciliations for October?" },
+        { tool: "retrieve", use: "Find sign-off emails, reviewer questions and unresolved threads.", example: "Has anyone signed off the intercompany reconciliations for October?" },
       ],
       steps: [
         "Build the list of reconciliations in scope and their status from the tracker.",
-        "Read each reconciliation's summary with `ask` and the file in `fileUrls`. For each one, check: balance agrees, unexplained difference is zero, items are within ageing limits, evidence is attached, preparer and reviewer signed.",
+        "Read each reconciliation's summary using verified source content. For each one, check: balance agrees, unexplained difference is zero, items are within ageing limits, evidence is attached, preparer and reviewer signed.",
         "Use Work IQ to find sign-offs or open reviewer questions that are not recorded in the file.",
         "Score each reconciliation Green, Amber or Red and give the reason.",
         "Group recurring issues by owner and account type.",
@@ -161,6 +167,8 @@ export default {
     },
     {
       name: "audit-evidence-pack",
+      evidence: ["population:file", "approval:mail"],
+      check: "Tie record counts and control totals to the source system. Match sample IDs, reviewer authority and approval timing; a sample hit does not prove population completeness or control effectiveness.",
       scenario: "Audit evidence packs",
       title: "Audit evidence pack",
       summary: "Assembles evidence for an audit request or control test, with an index that maps each request to its source.",
@@ -175,7 +183,7 @@ export default {
       workiqValue:
         "Evidence of a control operating is often an approval email, a Teams sign-off or meeting minutes. Work IQ finds those across the period, with dates and approvers, so the pack shows who did what and when.",
       workiq: [
-        { tool: "ask", use: "Find approvals, sign-offs and review evidence for the control in the test period.", example: "Show approvals of journal entries over 250k between July and September" },
+        { tool: "retrieve", use: "Find approvals, sign-offs and review evidence for the control in the test period.", example: "Show approvals of journal entries over 250k between July and September" },
         { tool: "retrieve", use: "Find policies, procedures, minutes and prior-year evidence (capabilities: OneDriveAndSharePoint, Meetings).", example: "Journal entry approval policy and FY25 SOX evidence for JE-02" },
         { tool: "fetch", use: "Capture message metadata (sender, sent time, recipients) for each approval, and list its attachments.", example: "/me/messages/{id}?$select=from,toRecipients,sentDateTime,conversationId then /me/messages/{id}/attachments" },
         { tool: "fetch", use: "Bound a mailbox sweep for approvals to one folder and the test window.", example: "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-07-01T00:00:00-07:00 and receivedDateTime lt 2026-10-01T00:00:00-07:00&$top=100" },
@@ -183,6 +191,7 @@ export default {
       ],
       steps: [
         "Restate each request item and the attribute the auditor will test (existence, approval, timeliness, completeness).",
+        "Obtain the in-scope register from the system of record and the auditor's selection. Reconcile exclusions, duplicates and sample IDs. Without this, label population coverage unknown and limit conclusions to located items.",
         "Search Work IQ for evidence for each item in the test period. Prefer original artefacts over summaries.",
         "When sweeping mail, read one folder and the test window at a time with `$top=100`. If a page comes back full, split the window and say which ranges were not covered.",
         "Record for every item: what it proves, who, when, and the link.",
@@ -208,6 +217,8 @@ export default {
     },
     {
       name: "supplier-evaluation",
+      evidence: ["scorecard:file", "complaint:mail"],
+      check: "Normalise bids to one volume, term and currency. Show weights and missing dimensions; a mandatory compliance failure cannot be averaged away.",
       scenario: "Supplier evaluation",
       title: "Supplier evaluation",
       summary: "Scores suppliers on cost, performance, risk and relationship, using contracts, invoices, issues and stakeholder feedback.",
@@ -223,8 +234,8 @@ export default {
         { tool: "retrieve", use: "Find contracts, SOWs, bids, scorecards and prior reviews (capabilities: OneDriveAndSharePoint).", example: "Fabrikam master services agreement and last supplier scorecard" },
         { tool: "ask", use: "Read price, term, renewal, termination and SLA clauses from the contract, passing it in fileUrls.", example: "List price mechanics, renewal date, notice period and SLAs (fileUrls: Fabrikam MSA)" },
         { tool: "retrieve", use: "Read spend, PO or supplier records from a procurement or ERP connector, if one is connected. If none is, use the spend file the user gives.", example: "capabilities: [GraphConnectors], strategy: \"copilot\", query: \"Fabrikam purchase orders and spend FY26\"" },
-        { tool: "ask", use: "Summarise issues, escalations, praise and late deliveries in mail and Teams.", example: "What problems have we had with Fabrikam deliveries this year?" },
-        { tool: "ask", use: "Identify internal stakeholders and their sentiment.", example: "Who works most with Fabrikam and what do they say about them?" },
+        { tool: "retrieve", use: "Summarise issues, escalations, praise and late deliveries in mail and Teams.", example: "What problems have we had with Fabrikam deliveries this year?" },
+        { tool: "retrieve", use: "Identify internal stakeholders and their sentiment.", example: "Who works most with Fabrikam and what do they say about them?" },
       ],
       steps: [
         "Confirm suppliers, decision and weights.",
@@ -250,6 +261,8 @@ export default {
     },
     {
       name: "opex-forecasting",
+      evidence: ["baseline:file", "change:mail"],
+      check: "Bridge actuals through cutoff plus remaining commitments and scenarios. Do not double count an invoice already in actuals or put proposed hires in the approved baseline.",
       scenario: "OpEx forecasting",
       title: "OpEx forecast update",
       summary: "Updates the operating expense forecast with the hiring, project and vendor changes people have discussed but not yet entered.",
@@ -264,8 +277,8 @@ export default {
         "Forecasts go stale because driver changes are decided in meetings and email before they reach a system. Work IQ surfaces those decisions with dates and owners so the forecast reflects what was actually agreed.",
       workiq: [
         { tool: "retrieve", use: "Find the latest forecast file, headcount plan and budget.", example: "FY27 Q2 OpEx forecast workbook for Engineering" },
-        { tool: "ask", use: "Find driver changes: hires, backfills, project changes, renewals, price rises.", example: "Hiring or contractor changes discussed for Engineering since 1 October" },
-        { tool: "ask", use: "Check meeting recaps for spend decisions.", example: "Decisions about vendor spend in the last two budget reviews" },
+        { tool: "retrieve", use: "Find driver changes: hires, backfills, project changes, renewals, price rises.", example: "Hiring or contractor changes discussed for Engineering since 1 October" },
+        { tool: "retrieve", use: "Check meeting recaps for spend decisions.", example: "Decisions about vendor spend in the last two budget reviews" },
       ],
       steps: [
         "Load actuals and the last forecast by line.",
@@ -291,6 +304,8 @@ export default {
     },
     {
       name: "quote-to-cash",
+      evidence: ["order:file", "acceptance:mail"],
+      check: "Match order, delivery, invoice and remittance IDs separately. Neither billing nor collection proves performance or recognition under the applicable policy.",
       scenario: "Quote-to-cash",
       title: "Quote-to-cash exception review",
       summary: "Traces a deal from quote to cash and finds where billing, collection or revenue recognition is stuck.",
@@ -302,9 +317,9 @@ export default {
         "Period and the stage the user cares about (billing, collection, revenue).",
       ],
       workiq: [
-        { tool: "ask", use: "Find approvals, discounts and non-standard terms for the deal.", example: "What discount and payment terms were approved for the Contoso renewal?" },
+        { tool: "retrieve", use: "Find approvals, discounts and non-standard terms for the deal.", example: "What discount and payment terms were approved for the Contoso renewal?" },
         { tool: "retrieve", use: "Find the signed order form, contract and invoices (capabilities: OneDriveAndSharePoint, Email).", example: "Contoso order form FY27 and invoice INV-20931" },
-        { tool: "ask", use: "Find customer disputes, remittance emails and collector notes.", example: "Any emails from Contoso about invoice INV-20931?" },
+        { tool: "retrieve", use: "Find customer disputes, remittance emails and collector notes.", example: "Any emails from Contoso about invoice INV-20931?" },
         { tool: "retrieve", use: "Read opportunity, order or invoice records from a CRM or billing connector.", example: "capabilities: [GraphConnectors], strategy: \"copilot\", query: \"Contoso opportunity and invoice INV-20931 status\"" },
         { tool: "search_paths", use: "If retrieve finds no connector records, look for a connector path for invoices or opportunities. If there is none, say so and use the files and mail found.", example: "invoices or opportunities connector" },
         { tool: "get_schema", use: "Check the connector entity's fields before reading it.", example: "Schema for the invoice path returned by search_paths" },
@@ -334,6 +349,8 @@ export default {
     },
     {
       name: "budget-consolidation",
+      evidence: ["submission:file", "revision:mail"],
+      check: "Use one authorised submission per entity and version. Reconcile source totals to the rolled-up number after currency conversion and eliminations.",
       scenario: "Budget consolidation",
       title: "Budget consolidation",
       summary: "Collects budget submissions, chases missing ones, and consolidates them with the assumptions each owner stated.",
@@ -346,14 +363,14 @@ export default {
       ],
       workiq: [
         { tool: "retrieve", use: "Find the guidance and each submitted template (capabilities: OneDriveAndSharePoint).", example: "FY27 budget submissions folder and planning guidance memo" },
-        { tool: "ask", use: "Find submissions or assumptions sent by email or Teams instead of the template.", example: "Budget submissions or assumptions sent by cost centre owners this month" },
+        { tool: "retrieve", use: "Find submissions or assumptions sent by email or Teams instead of the template.", example: "Budget submissions or assumptions sent by cost centre owners this month" },
         { tool: "ask", use: "Read each submission workbook's totals, lines and stated assumptions, passing the file in fileUrls.", example: "Give totals by category and every stated assumption (fileUrls: Sales FY27 budget template)" },
         { tool: "fetch", use: "Check the submissions mail folder for the cycle window, so late emailed submissions are not missed.", example: "/me/mailFolders/{budget-folder-id}/messages?$filter=receivedDateTime ge 2026-11-01T00:00:00-07:00&$top=100" },
       ],
       steps: [
         "Build the submission tracker: owner, expected, received, date, version.",
         "Check emailed submissions in the budget folder for the cycle window, 100 at a time. If the page is full, split the window and report any range not covered.",
-        "Read each submission with `ask` and the file in `fileUrls`, and normalise it to the consolidation template.",
+        "Read each submission using verified source content, and normalise it to the consolidation template.",
         "Check against guidance: totals versus target, missing lines, growth rates outside the allowed range, template changes.",
         "Capture each owner's stated assumptions with a citation.",
         "Consolidate and show the gap to target with the main contributors.",
@@ -374,6 +391,8 @@ export default {
     },
     {
       name: "expense-reconciliation",
+      evidence: ["statement:file", "receipt:mail"],
+      check: "Match card, date, amount and currency, net refunds and check split claims. A receipt alone proves neither business purpose nor approval.",
       scenario: "Expense reconciliation",
       title: "Expense reconciliation",
       summary: "Matches card and expense transactions to receipts, approvals and policy, and writes the queries for exceptions.",
@@ -385,9 +404,9 @@ export default {
         "Whose expenses: the user's own, or a team they are authorised to review.",
       ],
       workiq: [
-        { tool: "ask", use: "Find receipts and booking confirmations in mail for each transaction.", example: "Receipts or confirmations for hotel charges in Seattle 4-7 November" },
+        { tool: "retrieve", use: "Find receipts and booking confirmations in mail for each transaction.", example: "Receipts or confirmations for hotel charges in Seattle 4-7 November" },
         { tool: "retrieve", use: "Find the expense and travel policy (capabilities: OneDriveAndSharePoint).", example: "Corporate travel and expense policy" },
-        { tool: "ask", use: "Find pre-approvals and business justification.", example: "Approval for the client dinner on 12 November" },
+        { tool: "retrieve", use: "Find pre-approvals and business justification.", example: "Approval for the client dinner on 12 November" },
         { tool: "fetch", use: "Match transactions to the user's own calendar events for the statement window.", example: "/me/calendarView?startDateTime=2026-11-01T00:00:00-07:00&endDateTime=2026-12-01T00:00:00-08:00&$top=100" },
         { tool: "fetch", use: "List a receipt email's attachments to confirm a receipt is there.", example: "/me/messages/{id}/attachments" },
       ],
@@ -415,6 +434,8 @@ export default {
     },
     {
       name: "market-intelligence-monitoring",
+      evidence: ["research:file", "commentary:mail"],
+      check: "Trace each forecast assumption to the original publication and as-of date. Count forwarded copies once and label internal speculation.",
       scenario: "Market intelligence monitoring",
       title: "Market intelligence monitoring",
       summary: "Summarises market, rate, competitor and customer signals relevant to the finance plan, from internal discussion and shared research.",
@@ -427,9 +448,9 @@ export default {
         "Plan or forecast assumptions to test against.",
       ],
       workiq: [
-        { tool: "ask", use: "Summarise internal discussion of market events and their expected impact.", example: "What have finance and sales leaders said about the euro weakening this month?" },
+        { tool: "retrieve", use: "Summarise internal discussion of market events and their expected impact.", example: "What have finance and sales leaders said about the euro weakening this month?" },
         { tool: "retrieve", use: "Find research notes, analyst reports and newsletters shared internally (capabilities: OneDriveAndSharePoint, Email, TeamsMessages).", example: "Competitor earnings analysis shared in the last two weeks" },
-        { tool: "ask", use: "Find customer or supplier health signals raised by account teams.", example: "Customers flagged as at risk of late payment this quarter" },
+        { tool: "retrieve", use: "Find customer or supplier health signals raised by account teams.", example: "Customers flagged as at risk of late payment this quarter" },
       ],
       steps: [
         "Confirm the watch list and window.",
@@ -457,6 +478,8 @@ export default {
     },
     {
       name: "close-status-tracker",
+      evidence: ["checklist:file", "blocker:chat"],
+      check: "Compare task status to required reviewer sign-off and predecessor completion. Show downstream deadlines affected by an unresolved dependency.",
       title: "Close status tracker",
       summary: "Shows where the month-end close stands: tasks done, late or blocked, with owners and the blocking threads.",
       description:
@@ -467,9 +490,9 @@ export default {
       ],
       workiq: [
         { tool: "retrieve", use: "Find the close checklist or task tracker (capabilities: OneDriveAndSharePoint).", example: "October close checklist" },
-        { tool: "ask", use: "Find blockers and delays raised in mail and the close Teams channel since Day 1.", example: "What's blocking the October close? Check the close channel and emails since 1 November." },
+        { tool: "retrieve", use: "Find blockers and delays raised in mail and the close Teams channel since Day 1.", example: "What's blocking the October close? Check the close channel and emails since 1 November." },
         { tool: "retrieve", use: "Pull the close channel's recent messages as cited passages.", example: "capabilities: [TeamsMessages], query: \"October close blocked waiting on\"" },
-        { tool: "call_function", use: "Check an owner's free/busy if a task needs a handoff.", example: "/me/calendar/getSchedule with schedules [\"ap.lead@contoso.com\"], startTime 2026-11-05T08:00:00-08:00, endTime 2026-11-05T18:00:00-08:00, availabilityViewInterval 30" },
+        { tool: "getSchedule", use: "Check an owner's free/busy if a task needs a handoff.", example: "/me/calendar/getSchedule with schedules [\"ap.lead@contoso.com\"], startTime 2026-11-05T08:00:00-08:00, endTime 2026-11-05T18:00:00-08:00, availabilityViewInterval 30" },
       ],
       steps: [
         "Read the checklist: task, owner, due day, status.",
@@ -493,6 +516,8 @@ export default {
     },
     {
       name: "invoice-dispute-resolution",
+      evidence: ["invoice:file", "dispute:mail"],
+      check: "Reconcile disputed units, prices, tax and credits to accepted deliveries. Split disputed from undisputed amounts without conceding liability.",
       title: "Invoice dispute resolution",
       summary: "Assembles the facts of a customer or supplier invoice dispute and drafts a response grounded in the contract and correspondence.",
       description:
@@ -505,13 +530,13 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Find the contract, PO, order form and delivery evidence (capabilities: OneDriveAndSharePoint, Email).", example: "Fabrikam PO 4471 and delivery confirmation" },
         { tool: "ask", use: "Compare the invoice lines with the contract or PO, passing both files in fileUrls.", example: "Which lines on invoice 88213 differ from PO 4471 and the MSA rate card? (fileUrls: invoice PDF, PO, MSA)" },
-        { tool: "ask", use: "Summarise correspondence about the charge from both sides.", example: "Emails with Fabrikam about invoice 88213 freight charges" },
+        { tool: "retrieve", use: "Summarise correspondence about the charge from both sides.", example: "Emails with Fabrikam about invoice 88213 freight charges" },
         { tool: "fetch", use: "Read the whole dispute thread by its conversationId before quoting it, and list its attachments.", example: "/me/messages?$filter=conversationId eq '{conversationId}'&$top=100 then /me/messages/{id}/attachments" },
         { tool: "do_action", use: "Save the proposed response as a reply in the counterparty's thread, after the user approves.", example: "/me/messages/{id}/createReply with the response text", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
         "State the disputed amount and each party's claim.",
-        "Compare the invoice with the contract, PO and delivery evidence line by line. Read the files with `ask` and `fileUrls`.",
+        "Compare the invoice with the contract, PO and delivery evidence line by line. Read the files using verified source content.",
         "Read the whole correspondence thread and summarise the timeline and any commitments made. Note if the thread came back full (100 messages).",
         "Assess the position: supported, partly supported or unsupported, with reasons.",
         "Write a response and, if needed, a credit or rebill proposal. Ask: 'Save this reply in the Fabrikam thread in your Drafts? Nothing is sent.' Save it only after a yes.",
@@ -531,6 +556,8 @@ export default {
     },
     {
       name: "finance-policy-qa",
+      evidence: ["policy:file", "exception:mail"],
+      check: "Check the effective policy for the entity and transaction date. Do not generalise a one-off exception to another cost centre.",
       title: "Finance policy Q&A",
       summary: "Answers questions about finance policies and past rulings, citing the policy and precedent decisions.",
       description:
@@ -539,7 +566,7 @@ export default {
       inputs: ["The question and any facts (amount, cost type, entity, dates)."],
       workiq: [
         { tool: "retrieve", use: "Find the current policy and delegation of authority (capabilities: OneDriveAndSharePoint).", example: "Capitalisation policy and delegation of authority matrix" },
-        { tool: "ask", use: "Find previous rulings or controller guidance on similar questions.", example: "Has the controller ruled on capitalising implementation fees for SaaS before?" },
+        { tool: "retrieve", use: "Find previous rulings or controller guidance on similar questions.", example: "Has the controller ruled on capitalising implementation fees for SaaS before?" },
       ],
       steps: [
         "Find the governing policy and confirm it is the current version (date and owner).",
@@ -557,6 +584,8 @@ export default {
     },
     {
       name: "accruals-review",
+      evidence: ["accruals:file", "receipt:mail"],
+      check: "Check service period and receipt before cutoff, subsequent invoices, reversals and existing payables. An open purchase order alone is not a liability.",
       title: "Month-end accruals review",
       summary: "Checks month-end accrual completeness against open POs, contracts, invoices in flight and owner confirmations.",
       description:
@@ -565,7 +594,7 @@ export default {
       inputs: [
         "Period end and entity.",
         "The proposed accrual list or accrual workbook (file link or pasted table).",
-        "Materiality threshold. Default: 10,000 in the reporting currency, or 5% of the line.",
+        "Controller-approved screening threshold and reporting currency; if unavailable, show unfiltered candidates without a materiality conclusion.",
         "Open PO report, if the user has one. Otherwise Work IQ looks for one, or a procurement connector.",
       ],
       workiqValue:
@@ -574,13 +603,13 @@ export default {
         { tool: "ask", use: "Read the proposed accrual list or workbook, passing the file in fileUrls.", example: "List each accrual with vendor, amount, basis and owner (fileUrls: November accruals workbook)" },
         { tool: "retrieve", use: "Find contracts, SOWs and billing schedules with milestones or fees due in the period (capabilities: OneDriveAndSharePoint).", example: "Contracts or SOWs with November milestones or monthly fees" },
         { tool: "retrieve", use: "Read open purchase orders and goods receipts from a procurement or ERP connector. If none is connected, use the PO report the user gives and say so.", example: "capabilities: [GraphConnectors], strategy: \"copilot\", query: \"open purchase orders received not invoiced November\"" },
-        { tool: "ask", use: "Find invoices in flight and delivery confirmations in mail and chats for the period.", example: "Suppliers who said an invoice for November work is coming but not yet sent" },
+        { tool: "retrieve", use: "Find invoices in flight and delivery confirmations in mail and chats for the period.", example: "Suppliers who said an invoice for November work is coming but not yet sent" },
         { tool: "fetch", use: "Sweep the AP or accruals mail folder for the close window, 100 at a time.", example: "/me/mailFolders/{ap-folder-id}/messages?$filter=receivedDateTime ge 2026-11-24T00:00:00-08:00 and receivedDateTime lt 2026-12-08T00:00:00-08:00&$top=100" },
-        { tool: "ask", use: "Find budget owners' accrual confirmations or replies to the accrual request.", example: "Replies to the November accrual request from cost centre owners" },
+        { tool: "retrieve", use: "Find budget owners' accrual confirmations or replies to the accrual request.", example: "Replies to the November accrual request from cost centre owners" },
         { tool: "do_action", use: "Save a reply to an owner's accrual-request thread asking them to confirm or size an item, after the user approves.", example: "/me/messages/{id}/createReply asking for the Contoso consulting amount", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
-        "Read the proposed accrual list with `ask` and the file in `fileUrls`. Note the basis for each line (PO, contract, estimate, owner confirmation).",
+        "Read the proposed accrual list using verified source content. Note the basis for each line (PO, contract, estimate, owner confirmation).",
         "Build the expected list from open POs received but not invoiced, contract fees and milestones in the period, and invoices in flight mentioned in mail or chats.",
         "Read mail only for the close window and the AP or accruals folder, `$top=100`. If a page comes back full, split the window and report any range not covered.",
         "Compare the two lists. Flag likely unrecorded accruals, accruals with no support, accruals that look reversed or already invoiced, and amounts that differ from the evidence.",
@@ -607,6 +636,8 @@ export default {
     },
     {
       name: "cash-position-brief",
+      evidence: ["bankReport:file", "remittance:mail"],
+      check: "Separate available from restricted and book balances. Bridge cleared flows once by entity and currency; show promised receipts only in a scenario.",
       title: "Cash position brief",
       summary: "Briefs treasury on today's cash position, expected receipts and payments, and risks, from bank mail, AR and AP threads and forecasts.",
       description:
@@ -624,12 +655,12 @@ export default {
         { tool: "retrieve", use: "Find the latest cash forecast workbook and daily treasury report (capabilities: OneDriveAndSharePoint, Email).", example: "Latest 13-week cash forecast and today's treasury cash report" },
         { tool: "ask", use: "Read balances and forecast lines from the forecast or bank report, passing the file in fileUrls.", example: "Opening balance by account and the next 10 days of receipts and payments (fileUrls: 13-week cash forecast)" },
         { tool: "fetch", use: "Read bank balance and payment notifications for the last two business days from the treasury mail folder.", example: "/me/mailFolders/{treasury-folder-id}/messages?$filter=receivedDateTime ge 2026-12-01T00:00:00-08:00&$top=100" },
-        { tool: "ask", use: "Find customer payment commitments, remittance advice and collection risks from AR threads.", example: "Customers who promised or delayed payments over 100k this week" },
-        { tool: "ask", use: "Find large or unusual outflows: payment-run approvals, tax, payroll, debt service and capex commitments.", example: "Payments over 250k approved or scheduled in the next two weeks" },
+        { tool: "retrieve", use: "Find customer payment commitments, remittance advice and collection risks from AR threads.", example: "Customers who promised or delayed payments over 100k this week" },
+        { tool: "retrieve", use: "Find large or unusual outflows: payment-run approvals, tax, payroll, debt service and capex commitments.", example: "Payments over 250k approved or scheduled in the next two weeks" },
         { tool: "retrieve", use: "Read bank or ERP cash data from a connector, if one is connected. If none is, use the reports found and say so.", example: "capabilities: [GraphConnectors], strategy: \"copilot\", query: \"bank balances today by account\"" },
       ],
       steps: [
-        "Find the latest forecast and bank report and read them with `ask` and `fileUrls`. State their dates; flag anything older than one business day.",
+        "Find the latest forecast and bank report and read them using verified source content. State their dates; flag anything older than one business day.",
         "Read bank notifications from the treasury folder for the last two business days only, `$top=100`. If the page is full, narrow the window and report any range not covered.",
         "List expected receipts and payments in the horizon from AR and AP threads and approvals. Mark each as committed, likely or at risk, with its source.",
         "Compare with the forecast. Show what moved, by how much and why.",

@@ -32,6 +32,8 @@ export default {
   skills: [
     {
       name: "case-intake-brief",
+      evidence: ["report:mail", "entitlement:file"],
+      check: "Match the customer, tenant and product version before linking incidents. Separate reported impact from verified severity and coverage.",
       scenario: "Case-intake briefs",
       title: "Case-intake brief",
       summary: "Turns a new case into a one-page brief with the customer's history, entitlement, related cases and open questions.",
@@ -47,9 +49,9 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Read the case record from a case system (for example Dynamics 365, ServiceNow or Zendesk) through a Copilot connector: capabilities [GraphConnectors], strategy \"copilot\".", example: "Case 01942 for Contoso: status, severity, owner, SLA and notes" },
         { tool: "search_paths", use: "If retrieve finds nothing, look for a connector path for cases, then check its fields with get_schema and read it with call_function.", example: "support cases tickets connector" },
-        { tool: "ask", use: "Summarise recent customer correspondence and internal discussion about the issue.", example: "What has Contoso told us about login failures in the last 30 days? Cite emails and Teams chats." },
+        { tool: "retrieve", use: "Summarise recent customer correspondence and internal discussion about the issue.", example: "What has Contoso told us about login failures in the last 30 days? Cite emails and Teams chats." },
         { tool: "retrieve", use: "Find the support contract, entitlement and account plan (capabilities [OneDriveAndSharePoint, Email]).", example: "Contoso premier support agreement and account plan" },
-        { tool: "ask", use: "Find prior cases and escalations for the same customer or symptom.", example: "Previous Contoso cases or escalations about SSO or login errors" },
+        { tool: "retrieve", use: "Find prior cases and escalations for the same customer or symptom.", example: "Previous Contoso cases or escalations about SSO or login errors" },
         { tool: "fetch", use: "Read the customer's original email in full, passing query with the task's intent, then follow its conversationId for the rest of the thread.", example: "/me/messages/{id}" },
       ],
       steps: [
@@ -82,6 +84,8 @@ export default {
     },
     {
       name: "case-root-cause-diagnosis",
+      evidence: ["diagnostics:file", "engineer:chat"],
+      check: "Test the timeline against the affected build and a counterexample. A similar symptom without reproduction is a hypothesis, not a confirmed cause.",
       scenario: "Root-cause diagnosis",
       title: "Case root-cause diagnosis",
       summary: "Works out the likely root cause of a case by matching its symptoms to known issues, incidents, changes and similar resolved cases.",
@@ -95,7 +99,7 @@ export default {
       workiqValue:
         "The answer is often already known by someone: an engineering Teams channel discussing a regression, a release note, a resolved case with the same error. Work IQ searches across those so the agent tests the most likely cause first.",
       workiq: [
-        { tool: "ask", use: "Find known issues, incidents and engineering discussion matching the symptoms.", example: "Any known issues or incidents with error 0x80070005 on sync since the November release?" },
+        { tool: "retrieve", use: "Find known issues, incidents and engineering discussion matching the symptoms.", example: "Any known issues or incidents with error 0x80070005 on sync since the November release?" },
         { tool: "retrieve", use: "Find release notes, change notices, troubleshooting guides and KB articles (capabilities [OneDriveAndSharePoint]).", example: "November release notes and sync troubleshooting guide" },
         { tool: "retrieve", use: "Search similar resolved cases and incidents in a connected case or incident system: capabilities [GraphConnectors], strategy \"copilot\". If no connector exists, say so and ask for a case export.", example: "Resolved cases or incidents with error 0x80070005 on sync" },
         { tool: "ask", use: "Read diagnostic files the user links, passing each file in fileUrls.", example: "Summarise the errors and timestamps in this diagnostic report (fileUrls: the case folder file)" },
@@ -129,6 +133,8 @@ export default {
     },
     {
       name: "knowledge-cited-reply",
+      evidence: ["question:mail", "article:file"],
+      check: "Check article revision, product version and audience. Keep internal notes and diagnostics out of the external reply and cite only accessible guidance there.",
       scenario: "Knowledge-cited replying",
       title: "Knowledge-cited reply",
       summary: "Drafts a customer reply that answers the question and cites the knowledge articles and documents it relies on.",
@@ -143,7 +149,7 @@ export default {
         "Good replies quote the current, approved answer. Work IQ finds the latest knowledge article, the product doc and the policy, and checks what was already sent to this customer, so the reply is accurate and does not repeat steps they already tried.",
       workiq: [
         { tool: "retrieve", use: "Find approved knowledge articles, product docs and support policies (capabilities [OneDriveAndSharePoint, GraphConnectors] when the knowledge base is a connector).", example: "Knowledge articles about resetting SSO configuration for tenant admins" },
-        { tool: "ask", use: "Check what has already been sent to this customer on the case.", example: "What troubleshooting steps have we already sent Fabrikam about the login issue?" },
+        { tool: "retrieve", use: "Check what has already been sent to this customer on the case.", example: "What troubleshooting steps have we already sent Fabrikam about the login issue?" },
         { tool: "list_agents", use: "Find a specialised Copilot agent for support knowledge, if one exists.", example: "Agents for product support or knowledge base" },
         { tool: "fetch", use: "Read the customer's last message, passing query with the task's intent, and follow its conversationId to see the whole thread.", example: "/me/messages/{id}" },
         { tool: "do_action", use: "Optionally create a threaded reply draft to the customer's last message, only after approval.", example: "/me/messages/{id}/createReply", approval: true, effect: "saves-mail-draft" },
@@ -177,6 +183,8 @@ export default {
     },
     {
       name: "sla-risk-triage",
+      evidence: ["queue:file", "escalation:mail"],
+      check: "Evaluate response and resolution separately using contractual hours, time zone, holidays, pauses and resumptions. Prefer the system clock; flag conflicts rather than subtracting wall time.",
       scenario: "SLA-risk triage",
       title: "SLA-risk triage",
       summary: "Ranks open cases by risk of breaching their SLA and recommends who should act on each one now.",
@@ -191,20 +199,20 @@ export default {
         "The case system shows the SLA clock but not the full picture. Work IQ adds the unanswered customer email, the executive who just complained and the agent who is out tomorrow, so the triage reflects real risk.",
       workiq: [
         { tool: "retrieve", use: "Read open cases with SLA fields from the case system through a Copilot connector: capabilities [GraphConnectors], strategy \"copilot\".", example: "Open Tier 2 support cases with severity, SLA due time and owner" },
-        { tool: "search_paths", use: "If retrieve does not return queue records, find the connector path, check fields with get_schema and read records with call_function. If no connector exists, ask for a queue export and say the triage uses it.", example: "support case queue SLA connector" },
+        { tool: "search_paths", use: "For the actual queue, find the connector path, check fields with get_schema and read records with call_function. If unavailable, request a dated queue export and state its scope.", example: "support case queue SLA connector" },
         { tool: "retrieve", use: "Find the SLA policy and support tiers (capabilities [OneDriveAndSharePoint]).", example: "Customer support SLA policy and severity definitions" },
-        { tool: "ask", use: "Find unanswered customer emails and escalation signals for cases in the queue.", example: "Customer emails about open cases that have had no reply for more than 8 hours" },
-        { tool: "call_function", use: "Check assigned agents' calendars for availability.", example: "Free/busy for the Tier 2 team for the next 24 hours" },
+        { tool: "retrieve", use: "Find unanswered customer emails and escalation signals for cases in the queue.", example: "Customer emails about open cases that have had no reply for more than 8 hours" },
+        { tool: "getSchedule", use: "Check assigned agents' calendars for availability.", example: "Free/busy for the Tier 2 team for the next 24 hours" },
       ],
       steps: [
         "List open cases with severity, SLA target, time remaining and owner, from the connector or the user's export. Say which source you used and if the list was truncated.",
         "Add Work IQ signals for the queue's cases only, within the SLA window: unanswered customer messages, executive or account team escalations, repeat contacts and pending internal dependencies.",
-        "Score each case: breached, at risk, watch or on track. Give the reason.",
+        "Use system remaining time for each active clock and the team's risk thresholds. Without a verified clock or applicable rule, report unknown. Show paused and satisfied clocks separately, with resume conditions. Score active cases as breached, at risk, watch or on track with reasons.",
         "Check owner availability and load. Suggest reassignments where the owner is out or overloaded.",
         "Recommend the next action and owner for each at-risk case.",
       ],
       output: [
-        "Queue summary: breached, at risk, watch and on track counts.",
+        "Queue coverage and counts by clock: breached, at risk, watch, on track, paused, satisfied and unknown. Count distinct cases separately.",
         "At-risk cases: case, customer, severity, time to breach, reason, next action, owner, source.",
         "Load by agent and suggested reassignments.",
         "Draft nudges to owners (unsent).",
@@ -222,6 +230,8 @@ export default {
     },
     {
       name: "stalled-case-reengagement",
+      evidence: ["lastReply:mail", "handoff:chat"],
+      check: "Establish who owes the next action and whether a promised wait is still active. Ignore automated acknowledgements when measuring silence.",
       scenario: "Stalled-case re-engagement",
       title: "Stalled-case re-engagement",
       summary: "Finds cases that have gone quiet, works out why, and drafts the message that gets each one moving again.",
@@ -236,7 +246,7 @@ export default {
         "A case looks stalled in the queue but the conversation may have moved to an engineer's chat or a customer's reply to the account manager. Work IQ finds the latest real activity and who is actually waiting on whom.",
       workiq: [
         { tool: "retrieve", use: "Read case status and last-activity dates through a case-system connector: capabilities [GraphConnectors], strategy \"copilot\". If no connector exists, ask for a case export.", example: "My open support cases with status and last modified date" },
-        { tool: "ask", use: "Find the latest exchanges about each case across mail and Teams.", example: "Latest emails or chats about case 02231 with Northwind or engineering" },
+        { tool: "retrieve", use: "Find the latest exchanges about each case across mail and Teams.", example: "Latest emails or chats about case 02231 with Northwind or engineering" },
         { tool: "fetch", use: "Read the last message in full, passing query with the task's intent, and follow its conversationId to see who replied last.", example: "/me/messages/{id}" },
         { tool: "retrieve", use: "Find the policy for closing unresponsive cases.", example: "Support policy for cases awaiting customer response" },
       ],
@@ -266,6 +276,8 @@ export default {
     },
     {
       name: "service-manager-intervention",
+      evidence: ["escalation:mail", "owner:chat"],
+      check: "Verify impact, missed commitments and current owner before recommending intervention. Do not escalate on inferred tone alone.",
       scenario: "Manager interventions",
       title: "Service manager intervention",
       summary: "Spots the cases and customers that need a manager to step in now, and prepares the manager to act.",
@@ -278,10 +290,10 @@ export default {
       workiqValue:
         "Signals that need a manager rarely sit in one place: a frustrated email to the account executive, a renewal at risk mentioned in a forecast call, an agent asking for help in a chat. Work IQ pulls them together so the manager acts before the customer escalates further.",
       workiq: [
-        { tool: "ask", use: "Find escalation and negative sentiment signals from customers and account teams.", example: "Customers who complained about support or asked for a manager in the last 7 days" },
-        { tool: "ask", use: "Find renewals or deals at risk linked to support issues.", example: "Renewals in the next 90 days where support problems were mentioned" },
+        { tool: "retrieve", use: "Find escalation and negative sentiment signals from customers and account teams.", example: "Customers who complained about support or asked for a manager in the last 7 days" },
+        { tool: "retrieve", use: "Find renewals or deals at risk linked to support issues.", example: "Renewals in the next 90 days where support problems were mentioned" },
         { tool: "retrieve", use: "Read case history, reopen counts and escalation flags through a case-system connector: capabilities [GraphConnectors], strategy \"copilot\". If no connector exists, ask for a case export and say so.", example: "Support cases reopened twice or flagged for escalation in the last 7 days" },
-        { tool: "call_function", use: "Find a time for an intervention call.", example: "Free/busy for me and the Contoso account executive this week" },
+        { tool: "getSchedule", use: "Find a time for an intervention call.", example: "Free/busy for me and the Contoso account executive this week" },
       ],
       steps: [
         "Collect candidate cases and customers from the case connector or the user's export, plus Work IQ signals within the time window.",
@@ -309,6 +321,8 @@ export default {
     },
     {
       name: "case-escalation-handoff",
+      evidence: ["reproduction:file", "engineer:chat"],
+      check: "Match reproduction to environment, timestamps and build. Remove secrets and personal data; name the next diagnostic question and receiving owner.",
       scenario: "Escalation handoffs",
       title: "Case escalation handoff",
       summary: "Packages a case for escalation to a higher tier, engineering or another team so nobody has to ask the customer again.",
@@ -323,7 +337,7 @@ export default {
         "Escalations bounce back when evidence is missing. Work IQ gathers the logs, repro steps, customer commitments and internal chats in one pass, so the handoff meets the receiving team's bar the first time.",
       workiq: [
         { tool: "retrieve", use: "Find the receiving team's escalation template and criteria.", example: "Engineering escalation template and acceptance criteria for sync issues" },
-        { tool: "ask", use: "Build the case timeline and list everything tried and promised.", example: "Timeline of case 02231: what was tried, what was promised to Northwind, and by whom" },
+        { tool: "retrieve", use: "Build the case timeline and list everything tried and promised.", example: "Timeline of case 02231: what was tried, what was promised to Northwind, and by whom" },
         { tool: "ask", use: "Read logs, diagnostic reports and repro documents attached to the case, passing each file in fileUrls.", example: "List the errors, timestamps and affected users in these diagnostic files (fileUrls: the case folder files)" },
         { tool: "retrieve", use: "Identify the receiving team's escalation channel from recent Teams activity (capabilities [TeamsMessages]) so the user can confirm it.", example: "Teams channel where Sync engineering accepts escalations" },
         { tool: "create_entity", use: "Optionally post the handoff to the channel the user confirmed, only after the user approves posting it now.", example: "Post the handoff text to the confirmed Sync escalations channel", approval: true, effect: "publishes" },
@@ -335,7 +349,7 @@ export default {
         "Check the handoff against the acceptance criteria and list anything missing.",
         "Write the handoff in the receiving team's template, with a clear ask and the next customer update due.",
         "Give the user the handoff text to paste into the escalation channel or ticket. This is the default.",
-        "If the user wants it posted for them, identify the channel with retrieve, show the team and channel name, and stop if more than one channel matches. Then ask: 'Post this now to the {channel} channel? Everyone in the channel will see it.' Post only after a yes.",
+        "If the user requests posting, verify team and channel IDs with a structured read, show the names and audience, and stop on ambiguity. Then ask: 'Post this now to the {channel} channel? Everyone in the channel will see it.' Post only after a yes.",
       ],
       output: [
         "Escalation summary: case, customer, severity, ask of the receiving team.",
@@ -357,6 +371,8 @@ export default {
     },
     {
       name: "voice-of-customer-synthesis",
+      evidence: ["survey:file", "complaint:mail"],
+      check: "Deduplicate copied cases and separate unique customers from mentions. Report sampling bias and denominator before ranking themes.",
       scenario: "Voice-of-customer synthesis",
       title: "Voice-of-customer synthesis",
       summary: "Turns cases, complaints, surveys and account conversations into ranked customer themes with quotes and business impact.",
@@ -371,7 +387,7 @@ export default {
         "Customer feedback is scattered: cases in one system, survey exports on SharePoint, frustrations in account emails and meeting recaps. Work IQ reads across them so themes are counted once and backed by real quotes.",
       workiq: [
         { tool: "retrieve", use: "Read case, CSAT or NPS records from connected feedback systems: capabilities [GraphConnectors], strategy \"copilot\". If no connector exists, ask for an export and say so.", example: "Support tickets and CSAT verbatims about the billing portal since 2026-09-01T00:00:00-07:00" },
-        { tool: "ask", use: "Summarise customer feedback themes from mail, meetings and Teams.", example: "What have customers complained about regarding the new billing portal since September? Cite sources." },
+        { tool: "retrieve", use: "Summarise customer feedback themes from mail, meetings and Teams.", example: "What have customers complained about regarding the new billing portal since September? Cite sources." },
         { tool: "retrieve", use: "Find survey exports, prior VoC reports and product feedback files (capabilities [OneDriveAndSharePoint]).", example: "Q3 CSAT survey results and last VoC report" },
         { tool: "ask", use: "Read survey or case export files, passing each file in fileUrls.", example: "Group the verbatims in this file into themes with counts (fileUrls: Q3 CSAT verbatims workbook)" },
       ],
@@ -404,6 +420,8 @@ export default {
     },
     {
       name: "service-operations-review",
+      evidence: ["metrics:file", "incident:chat"],
+      check: "Reconcile opening backlog plus new and reopened cases minus closures and net transfers to closing backlog. Show exclusions and survey response rate.",
       scenario: "Service operations review",
       title: "Service operations review",
       summary: "Prepares the weekly, monthly or quarterly service review with metrics, the stories behind them and actions.",
@@ -420,8 +438,8 @@ export default {
         { tool: "retrieve", use: "Find the last review deck, action tracker and metrics workbook (capabilities [OneDriveAndSharePoint]).", example: "October service ops review deck and action tracker" },
         { tool: "retrieve", use: "Read case volume, SLA attainment or CSAT from a connected case or workforce system: capabilities [GraphConnectors], strategy \"copilot\". Use search_paths and call_function for a connector path if needed. If no connector exists, ask for a metrics export.", example: "November case volume, SLA attainment and CSAT by queue" },
         { tool: "ask", use: "Read the metrics export or workbook the user names, passing it in fileUrls.", example: "Extract November volume, backlog, SLA attainment and CSAT by week (fileUrls: the metrics workbook)" },
-        { tool: "ask", use: "Find the incidents, releases and decisions behind metric changes.", example: "What incidents or releases drove case volume up in the week of 10 November?" },
-        { tool: "ask", use: "Check progress on last review's actions.", example: "Updates on actions from the October service review" },
+        { tool: "retrieve", use: "Find the incidents, releases and decisions behind metric changes.", example: "What incidents or releases drove case volume up in the week of 10 November?" },
+        { tool: "retrieve", use: "Check progress on last review's actions.", example: "Updates on actions from the October service review" },
       ],
       steps: [
         "Load the metrics from the connector, export or workbook and say which. Compare with the prior period and targets.",
@@ -451,6 +469,8 @@ export default {
     },
     {
       name: "service-agent-coaching",
+      evidence: ["rubric:file", "review:mail"],
+      check: "Map de-identified examples to the current rubric. Separate process constraints from observable behaviours; no personnel decisions from a sample.",
       scenario: "Coaching and training",
       title: "Service agent coaching",
       summary: "Builds coaching plans and training material from real case work, quality reviews and knowledge gaps.",
@@ -465,9 +485,9 @@ export default {
         "Good coaching uses real examples. Work IQ finds the cases, quality reviews and customer comments that show a skill done well or poorly, plus the training material that already exists, so the plan is specific and not generic advice.",
       workiq: [
         { tool: "retrieve", use: "Find the quality rubric, competency framework and existing training material.", example: "Support quality review rubric and SSO troubleshooting training deck" },
-        { tool: "ask", use: "Find quality review notes and feedback the lead has access to for the agent or team.", example: "Quality review notes and customer praise or complaints for my team in October" },
-        { tool: "ask", use: "Find topics where agents often ask for help or escalate.", example: "Questions agents asked most in the support help channel this month" },
-        { tool: "call_function", use: "Find time for the coaching session.", example: "Free/busy for me and Priya next week" },
+        { tool: "retrieve", use: "Find quality review notes and feedback the lead has access to for the agent or team.", example: "Quality review notes and customer praise or complaints for my team in October" },
+        { tool: "retrieve", use: "Find topics where agents often ask for help or escalate.", example: "Questions agents asked most in the support help channel this month" },
+        { tool: "getSchedule", use: "Find time for the coaching session.", example: "Free/busy for me and Priya next week" },
       ],
       steps: [
         "Confirm the scope and the rubric or framework.",
@@ -497,6 +517,8 @@ export default {
     },
     {
       name: "service-shift-handover",
+      evidence: ["queue:file", "handover:chat"],
+      check: "Check each open promise against the latest update and convert deadlines to the receiving shift. Do not mark ownership transferred without acknowledgement.",
       title: "Service shift handover",
       summary: "Writes the end-of-shift or follow-the-sun handover: open critical cases, promises due and what the next shift must do first.",
       description:
@@ -511,7 +533,7 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Read open and recently updated cases through a case-system connector: capabilities [GraphConnectors], strategy \"copilot\". If no connector exists, ask for a queue export.", example: "Support cases updated since 2026-12-02T07:00:00-08:00 with severity and SLA due time" },
         { tool: "fetch", use: "Read the shared support mailbox or the user's inbox for the shift window only, with $top=100 and query set to the task's intent.", example: "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-12-02T07:00:00-08:00&$top=100" },
-        { tool: "ask", use: "Find customer commitments, unanswered messages and incidents from the shift.", example: "Promises made to customers or open incidents discussed in the support channel in the last 8 hours" },
+        { tool: "retrieve", use: "Find customer commitments, unanswered messages and incidents from the shift.", example: "Promises made to customers or open incidents discussed in the support channel in the last 8 hours" },
         { tool: "retrieve", use: "Find the team's handover template.", example: "EMEA to Americas support handover template" },
         { tool: "create_entity", use: "Optionally post the handover to the team channel, only after the user approves posting it now.", example: "Post the handover text to the Support Handover channel", approval: true, effect: "publishes" },
       ],
@@ -540,6 +562,8 @@ export default {
     },
     {
       name: "case-to-knowledge-article",
+      evidence: ["resolution:mail", "validation:file"],
+      check: "Verify the workaround on the affected version and include rollback and escalation criteria. Remove customer identifiers and distinguish mitigation from fix.",
       title: "Case-to-knowledge article",
       summary: "Turns resolved cases into draft knowledge articles, and finds gaps where agents keep solving the same problem without an article.",
       description:
@@ -551,7 +575,7 @@ export default {
       workiqValue:
         "The real fix is often in an engineer's chat or a long email thread, not the case notes. Work IQ pulls it together and checks the existing knowledge base, so new articles are accurate and not duplicates.",
       workiq: [
-        { tool: "ask", use: "Collect the symptom, cause, fix and verification from case discussion.", example: "How was case 02231 resolved? Include the steps from the engineering chat." },
+        { tool: "retrieve", use: "Collect the symptom, cause, fix and verification from case discussion.", example: "How was case 02231 resolved? Include the steps from the engineering chat." },
         { tool: "retrieve", use: "Find existing articles on the topic and the article template (capabilities [OneDriveAndSharePoint, GraphConnectors]).", example: "Knowledge articles about sync error 0x80070005 and the KB article template" },
         { tool: "retrieve", use: "Count how often the issue recurs in a connected case or knowledge system: capabilities [GraphConnectors], strategy \"copilot\". If no connector exists, say the reuse estimate comes from mail and Teams only.", example: "Resolved cases mentioning sync error 0x80070005 this quarter" },
       ],
@@ -581,6 +605,8 @@ export default {
     },
     {
       name: "major-incident-comms",
+      evidence: ["incident:chat", "approval:mail"],
+      check: "Check impact and recovery against the incident lead. Give a next update time, not an invented resolution estimate; separate restoration from root cause.",
       title: "Major incident communications",
       summary: "Drafts customer and internal status updates during an outage or major incident, consistent with the latest engineering facts.",
       description:
@@ -593,8 +619,8 @@ export default {
       workiqValue:
         "During an incident, facts change every few minutes in the bridge chat. Work IQ reads the latest engineering updates and the customer reports coming in, so each update states what is confirmed and nothing more.",
       workiq: [
-        { tool: "ask", use: "Summarise the latest confirmed facts from the incident bridge and engineering updates.", example: "Latest confirmed status of the EU sign-in incident from the bridge chat in the last 30 minutes" },
-        { tool: "ask", use: "Find affected customers and what they have reported.", example: "Customers who reported sign-in failures since 09:00 today" },
+        { tool: "retrieve", use: "Summarise the latest confirmed facts from the incident bridge and engineering updates.", example: "Latest confirmed status of the EU sign-in incident from the bridge chat in the last 30 minutes" },
+        { tool: "retrieve", use: "Find affected customers and what they have reported.", example: "Customers who reported sign-in failures since 09:00 today" },
         { tool: "retrieve", use: "Find the incident communications template and prior updates.", example: "Major incident customer communication template and earlier updates for INC-4471" },
         { tool: "retrieve", use: "Read incident and service health records from a connected incident system: capabilities [GraphConnectors], strategy \"copilot\". If no connector exists, rely on the bridge chat and say so.", example: "INC-4471 status, impact, affected regions and timeline" },
         { tool: "create_entity", use: "Optionally save each customer or account-team email as a new message in Drafts, only after approval. Nothing is sent.", example: "/me/messages with subject, recipients and body for the account team briefing", approval: true, effect: "saves-mail-draft" },
@@ -631,6 +657,8 @@ export default {
     },
     {
       name: "customer-health-digest",
+      evidence: ["cases:file", "customer:mail"],
+      check: "Compare reopenings and misses to case volume and period. A single complaint is not an account-wide trend or proof of churn.",
       title: "Customer service health digest",
       summary: "Summarises one account's service health for its account team: open cases, escalations, sentiment, SLA misses and risks to the renewal.",
       description:
@@ -645,9 +673,9 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Read the account's open and recent cases, escalations and SLA results through a case-system connector: capabilities [GraphConnectors], strategy \"copilot\".", example: "Contoso support cases opened or updated since 2026-09-03T00:00:00-07:00 with severity, status and SLA result" },
         { tool: "search_paths", use: "If retrieve returns nothing, find the case connector path, check fields with get_schema and read records with call_function. If no connector exists, ask for a case export and say the digest uses it.", example: "support cases by account connector" },
-        { tool: "ask", use: "Summarise customer sentiment and escalations across mail, Teams and meetings, with quotes and dates.", example: "How has Contoso talked about our support in the last 90 days? Cite complaints, praise and escalations to executives." },
+        { tool: "retrieve", use: "Summarise customer sentiment and escalations across mail, Teams and meetings, with quotes and dates.", example: "How has Contoso talked about our support in the last 90 days? Cite complaints, praise and escalations to executives." },
         { tool: "retrieve", use: "Find the support agreement, account plan and renewal details (capabilities [OneDriveAndSharePoint, Email]).", example: "Contoso support agreement, account plan and renewal date" },
-        { tool: "ask", use: "Find upcoming customer meetings and open commitments the account team made about service issues.", example: "Meetings with Contoso in the next 30 days and promises made about open support issues" },
+        { tool: "retrieve", use: "Find upcoming customer meetings and open commitments the account team made about service issues.", example: "Meetings with Contoso in the next 30 days and promises made about open support issues" },
       ],
       steps: [
         "Confirm the account, window and renewal date. Say where each came from.",
@@ -677,6 +705,28 @@ export default {
       notFor:
         "Full account updates across sales activity (use `weekly-account-intelligence` in Work IQ Sales) or the complete QBR and renewal pack (use `qbr-renewal-review` in Work IQ Sales). For themes across many customers, use `voice-of-customer-synthesis`.",
       related: ["service-manager-intervention", "voice-of-customer-synthesis", "case-intake-brief", "sla-risk-triage"],
+    },
+    {
+      name: "incident-action-verification",
+      evidence: ["postmortem:file", "release:chat"],
+      check: "Match each action ID to deployment scope and the agreed acceptance test. A closed ticket or merged change alone does not prove the fix reached affected users.",
+      title: "Post-incident action verification",
+      summary: "Checks whether corrective actions from an incident review shipped and passed their agreed tests.",
+      description: "Use after an incident review when service owners ask whether fixes shipped, which actions can close or whether a failure recurred. Compare Work IQ meeting commitments with tickets, deployment evidence and monitoring.",
+      inputs: ["Incident ID, affected environments, review date, acceptance criteria and observation window."],
+      workiq: [
+        { tool: "retrieve", use: "Locate the signed-off review and engineering updates.", example: "INC-42 retrospective, corrective actions and regional rollout confirmations" },
+        { tool: "search_paths", use: "Find connected issue and change records; verify via get_schema and read via call_function. Otherwise request an authorised export.", example: "Change records linked to incident INC-42" },
+      ],
+      steps: [
+        "List each agreed action, owner, due date, affected scope and pass condition from the review.",
+        "Join by ticket and release ID. Check deployment dates, regions and rollbacks against actual change records.",
+        "Check post-deployment tests and recurrence over the observation window. Note monitoring outages and incomplete windows.",
+        "Classify as verified, pending rollout, failed or insufficient evidence. Draft a specific request for missing proof; do not close tickets.",
+      ],
+      output: ["Verified actions out of total, overdue items and coverage.", "Action, owner, deadline, deployment, test result, recurrence, status and source.", "Next checks and unsent requests."],
+      examples: ["Can we close the actions from INC-42?", "Which fixes from last month's outage are unverified in Europe?"],
+      related: ["major-incident-comms", "case-root-cause-diagnosis"],
     },
   ],
 };

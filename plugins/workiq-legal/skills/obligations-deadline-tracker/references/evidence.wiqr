@@ -1,0 +1,5 @@
+wiqr/1.1
+params { contractDriveId: string, contractItemId: string, triggerMessageId: string }
+contractEvidence = fetch "/drives/${@contractDriveId}/items/${@contractItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+triggerEvidence = fetch "/me/messages/${@triggerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { contractEvidence: $contractEvidence, triggerEvidence: $triggerEvidence }

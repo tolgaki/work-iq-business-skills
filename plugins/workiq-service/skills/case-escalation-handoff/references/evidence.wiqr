@@ -1,0 +1,5 @@
+wiqr/1.1
+params { reproductionDriveId: string, reproductionItemId: string, engineerChatId: string, engineerMessageId: string }
+reproductionEvidence = fetch "/drives/${@reproductionDriveId}/items/${@reproductionItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+engineerEvidence = fetch "/chats/${@engineerChatId}/messages/${@engineerMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
+output { reproductionEvidence: $reproductionEvidence, engineerEvidence: $engineerEvidence }

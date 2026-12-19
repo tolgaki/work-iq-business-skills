@@ -1,0 +1,5 @@
+wiqr/1.1
+params { quoteDriveId: string, quoteItemId: string, approvalMessageId: string }
+quoteEvidence = fetch "/drives/${@quoteDriveId}/items/${@quoteItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+approvalEvidence = fetch "/me/messages/${@approvalMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { quoteEvidence: $quoteEvidence, approvalEvidence: $approvalEvidence }

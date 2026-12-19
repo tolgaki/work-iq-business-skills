@@ -1,0 +1,5 @@
+wiqr/1.1
+params { announcementDriveId: string, announcementItemId: string, analysisMessageId: string }
+announcementEvidence = fetch "/drives/${@announcementDriveId}/items/${@announcementItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+analysisEvidence = fetch "/me/messages/${@analysisMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { announcementEvidence: $announcementEvidence, analysisEvidence: $analysisEvidence }

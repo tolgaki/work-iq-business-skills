@@ -1,0 +1,5 @@
+wiqr/1.1
+params { memoDriveId: string, memoItemId: string, deckDriveId: string, deckItemId: string }
+memoEvidence = fetch "/drives/${@memoDriveId}/items/${@memoItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+deckEvidence = fetch "/drives/${@deckDriveId}/items/${@deckItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { memoEvidence: $memoEvidence, deckEvidence: $deckEvidence }

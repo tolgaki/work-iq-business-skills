@@ -1,0 +1,5 @@
+wiqr/1.1
+params { runbookDriveId: string, runbookItemId: string, confirmationMessageId: string }
+runbookEvidence = fetch "/drives/${@runbookDriveId}/items/${@runbookItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+confirmationEvidence = fetch "/me/messages/${@confirmationMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { runbookEvidence: $runbookEvidence, confirmationEvidence: $confirmationEvidence }

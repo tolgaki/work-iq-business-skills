@@ -1,0 +1,5 @@
+wiqr/1.1
+params { publishedDriveId: string, publishedItemId: string, baselineDriveId: string, baselineItemId: string }
+publishedEvidence = fetch "/drives/${@publishedDriveId}/items/${@publishedItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+baselineEvidence = fetch "/drives/${@baselineDriveId}/items/${@baselineItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { publishedEvidence: $publishedEvidence, baselineEvidence: $baselineEvidence }

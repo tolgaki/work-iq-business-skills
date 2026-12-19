@@ -1,0 +1,5 @@
+wiqr/1.1
+params { casesDriveId: string, casesItemId: string, customerMessageId: string }
+casesEvidence = fetch "/drives/${@casesDriveId}/items/${@casesItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+customerEvidence = fetch "/me/messages/${@customerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { casesEvidence: $casesEvidence, customerEvidence: $customerEvidence }

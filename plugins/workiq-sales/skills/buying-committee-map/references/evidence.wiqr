@@ -1,0 +1,5 @@
+wiqr/1.1
+params { meetingEventId: string, buyerMessageId: string }
+meetingEvidence = fetch "/me/events/${@meetingEventId}?$select=id,subject,start,end,organizer,isCancelled,webLink"
+buyerEvidence = fetch "/me/messages/${@buyerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { meetingEvidence: $meetingEvidence, buyerEvidence: $buyerEvidence }

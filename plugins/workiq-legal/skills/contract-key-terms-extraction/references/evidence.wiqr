@@ -1,0 +1,5 @@
+wiqr/1.1
+params { agreementDriveId: string, agreementItemId: string, amendmentDriveId: string, amendmentItemId: string }
+agreementEvidence = fetch "/drives/${@agreementDriveId}/items/${@agreementItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+amendmentEvidence = fetch "/drives/${@amendmentDriveId}/items/${@amendmentItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { agreementEvidence: $agreementEvidence, amendmentEvidence: $amendmentEvidence }

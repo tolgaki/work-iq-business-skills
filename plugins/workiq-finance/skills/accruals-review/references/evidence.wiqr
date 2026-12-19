@@ -1,0 +1,5 @@
+wiqr/1.1
+params { accrualsDriveId: string, accrualsItemId: string, receiptMessageId: string }
+accrualsEvidence = fetch "/drives/${@accrualsDriveId}/items/${@accrualsItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+receiptEvidence = fetch "/me/messages/${@receiptMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { accrualsEvidence: $accrualsEvidence, receiptEvidence: $receiptEvidence }

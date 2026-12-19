@@ -1,0 +1,5 @@
+wiqr/1.1
+params { copyDriveId: string, copyItemId: string, guidelinesDriveId: string, guidelinesItemId: string }
+copyEvidence = fetch "/drives/${@copyDriveId}/items/${@copyItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+guidelinesEvidence = fetch "/drives/${@guidelinesDriveId}/items/${@guidelinesItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { copyEvidence: $copyEvidence, guidelinesEvidence: $guidelinesEvidence }

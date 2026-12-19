@@ -1,0 +1,5 @@
+wiqr/1.1
+params { masterDriveId: string, masterItemId: string, orderDriveId: string, orderItemId: string }
+masterEvidence = fetch "/drives/${@masterDriveId}/items/${@masterItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+orderEvidence = fetch "/drives/${@orderDriveId}/items/${@orderItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { masterEvidence: $masterEvidence, orderEvidence: $orderEvidence }

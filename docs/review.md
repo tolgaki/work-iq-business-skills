@@ -1,4 +1,25 @@
-# Adversarial review
+# Review and fix list
+
+## Version 1.1: evidence before conclusions
+
+GPT-6.3 Astra and Claude Opus 5.5 reviewed the `9e70056` baseline independently for strengths and failure modes, then challenged each other's findings. Both agreed on the goal: **the same standard of evidence and explicit gaps for each job, not identical calls on every host**. This is an engineering review, not professional certification.
+
+Both rejected a mandatory two-read quota. A policy question might need one authoritative source; a ledger reconciliation might need hundreds. The generated pair is an optional shortcut. The review also corrected an early interpretation: WIQR means Work IQ Recipes, not a remote server.
+
+| Priority | Finding | Resolution |
+|---|---|---|
+| P0 | Search passages cannot establish completeness. | Require authoritative records, cite versions and label partial coverage. Each skill has a separate decision check. |
+| P0 | Recipes can mutate data; not every server offers them. | Generate only paired exact `fetch` calls. Keep direct paths and test bindings. Require inspection and planning before execution. |
+| P0 | Windows line endings broke freshness checks and ZIP tests were skipped. | Normalise CRLF at comparison, build with Windows `tar.exe` or Unix `zip`, inspect every archive and run both CI platforms. |
+| P1 | Unread inbox filters and free/busy calls had the wrong shape. | [Order date filters first](https://learn.microsoft.com/en-us/graph/api/user-list-messages#using-filter-and-orderby-in-the-same-query). Use the [getSchedule action](https://learn.microsoft.com/en-us/graph/api/calendar-getschedule), not a function. Delegated absence handoffs are text-only. |
+| P1 | A sample hit could stand in for audit coverage; summaries could imply signature clearance. | Reconcile the source population and sample ([AS 1105.10](https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105)). Require a verified full comparison and counsel review. Track actual signature evidence separately. |
+| P1 | Stage was mistaken for [forecast category](https://learn.microsoft.com/en-us/dynamics365/sales/capture-forecast-category-opportunity); wall time could stand in for SLA time. | Require dated currency and rollup rules, buyer evidence, and separate system clocks with [service calendars](https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/change-schedules) and pause status. |
+| P1 | Registration opt-in missed [subsequent withdrawals](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/respect-peoples-preferences/). | No Outlook recipient list. Use recipient-free templates and recheck suppression on the approved platform. |
+| P2 | Missing jobs after meetings, incidents and contract routing. | Added decision recheck, incident action verification and signature status tracking. |
+
+**Limits:** the connected `run_recipe` server accepted representative `wiqr/1.1` static plans covering all four path types. An output-only exercise verified parameter interpolation without reading tenant data. These checks do not establish runtime permissions, content fidelity or live host routing. The [walkthroughs](showcase.md) are synthetic acceptance cases, not live test results. Local policies, jurisdiction and professional review still control.
+
+## Earlier review (historical baseline)
 
 This page records the December 2026 review of the six plugins and what changed because of it.
 

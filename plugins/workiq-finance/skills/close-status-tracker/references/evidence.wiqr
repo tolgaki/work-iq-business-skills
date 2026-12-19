@@ -1,0 +1,5 @@
+wiqr/1.1
+params { checklistDriveId: string, checklistItemId: string, blockerChatId: string, blockerMessageId: string }
+checklistEvidence = fetch "/drives/${@checklistDriveId}/items/${@checklistItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+blockerEvidence = fetch "/chats/${@blockerChatId}/messages/${@blockerMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
+output { checklistEvidence: $checklistEvidence, blockerEvidence: $blockerEvidence }

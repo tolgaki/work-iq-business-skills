@@ -1,0 +1,5 @@
+wiqr/1.1
+params { tenderDriveId: string, tenderItemId: string, buyerMessageId: string }
+tenderEvidence = fetch "/drives/${@tenderDriveId}/items/${@tenderItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+buyerEvidence = fetch "/me/messages/${@buyerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { tenderEvidence: $tenderEvidence, buyerEvidence: $buyerEvidence }

@@ -1,0 +1,5 @@
+wiqr/1.1
+params { sessionEventId: string, questionChatId: string, questionMessageId: string }
+sessionEvidence = fetch "/me/events/${@sessionEventId}?$select=id,subject,start,end,organizer,isCancelled,webLink"
+questionEvidence = fetch "/chats/${@questionChatId}/messages/${@questionMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
+output { sessionEvidence: $sessionEvidence, questionEvidence: $questionEvidence }

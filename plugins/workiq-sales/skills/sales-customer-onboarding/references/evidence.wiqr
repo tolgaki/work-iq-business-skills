@@ -1,0 +1,5 @@
+wiqr/1.1
+params { agreementDriveId: string, agreementItemId: string, handoffMessageId: string }
+agreementEvidence = fetch "/drives/${@agreementDriveId}/items/${@agreementItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+handoffEvidence = fetch "/me/messages/${@handoffMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { agreementEvidence: $agreementEvidence, handoffEvidence: $handoffEvidence }

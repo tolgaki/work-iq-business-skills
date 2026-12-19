@@ -1,0 +1,5 @@
+wiqr/1.1
+params { noticeMessageId: string, scopeDriveId: string, scopeItemId: string }
+noticeEvidence = fetch "/me/messages/${@noticeMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+scopeEvidence = fetch "/drives/${@scopeDriveId}/items/${@scopeItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { noticeEvidence: $noticeEvidence, scopeEvidence: $scopeEvidence }

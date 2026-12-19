@@ -2,8 +2,8 @@
 // Packages generated plugins for hosts that take uploads instead of marketplaces.
 //   node scripts/package.mjs   ->  dist/claude-skills/<skill>.zip   (Claude.ai and Claude Desktop skill upload)
 //                                  dist/chatgpt/<plugin>.zip         (ChatGPT workspace upload)
-// Requires the `zip` command (preinstalled on macOS and most Linux distributions).
-import { readdirSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
+//                                  dist/standard/<plugin>.zip        (Agent Plugins 1.0)
+import { readdirSync, mkdirSync, mkdtempSync, rmSync, cpSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -15,7 +15,9 @@ const DIST = join(ROOT, "dist");
 const LICENSE = join(ROOT, "LICENSE");
 
 function zip(cwd, target, entries) {
-  execFileSync("zip", ["-qr", target, ...entries, "-x", "*.DS_Store"], { cwd, stdio: "inherit" });
+  const options = { cwd, stdio: "inherit" };
+  if (process.platform === "win32") execFileSync("tar.exe", ["-a", "-cf", target, ...entries], options);
+  else execFileSync("zip", ["-qr", target, ...entries, "-x", "*.DS_Store"], options);
 }
 
 function fail(message) {
@@ -23,11 +25,15 @@ function fail(message) {
   process.exit(1);
 }
 
-rmSync(DIST, { recursive: true, force: true });
-mkdirSync(join(DIST, "claude-skills"), { recursive: true });
-mkdirSync(join(DIST, "chatgpt"), { recursive: true });
+execFileSync(process.execPath, [join(ROOT, "scripts/build.mjs"), "--check"], { stdio: "inherit" });
+for (const name of ["claude-skills", "chatgpt", "standard"]) {
+  const dir = join(DIST, name);
+  mkdirSync(dir, { recursive: true });
+  for (const file of readdirSync(dir)) if (file.endsWith(".zip")) rmSync(join(dir, file));
+}
 
-const stageRoot = join(tmpdir(), `wiq-${process.pid}`);
+const stageRoot = mkdtempSync(join(tmpdir(), "wiq-"));
+process.on("exit", () => rmSync(stageRoot, { recursive: true, force: true }));
 let skillZips = 0;
 const plugins = readdirSync(PLUGINS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 if (plugins.length === 0) fail("No plugins found. Run node scripts/build.mjs first.");
@@ -41,7 +47,6 @@ for (const plugin of plugins) {
   // Claude.ai expects one ZIP per skill, containing the skill folder. The MIT notice travels with it.
   for (const skill of skills) {
     const stage = join(stageRoot, "skill", skill);
-    rmSync(stage, { recursive: true, force: true });
     cpSync(join(skillsDir, skill), stage, { recursive: true });
     cpSync(LICENSE, join(stage, "LICENSE"));
     zip(dirname(stage), join(DIST, "claude-skills", `${skill}.zip`), [skill]);
@@ -50,13 +55,9 @@ for (const plugin of plugins) {
 
   // ChatGPT expects plugin.json at the ZIP root. It reaches Microsoft 365 through the hosted
   // Work IQ plugin, so the local stdio MCP config is left out.
-  const stage = join(stageRoot, "chatgpt", plugin);
-  rmSync(stage, { recursive: true, force: true });
-  mkdirSync(stage, { recursive: true });
-  for (const f of ["plugin.json", "README.md", "LICENSE"]) cpSync(join(dir, f), join(stage, f));
-  cpSync(skillsDir, join(stage, "skills"), { recursive: true });
-  zip(stage, join(DIST, "chatgpt", `${plugin}.zip`), ["."]);
+  const entries = ["plugin.json", "README.md", "LICENSE", "skills"];
+  zip(dir, join(DIST, "chatgpt", `${plugin}.zip`), entries);
+  zip(dir, join(DIST, "standard", `${plugin}.zip`), [...entries, "mcp.json"]);
 }
-rmSync(stageRoot, { recursive: true, force: true });
 
-console.log(`Packaged ${plugins.length} ChatGPT plugin ZIPs and ${skillZips} Claude skill ZIPs in dist/.`);
+console.log(`Packaged ${plugins.length} plugins each for ChatGPT and Agent Plugins, plus ${skillZips} Claude skill ZIPs in dist/.`);

@@ -1,0 +1,5 @@
+wiqr/1.1
+params { signedFormDriveId: string, signedFormItemId: string, exceptionMessageId: string }
+signedFormEvidence = fetch "/drives/${@signedFormDriveId}/items/${@signedFormItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+exceptionEvidence = fetch "/me/messages/${@exceptionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { signedFormEvidence: $signedFormEvidence, exceptionEvidence: $exceptionEvidence }

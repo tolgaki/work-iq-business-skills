@@ -3,7 +3,7 @@
 ## Work IQ
 
 - [Work IQ MCP overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview): what the server exposes and how it works.
-- [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference): every tool and parameter the skills call.
+- [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference): public tool contracts. For [WIQR](recipes.md) check the connected server's `run_recipe` schema separately.
 - [Work IQ CLI](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/cli): the local CLI and MCP server, prerequisites and billing.
 - [Quickstart: GitHub Copilot CLI](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/github-copilot-cli)
 - [Connect and use Work IQ in Claude](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/claude)

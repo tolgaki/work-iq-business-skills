@@ -1,0 +1,5 @@
+wiqr/1.1
+params { trackerDriveId: string, trackerItemId: string, blockerChatId: string, blockerMessageId: string }
+trackerEvidence = fetch "/drives/${@trackerDriveId}/items/${@trackerItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+blockerEvidence = fetch "/chats/${@blockerChatId}/messages/${@blockerMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
+output { trackerEvidence: $trackerEvidence, blockerEvidence: $blockerEvidence }

@@ -1,6 +1,6 @@
 {
   "name": "workiq-finance",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Finance skills for controllers, FP&A, accounts payable and receivable, and audit teams. Builds close variance packs, reconciliation and audit evidence, forecasts and supplier reviews, grounded in Microsoft 365 email, meetings, Teams and files through Work IQ.",
   "author": {
     "name": "Work IQ Business Skills contributors",
@@ -12,7 +12,6 @@
   "keywords": [
     "work-iq",
     "microsoft-365",
-    "finance",
     "finance",
     "close",
     "reconciliation",

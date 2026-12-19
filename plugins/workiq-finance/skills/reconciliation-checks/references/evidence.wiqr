@@ -1,0 +1,5 @@
+wiqr/1.1
+params { registerDriveId: string, registerItemId: string, signoffMessageId: string }
+registerEvidence = fetch "/drives/${@registerDriveId}/items/${@registerItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+signoffEvidence = fetch "/me/messages/${@signoffMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { registerEvidence: $registerEvidence, signoffEvidence: $signoffEvidence }

@@ -33,6 +33,8 @@ export default {
   skills: [
     {
       name: "contract-playbook-review",
+      evidence: ["contract:file", "playbook:file"],
+      check: "Match jurisdiction, transaction type and playbook version. Quote clause and fallback separately; escalate missing schedules or exceptions beyond authority.",
       scenario: "Playbook contract review",
       title: "Playbook contract review",
       summary: "Reviews a third-party contract against the organisation's playbook and flags each deviation with the approved fallback.",
@@ -50,12 +52,12 @@ export default {
         { tool: "retrieve", use: "Find the current playbook, clause library and approval matrix for the contract type.", example: "Customer MSA negotiation playbook and clause library, latest version" },
         { tool: "ask", use: "Read the contract under review clause by clause, passing the file in fileUrls.", example: "List every clause in this contract with its number and full text. fileUrls: ['https://contoso.sharepoint.com/sites/Legal/Shared Documents/Contoso MSA v3 (their paper).docx']" },
         { tool: "retrieve", use: "Read the playbook positions for each clause, scoped to OneDriveAndSharePoint.", example: "capabilities: [OneDriveAndSharePoint]; 'Customer MSA playbook: liability cap, indemnity, data residency positions and fallbacks'" },
-        { tool: "ask", use: "Find what was agreed with this counterparty before and any approved exceptions.", example: "What liability cap and indemnity terms did we accept with Contoso in past agreements? Cite the signed contracts and approval emails." },
-        { tool: "ask", use: "Find business context and commitments from the negotiation threads.", example: "What has the account team told Contoso about data residency in emails or meetings this quarter?" },
+        { tool: "retrieve", use: "Find what was agreed with this counterparty before and any approved exceptions.", example: "What liability cap and indemnity terms did we accept with Contoso in past agreements? Cite the signed contracts and approval emails." },
+        { tool: "retrieve", use: "Find business context and commitments from the negotiation threads.", example: "What has the account team told Contoso about data residency in emails or meetings this quarter?" },
       ],
       steps: [
         "Confirm the contract type, our side and the playbook version. Say which version and date you used.",
-        "Read the full contract text with `ask` and the file in `fileUrls`. If any part cannot be read (scanned pages, protected file), list it and do not review it from memory.",
+        "Read the full contract text using verified source content. If any part cannot be read (scanned pages, protected file), list it and do not review it from memory.",
         "Split the contract into clauses and map each to the playbook position: preferred, acceptable fallback, needs escalation or walk-away.",
         "For each deviation, check Work IQ for precedent: past deals with this counterparty, approved exceptions and who approved them.",
         "Rate each issue High, Medium or Low on risk, and note the approval level needed.",
@@ -83,6 +85,8 @@ export default {
     },
     {
       name: "draft-from-precedent",
+      evidence: ["precedent:file", "instructions:mail"],
+      check: "Check permission to reuse the form and remove prior-party facts, comments and commercial terms. Flag undefined terms and broken cross-references.",
       scenario: "Draft from precedent",
       title: "Draft from precedent",
       summary: "Drafts a new agreement or clause from the closest approved precedent and adapts it to the deal facts.",
@@ -97,15 +101,15 @@ export default {
         "The best starting point is usually a recently signed deal of the same type, not the template. Work IQ finds signed precedents, their final versions and the email that explains why a clause was changed, so the new draft starts from tested language.",
       workiq: [
         { tool: "retrieve", use: "Find templates and signed precedents of the same type, jurisdiction and size.", example: "capabilities: [OneDriveAndSharePoint]; 'Signed reseller agreements governed by English law from the last two years'" },
-        { tool: "fetch", use: "Check a candidate's metadata and version history to confirm it is the final, signed version.", example: "/sites/{site-id}/drive/items/{item-id}/versions" },
+        { tool: "fetch", use: "Check candidate version history. Verify signatures separately against the executed copy and completion record.", example: "/sites/{site-id}/drive/items/{item-id}/versions" },
         { tool: "ask", use: "Read the chosen precedent and the term sheet in full, passing both files in fileUrls.", example: "Give me the full text of the precedent by clause, and the commercial terms in the term sheet. fileUrls: ['…/Northwind reseller agreement - executed.docx', '…/Tailspin term sheet.docx']" },
-        { tool: "ask", use: "Find the deal facts and any special terms agreed so far.", example: "What term, pricing and exclusivity did we agree with Tailspin in emails and meetings this month?" },
+        { tool: "retrieve", use: "Find the deal facts and any special terms agreed so far.", example: "What term, pricing and exclusivity did we agree with Tailspin in emails and meetings this month?" },
       ],
       steps: [
         "Confirm the document type and gather the deal facts. List any facts still missing.",
         "Find up to three candidate precedents. Compare type, jurisdiction, date, value and how far they were negotiated.",
         "Recommend one precedent and explain why. Confirm it is the executed or approved version from its version history.",
-        "Read the precedent's full text with `ask` and `fileUrls`. If it cannot be read in full, say which parts are missing and do not fill them from memory.",
+        "Read the precedent's full text using verified source content. If it cannot be read in full, say which parts are missing and do not fill them from memory.",
         "Adapt the precedent: replace party details and commercial terms, and remove deal-specific concessions that should not carry over.",
         "Mark every change from the precedent and every placeholder still to fill.",
         "Return the draft as Markdown text. If the host has a Word or document tool, offer to put the text into a new document in the user's own folder; never write into the precedent or template.",
@@ -131,6 +135,8 @@ export default {
     },
     {
       name: "contract-key-terms-extraction",
+      evidence: ["agreement:file", "amendment:file"],
+      check: "Resolve amendment scope and effective date per field. Distinguish missing text from an express exclusion; quote the controlling clause.",
       scenario: "Portfolio key terms extraction",
       title: "Portfolio key terms extraction",
       summary: "Extracts key terms from a portfolio of contracts into one comparable table, with a link back to each clause.",
@@ -147,11 +153,11 @@ export default {
         { tool: "retrieve", use: "Find the contracts and amendments in scope.", example: "capabilities: [OneDriveAndSharePoint]; 'Executed supplier agreements and amendments in the Procurement Contracts library'" },
         { tool: "fetch", use: "List a known contracts library folder when the portfolio is filed in one place (up to $top=100 per call).", example: "/sites/{site-id}/drive/root:/Procurement Contracts:/children?$top=100" },
         { tool: "ask", use: "Read each contract and amendment, passing the files in fileUrls (a few at a time).", example: "For each file, quote the renewal, notice, termination, liability cap and governing law clauses with clause numbers. fileUrls: ['…/Fabrikam MSA - signed.pdf', '…/Fabrikam Amendment 1.pdf']" },
-        { tool: "ask", use: "Check whether later emails record side letters or waivers that change a term.", example: "Any side letters or waivers agreed with Fabrikam after the MSA was signed?" },
+        { tool: "retrieve", use: "Check whether later emails record side letters or waivers that change a term.", example: "Any side letters or waivers agreed with Fabrikam after the MSA was signed?" },
       ],
       steps: [
         "List the contracts in scope and pair each with its amendments. Flag files that look like drafts, not executed versions. If a folder listing returns 100 items or a next link, split by subfolder and report any part not covered.",
-        "Read each file with `ask` and `fileUrls`, then extract each term with the clause reference and a short quote.",
+        "Read each file using verified source content, then extract each term with the clause reference and a short quote.",
         "Apply amendments in date order so each term shows the current position.",
         "Mark terms that are absent, ambiguous or unreadable instead of guessing.",
         "Answer the user's portfolio question with counts and the contracts concerned.",
@@ -177,6 +183,8 @@ export default {
     },
     {
       name: "playbook-from-precedents",
+      evidence: ["signedForm:file", "exception:mail"],
+      check: "Distinguish negotiated outliers from authorised fallbacks. Count distinct deals and submit any proposed standard for counsel approval.",
       scenario: "Playbook from precedents",
       title: "Playbook from precedents",
       summary: "Builds or refreshes a negotiation playbook from the positions actually taken in signed deals and approval emails.",
@@ -193,7 +201,7 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Find signed precedents, the template and the current playbook.", example: "capabilities: [OneDriveAndSharePoint]; 'Signed data processing agreements from 2025 and 2026 and the current DPA playbook'" },
         { tool: "ask", use: "Read each precedent's relevant clauses, passing the files in fileUrls.", example: "Quote the liability, sub-processor and audit clauses from each of these executed DPAs. fileUrls: ['…/Contoso DPA - signed.pdf', '…/Northwind DPA - signed.docx']" },
-        { tool: "ask", use: "Find approvals, escalations and reasons for exceptions.", example: "Which DPA liability exceptions did the GC approve in the last year, and why? Cite the approval emails." },
+        { tool: "retrieve", use: "Find approvals, escalations and reasons for exceptions.", example: "Which DPA liability exceptions did the GC approve in the last year, and why? Cite the approval emails." },
       ],
       steps: [
         "Confirm the contract type, precedent set and clauses to cover.",
@@ -223,6 +231,8 @@ export default {
     },
     {
       name: "contract-relationship-map",
+      evidence: ["master:file", "order:file"],
+      check: "Trace incorporation and precedence clauses for the disputed subject. Later signature alone does not override the master.",
       scenario: "Map how contracts fit together",
       title: "Contract relationship map",
       summary: "Maps how a set of agreements fit together: master, schedules, orders, amendments, side letters and precedence.",
@@ -236,7 +246,7 @@ export default {
         "Contract families are rarely filed together. Amendments sit in email attachments, side letters in someone's OneDrive and SOWs on a project site. Work IQ finds them across Microsoft 365 so the map is complete.",
       workiq: [
         { tool: "retrieve", use: "Find every agreement, amendment and order with the counterparty.", example: "capabilities: [OneDriveAndSharePoint, Email]; 'All agreements, SOWs, amendments and side letters with Fabrikam'" },
-        { tool: "ask", use: "Find documents shared only by email or Teams.", example: "Contracts or amendments with Fabrikam sent as email attachments since 2022" },
+        { tool: "retrieve", use: "Find documents shared only by email or Teams.", example: "Contracts or amendments with Fabrikam sent as email attachments since 2022" },
         { tool: "fetch", use: "List the attachments on a message that carried a contract, so they can be read.", example: "/me/messages/{id}/attachments" },
         { tool: "ask", use: "Read precedence, entire agreement and incorporation clauses, passing the files in fileUrls.", example: "Quote the order of precedence, entire agreement and incorporation clauses. fileUrls: ['…/Fabrikam MSA 2022.docx', '…/SOW 7.docx']" },
         { tool: "fetch", use: "Check file metadata to tell executed versions from drafts.", example: "/sites/{site-id}/drive/items/{item-id}" },
@@ -268,6 +278,8 @@ export default {
     },
     {
       name: "contract-redline-editing",
+      evidence: ["currentDraft:file", "instructions:mail"],
+      check: "Verify unique clause anchors and existing revisions. Apply only if the editor supports tracked changes on a separate copy; verify the saved revisions, otherwise return instructions only.",
       scenario: "Tracked-change editing",
       title: "Tracked-change editing",
       summary: "Prepares exact find-and-replace redlines and comments that map one-to-one to Word tracked changes, and applies them to a copy only with approval.",
@@ -284,12 +296,12 @@ export default {
       workiq: [
         { tool: "ask", use: "Read the current document, including the counterparty's changes and comments, passing the file in fileUrls.", example: "Give me the full text of each clause, and list every tracked change and comment by the other side. fileUrls: ['…/Contoso MSA v4 (Contoso comments).docx']" },
         { tool: "fetch", use: "Check version history to see what changed since our last turn.", example: "/sites/{site-id}/drive/items/{item-id}/versions" },
-        { tool: "ask", use: "Find positions agreed in calls and email since the last draft.", example: "What did we agree with Contoso on the liability cap and audit rights in last week's call and follow-up emails?" },
+        { tool: "retrieve", use: "Find positions agreed in calls and email since the last draft.", example: "What did we agree with Contoso on the liability cap and audit rights in last week's call and follow-up emails?" },
         { tool: "retrieve", use: "Find the playbook fallback language to use in the redline.", example: "capabilities: [OneDriveAndSharePoint]; 'MSA playbook fallback wording for audit rights'" },
       ],
       steps: [
         "Confirm the document, the version and what the user wants changed.",
-        "Read the full current text with `ask` and `fileUrls`. If the text or the other side's tracked changes cannot be read in full, say so and redline only what was read.",
+        "Read the full current text using verified source content. If the text or the other side's tracked changes cannot be read in full, say so and redline only what was read.",
         "If the counterparty has made changes, list each one and recommend accept, reject or counter, with the reason.",
         "Write each edit as one find-and-replace instruction: clause number, the exact current text (enough words to be unique in the document), the exact proposed text, and the change type (insert, delete or replace).",
         "Write a comment for each edit: internal comments give the reason and source; external comments give a short, neutral rationale.",
@@ -319,6 +331,8 @@ export default {
     },
     {
       name: "obligations-deadline-tracker",
+      evidence: ["contract:file", "trigger:mail"],
+      check: "Distinguish dispatch from deemed receipt and calendar from business days. Show trigger, counting rule, holidays and uncertainty before giving a deadline.",
       scenario: "Obligations and deadlines tracker",
       title: "Obligations and deadlines tracker",
       summary: "Lists contractual obligations and deadlines, such as renewals, notice dates and deliverables, with owners and status.",
@@ -334,8 +348,8 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Find the contracts and any existing obligations register.", example: "capabilities: [OneDriveAndSharePoint]; 'Contract obligations register and executed supplier contracts'" },
         { tool: "ask", use: "Read renewal, notice, reporting and payment clauses, passing the files in fileUrls.", example: "Quote the renewal, notice, reporting and payment clauses with clause numbers. fileUrls: ['…/Contoso SaaS agreement - signed.pdf']" },
-        { tool: "ask", use: "Find evidence each obligation was met.", example: "Did we send Contoso the annual security report due in October? Cite the email." },
-        { tool: "ask", use: "Identify the business owner for each contract.", example: "Who manages the Contoso relationship day to day?" },
+        { tool: "retrieve", use: "Find evidence each obligation was met.", example: "Did we send Contoso the annual security report due in October? Cite the email." },
+        { tool: "retrieve", use: "Identify the business owner for each contract.", example: "Who manages the Contoso relationship day to day?" },
         { tool: "create_entity", use: "Optionally add a private reminder hold, without attendees, to the user's own calendar, only after approval.", example: "/me/events: subject 'Contoso non-renewal notice due', start 2027-01-15T09:00:00-08:00, end 2027-01-15T09:15:00-08:00, showAs free, no attendees", approval: true, effect: "creates-private-item" },
       ],
       steps: [
@@ -344,7 +358,7 @@ export default {
         "Use Work IQ to check for evidence of performance and mark each obligation met, due, overdue or unknown.",
         "Assign an owner to each obligation from Work IQ people context.",
         "Sort by date and highlight auto-renewals and notice windows closing soon.",
-        "Offer private reminder holds on the user's own calendar, without attendees. Ask: 'Add these N reminder holds to your calendar? Only you will see them; no one is invited.' Create them only after a yes.",
+        "Offer reminders with neutral titles on the user's own calendar. Ask: 'Add these N holds marked private? No one is invited; calendar delegates may still see them.' Create them only after a yes.",
         "Write owner nudges as text for the user to send. Do not send them.",
       ],
       output: [
@@ -367,6 +381,8 @@ export default {
     },
     {
       name: "final-draft-verification",
+      evidence: ["agreed:file", "execution:file"],
+      check: "Require full version-specific comparison including annexes, changes and embedded terms. A summary or matching filenames cannot establish identity.",
       scenario: "Final draft verification",
       title: "Final draft verification",
       summary: "Checks the execution version against the agreed draft and the deal terms before signature.",
@@ -381,28 +397,28 @@ export default {
         "Late, unflagged changes are the main risk at signing. Work IQ finds the last version both sides agreed in email, the internal approval of the commercial terms and the file's version history, so the check is against what was actually agreed.",
       workiq: [
         { tool: "fetch", use: "Read the file's version history to find the last agreed version.", example: "/sites/{site-id}/drive/items/{item-id}/versions" },
-        { tool: "ask", use: "Find the email where both sides agreed the final draft, and the internal deal approval.", example: "Which draft of the Tailspin agreement did both sides confirm as final, and who approved the pricing?" },
-        { tool: "ask", use: "Read the execution version and the agreed draft in full and compare them, passing both files in fileUrls.", example: "Compare these two files clause by clause and list every difference in text, numbers, dates, names and schedules. Say if any part of either file could not be read. fileUrls: ['…/Tailspin agreement - execution version.pdf', '…/Tailspin agreement v6 (agreed).docx']" },
+        { tool: "retrieve", use: "Find the email where both sides agreed the final draft, and the internal deal approval.", example: "Which draft of the Tailspin agreement did both sides confirm as final, and who approved the pricing?" },
+        { tool: "retrieve", use: "Locate the reviewed comparison report; confirm the two source versions and scope independently.", example: "Tailspin v6 to execution copy comparison report and schedules" },
         { tool: "retrieve", use: "Find the signing authority policy.", example: "capabilities: [OneDriveAndSharePoint]; 'Signature authority and delegation policy'" },
       ],
       steps: [
         "Identify the agreed draft and the execution version. State which files and versions you compared.",
-        "Read both versions in full with `ask` and `fileUrls` (or `retrieve` with OneDriveAndSharePoint) and compare them text by text. List every difference, however small.",
+        "Require a verified full comparison (for example Word Compare reviewed by counsel) of the identified versions, including schedules, revisions, headers and footnotes. Check the comparison report against both originals. List every difference; never infer a clean diff from retrieved passages.",
         "If either version cannot be fully read and compared (scanned pages, protected file, missing schedules, truncated answer), stop the comparison and output 'Comparison incomplete — not cleared for signature', listing what could not be compared.",
         "Check commercial terms against the approval: price, term, caps, discounts, payment terms.",
         "Check mechanics: party legal names and numbers, defined terms used but not defined, broken cross-references, missing schedules, dates and blanks.",
         "Check the signature blocks and that the signatory has authority under policy.",
-        "Give a clear result: ready to sign, not ready with the list of fixes, or 'Comparison incomplete — not cleared for signature'.",
+        "Report differences or no differences found in the verified comparison. Refer the decision to authorised counsel.",
       ],
       output: [
-        "Result: ready to sign, not ready, or 'Comparison incomplete — not cleared for signature', with the blocking issues.",
+        "Comparison status, version IDs, method, scope, blockers and required human review.",
         "Differences from the agreed draft: location, agreed text, execution text, material or not.",
         "Commercial terms check against the approval.",
         "Mechanical checks: defined terms, cross-references, schedules, blanks, signature blocks.",
       ],
       guardrails: [
         "Report every difference, even if it looks harmless. Let the lawyer decide what is material.",
-        "Never say a document is ready to sign unless both versions were read and compared in full.",
+        "Never clear a document for signature, even after a complete comparison.",
         "Do not edit the execution version or arrange signature. A qualified lawyer signs off the check.",
       ],
       examples: [
@@ -414,6 +430,8 @@ export default {
     },
     {
       name: "case-chronology",
+      evidence: ["report:mail", "record:file"],
+      check: "Distinguish occurrence, record creation and report dates. Preserve conflicting accounts and segregate potentially privileged material for counsel.",
       scenario: "Case chronology",
       title: "Case chronology",
       summary: "Builds a dated, sourced chronology of a dispute or investigation from mail, meetings, chats and documents.",
@@ -427,7 +445,7 @@ export default {
       workiqValue:
         "The facts of a dispute are spread across years of email, meeting invites, Teams chats and document versions. Work IQ searches them together with dates and participants, so the chronology is complete and every entry is traceable to its source.",
       workiq: [
-        { tool: "ask", use: "Find key events, decisions and communications for each issue in the date range.", example: "Timeline of communications with Fabrikam about late deliveries from January to June 2026, with dates and participants" },
+        { tool: "retrieve", use: "Find key events, decisions and communications for each issue in the date range.", example: "Timeline of communications with Fabrikam about late deliveries from January to June 2026, with dates and participants" },
         { tool: "retrieve", use: "Find contracts, reports and documents relevant to the matter.", example: "Fabrikam delivery reports, change requests and escalation memos 2026" },
         { tool: "fetch", use: "Read key messages and meetings in full to confirm dates, senders and attendees.", example: "/me/messages/{id} and /me/events/{id}" },
         { tool: "fetch", use: "Read the whole thread a key message belongs to, not just the one message.", example: "/me/messages?$filter=conversationId eq '{conversationId}'&$top=100" },
@@ -464,6 +482,8 @@ export default {
     },
     {
       name: "regulatory-gap-analysis",
+      evidence: ["regulation:file", "policy:file"],
+      check: "Confirm official text, territory, applicability and effective dates. A missing policy hit is an evidence gap, not a finding of non-compliance.",
       scenario: "Regulatory gaps",
       title: "Regulatory gap analysis",
       summary: "Compares a regulation's requirements with current policies, contracts and practice, and lists the gaps with owners.",
@@ -478,8 +498,8 @@ export default {
         "Policies on SharePoint say what should happen; mail, Teams and meeting notes show what does happen. Work IQ checks both, plus contract templates and prior assessments, so each gap is tied to evidence and a likely owner.",
       workiq: [
         { tool: "retrieve", use: "Find policies, procedures, templates and prior assessments relevant to each requirement.", example: "capabilities: [OneDriveAndSharePoint]; 'Incident reporting policy, ICT third-party risk procedure and prior DORA readiness assessment'" },
-        { tool: "ask", use: "Find evidence of current practice and work already under way.", example: "What has the security team said about meeting the 4-hour incident reporting requirement? Cite emails and meeting notes." },
-        { tool: "ask", use: "Identify owners for each requirement area.", example: "Who owns third-party ICT risk management?" },
+        { tool: "retrieve", use: "Find evidence of current practice and work already under way.", example: "What has the security team said about meeting the 4-hour incident reporting requirement? Cite emails and meeting notes." },
+        { tool: "retrieve", use: "Identify owners for each requirement area.", example: "Who owns third-party ICT risk management?" },
         { tool: "list_agents", use: "Check for a compliance or policy Copilot agent the organisation provides.", example: "Agents related to compliance or regulatory change" },
       ],
       steps: [
@@ -511,10 +531,12 @@ export default {
     },
     {
       name: "nda-fast-track",
+      evidence: ["proposed:file", "standard:file"],
+      check: "Check parties, permitted purpose, survival and exceptions against the current playbook. No route confers signing authority.",
       title: "NDA fast track",
-      summary: "Triages an incoming NDA against the standard positions and says whether it can be signed, needs light edits or needs a lawyer.",
+      summary: "Routes an NDA for standard review, playbook edits or escalation to counsel.",
       description:
-        "For commercial counsel, contract managers and legal operations. Fast-tracks non-disclosure agreements. Checks an incoming or counterparty NDA against the organisation's standard NDA positions, checks whether an NDA with the party already exists, and gives a clear route: sign as is, sign with standard edits, or send to a lawyer. Uses Work IQ to find the NDA playbook, existing NDAs and the request email. Use when someone asks to review an NDA, whether we already have an NDA with a company, or for a quick NDA check.",
+        "For commercial counsel, contract managers and legal operations. Fast-tracks non-disclosure agreements. Checks an incoming or counterparty NDA against the organisation's standard NDA positions, checks whether an NDA with the party already exists, and gives a clear route: standard approval review, playbook edits, or send to a lawyer. Uses Work IQ to find the NDA playbook, existing NDAs and the request email. Use when someone asks to review an NDA, whether we already have an NDA with a company, or for a quick NDA check.",
       inputs: [
         "The NDA (attachment, link or pasted text) and the counterparty.",
         "Purpose of the disclosure and whether it is mutual or one-way.",
@@ -523,15 +545,15 @@ export default {
         "Many NDA requests are duplicates or nearly standard. Work IQ checks for an existing NDA with the party and reads the standard positions, so routine NDAs move in minutes and lawyers see only the ones that need them.",
       workiq: [
         { tool: "retrieve", use: "Find the NDA playbook, standard template and any existing NDA with the counterparty.", example: "Standard mutual NDA, NDA playbook and any signed NDA with Tailspin Toys" },
-        { tool: "ask", use: "Find the request context: who asked, why and the deadline.", example: "Who asked for an NDA with Tailspin and what is it for?" },
+        { tool: "retrieve", use: "Find the request context: who asked, why and the deadline.", example: "Who asked for an NDA with Tailspin and what is it for?" },
         { tool: "fetch", use: "List the attachments on the request email to find the NDA file.", example: "/me/messages/{id}/attachments" },
         { tool: "ask", use: "Read the incoming NDA in full, passing the file in fileUrls.", example: "Quote the definition of confidential information, term, survival, permitted disclosures, residuals, non-solicit and governing law clauses. fileUrls: ['…/Tailspin mutual NDA.docx']" },
       ],
       steps: [
-        "Find the NDA: if it came by email, list the message's attachments and read the NDA file with `ask` and `fileUrls`. If it cannot be read in full, route it red.",
+        "Find the NDA: if it came by email, list the message's attachments and read the NDA file using verified source content. If it cannot be read in full, route it red.",
         "Check whether a signed NDA with the counterparty already covers the purpose and is still in force.",
         "Check the key terms against the standard: mutuality, definition of confidential information, term and survival, permitted disclosures, residuals, non-solicit, governing law, injunctive relief.",
-        "Classify the NDA: green (sign as is), amber (standard edits only) or red (send to a lawyer), with the reasons.",
+        "Classify the NDA: green (standard approval review), amber (standard edits only) or red (send to a lawyer), with the reasons.",
         "For amber, list the standard edits using the playbook wording.",
         "Write the reply to the requester as text for the user to send (unsent).",
       ],
@@ -554,6 +576,8 @@ export default {
     },
     {
       name: "legal-intake-triage",
+      evidence: ["request:mail", "routing:file"],
+      check: "Check conflicts and matter access before sharing context. Escalate possible hard deadlines to counsel instead of promising a response date.",
       title: "Legal intake triage",
       summary: "Sorts incoming legal requests from mail and Teams into a prioritised queue with type, urgency, owner and missing information.",
       description:
@@ -566,19 +590,19 @@ export default {
       workiqValue:
         "Legal requests land in many places and often repeat. Work IQ reads mail and Teams together, links follow-ups to the original request and finds the routing rules and who covers what, so nothing is missed or handled twice.",
       workiq: [
-        { tool: "ask", use: "Find new legal requests in mail and Teams in the window.", example: "New requests to the legal team by email or in the Legal Help channel since 2026-12-01T09:00:00-08:00" },
+        { tool: "retrieve", use: "Find new legal requests in mail and Teams in the window.", example: "New requests to the legal team by email or in the Legal Help channel since 2026-12-01T09:00:00-08:00" },
         { tool: "retrieve", use: "Find the intake routing rules, team coverage and self-service guides.", example: "capabilities: [OneDriveAndSharePoint]; 'Legal team coverage matrix and contract request process'" },
         { tool: "fetch", use: "List the legal inbox for the window, bounded by folder and date.", example: "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-12-01T09:00:00-08:00&$top=100&$select=subject,from,receivedDateTime,conversationId,hasAttachments" },
         { tool: "fetch", use: "Read a request in full before classifying it. One message is not its attachments.", example: "/me/messages/{id}" },
         { tool: "fetch", use: "List the request's attachments.", example: "/me/messages/{id}/attachments?$select=name,contentType,size" },
         { tool: "ask", use: "Read Word, Excel, PowerPoint or PDF attachments, passing the files in fileUrls.", example: "Summarise what this attached contract asks legal to do, the counterparty, value and any deadline. fileUrls: ['…/Supplier agreement.docx']" },
         { tool: "retrieve", use: "Find requests posted in Teams chats and channels in the window.", example: "capabilities: [TeamsMessages]; 'Requests for legal help in the Legal Help channel since Monday'" },
-        { tool: "call_function", use: "Check a lawyer's availability before suggesting assignment.", example: "/me/calendar/getSchedule for the commercial counsel, 2026-12-02T09:00:00-08:00 to 2026-12-04T17:00:00-08:00" },
+        { tool: "getSchedule", use: "Check a lawyer's availability before suggesting assignment.", example: "/me/calendar/getSchedule for the commercial counsel, 2026-12-02T09:00:00-08:00 to 2026-12-04T17:00:00-08:00" },
       ],
       steps: [
         "Collect requests in the window. For the inbox, read the folder with a received-date filter and $top=100; if the page is full or has a next link, split the window and report any period not covered. Use Teams results for chat and channel requests.",
         "Merge follow-ups and duplicates into one item using conversationId.",
-        "For each request with attachments, list them and read Office and PDF files with `ask` and `fileUrls`. Say when an attachment could not be read.",
+        "For each request with attachments, list them and read Office and PDF files using verified source content. Say when an attachment could not be read.",
         "Classify each: type (contract, NDA, dispute, employment, privacy, regulatory, corporate, advice), urgency and risk.",
         "List the information missing for each request, such as counterparty, value, deadline or documents.",
         "Suggest an owner from the routing rules and availability, or a self-service route.",
@@ -606,6 +630,8 @@ export default {
     },
     {
       name: "litigation-hold-custodians",
+      evidence: ["notice:mail", "scope:file"],
+      check: "Distinguish likely custodians from verified repositories. Do not collect, release, notify or assert preservation; counsel owns scope and hold instructions.",
       title: "Litigation hold custodian mapping",
       summary: "Identifies likely custodians and data locations for a legal hold and drafts the hold notice for counsel.",
       description:
@@ -618,7 +644,7 @@ export default {
       workiqValue:
         "Custodian lists built from memory miss people. Work IQ shows who actually sent, received, met and chatted about the matter, and which sites and channels held the work, so the hold scope is evidence-based.",
       workiq: [
-        { tool: "ask", use: "Find people involved in the matter and how.", example: "Who emailed, met or chatted about the Fabrikam delivery issues between 2026-01-01T00:00:00-08:00 and 2026-07-01T00:00:00-07:00?" },
+        { tool: "retrieve", use: "Find people involved in the matter and how.", example: "Who emailed, met or chatted about the Fabrikam delivery issues between 2026-01-01T00:00:00-08:00 and 2026-07-01T00:00:00-07:00?" },
         { tool: "retrieve", use: "Find SharePoint sites, Teams channels and documents where the matter was worked on.", example: "capabilities: [OneDriveAndSharePoint, TeamsMessages]; 'Sites, channels and folders containing Fabrikam project documents'" },
         { tool: "retrieve", use: "Check connected business systems (ticketing, CRM) that may also hold relevant records.", example: "capabilities: [GraphConnectors], strategy: 'copilot'; 'Fabrikam delivery tickets or CRM cases, January to June 2026'" },
         { tool: "search_paths", use: "If retrieve finds nothing, look for a connector path for the ticketing or CRM system, then check its fields with get_schema before reading it with call_function.", example: "Connector paths for ServiceNow or Dynamics cases" },
@@ -653,6 +679,8 @@ export default {
     },
     {
       name: "contract-renewal-radar",
+      evidence: ["agreement:file", "amendment:file"],
+      check: "Trace renewal term, notice method, receipt rule and latest amendment. Flag missing proof of delivery before assuming termination.",
       title: "Contract renewal radar",
       summary: "Lists upcoming renewals and closing notice windows across the contract portfolio, with a recommended action and owner for each.",
       description:
@@ -668,9 +696,9 @@ export default {
         { tool: "retrieve", use: "Find the contract register and the executed contracts and amendments in scope.", example: "capabilities: [OneDriveAndSharePoint]; 'Contract register and executed supplier agreements with renewal or expiry dates in 2027'" },
         { tool: "fetch", use: "Read the contract register list on the legal site, if one exists, with a bounded page size.", example: "/sites/{site-id}/lists/{list-id}/items?$expand=fields&$top=100" },
         { tool: "ask", use: "Read the term, renewal, notice and termination clauses of each contract and its amendments, passing the files in fileUrls.", example: "Quote the term, auto-renewal, notice period, notice method and termination for convenience clauses, as amended. fileUrls: ['…/Contoso SaaS agreement - signed.pdf', '…/Contoso Amendment 2.pdf']" },
-        { tool: "ask", use: "Find recent signals about each relationship from mail, meetings and Teams.", example: "In the last 90 days, what have we said internally or to Contoso about renewing, renegotiating, price increases, service problems or replacing them? Cite emails and meetings." },
+        { tool: "retrieve", use: "Find recent signals about each relationship from mail, meetings and Teams.", example: "In the last 90 days, what have we said internally or to Contoso about renewing, renegotiating, price increases, service problems or replacing them? Cite emails and meetings." },
         { tool: "retrieve", use: "Check connected procurement or contract systems for spend and renewal records.", example: "capabilities: [GraphConnectors], strategy: 'copilot'; 'Contoso spend and renewal status in the procurement system'" },
-        { tool: "ask", use: "Identify the business owner for each contract.", example: "Who owns the Contoso relationship and budget today?" },
+        { tool: "retrieve", use: "Identify the business owner for each contract.", example: "Who owns the Contoso relationship and budget today?" },
       ],
       steps: [
         "Confirm the portfolio, horizon and threshold. Say which register or libraries you used and when they were last updated.",
@@ -703,6 +731,8 @@ export default {
     },
     {
       name: "privacy-impact-intake",
+      evidence: ["design:file", "vendor:mail"],
+      check: "Separate controller and processor roles, purposes, retention and transfers per data flow. Minimise personal data and refer unresolved risk to the privacy lead.",
       title: "Privacy impact intake",
       summary: "Gathers the processing details for a privacy or DPIA review from project mail, documents and meetings, flags high-risk factors and lists open questions.",
       description:
@@ -719,13 +749,13 @@ export default {
         { tool: "retrieve", use: "Find the DPIA template, screening criteria and privacy policies.", example: "capabilities: [OneDriveAndSharePoint]; 'DPIA template, privacy screening questionnaire and data retention schedule'" },
         { tool: "retrieve", use: "Find the project's design documents, data flows and vendor material.", example: "capabilities: [OneDriveAndSharePoint]; 'Project Atlas architecture, data flow, requirements and vendor documents'" },
         { tool: "ask", use: "Read the key design and vendor documents, passing the files in fileUrls.", example: "What personal data does this design collect, from whom, for what purpose, where is it stored and which vendors receive it? fileUrls: ['…/Atlas solution design.docx', '…/Vendor DPA draft.pdf']" },
-        { tool: "ask", use: "Find what the project team has said about data, vendors, hosting and timelines in mail, meetings and Teams.", example: "In emails, meetings and Teams about Project Atlas since 2026-09-01T00:00:00-07:00, what was said about customer data, profiling, hosting region, vendors and launch date? Cite each." },
-        { tool: "ask", use: "Identify the project owner, engineering lead and vendor contacts.", example: "Who owns Project Atlas and who leads engineering and vendor management?" },
+        { tool: "retrieve", use: "Find what the project team has said about data, vendors, hosting and timelines in mail, meetings and Teams.", example: "In emails, meetings and Teams about Project Atlas since 2026-09-01T00:00:00-07:00, what was said about customer data, profiling, hosting region, vendors and launch date? Cite each." },
+        { tool: "retrieve", use: "Identify the project owner, engineering lead and vendor contacts.", example: "Who owns Project Atlas and who leads engineering and vendor management?" },
       ],
       steps: [
         "Confirm the project, owner and template. Say which template version you used.",
         "Gather each processing detail with a citation: data categories, data subjects, purposes, lawful basis if stated, sources, systems and storage location, transfers, access, vendors and sub-processors, retention, security measures.",
-        "Read design and vendor documents with `ask` and `fileUrls`. Say which documents could not be read.",
+        "Read design and vendor documents using verified source content. Say which documents could not be read.",
         "Screen against the template's high-risk criteria. For each factor, say present, absent or unknown, with the evidence.",
         "Say whether a full DPIA looks needed under the organisation's criteria, and why. The privacy team decides.",
         "List open questions for the project team, grouped by owner, and conflicts between sources.",
@@ -751,6 +781,28 @@ export default {
       ],
       related: ["regulatory-gap-analysis", "legal-intake-triage", "contract-playbook-review"],
       notFor: "Organisation-wide readiness for a new law (use `regulatory-gap-analysis`). Marketing persona or audience research (use `marketing-persona-research` in Work IQ Marketing).",
+    },
+    {
+      name: "signature-status-tracker",
+      evidence: ["certificate:file", "request:mail"],
+      check: "Tie the latest non-void envelope ID to the exact execution copy. Distinguish provider completion from legal effectiveness.",
+      title: "Signature status tracker",
+      summary: "Reconciles signature requests with completion certificates, missing parties and superseded envelopes.",
+      description: "Use when legal operations asks who still needs to sign, whether a contract was countersigned or which requests expired. Use Work IQ to reconcile correspondence with signature system evidence, not to approve or sign.",
+      inputs: ["Agreement ID, required parties, envelope reference and cutoff."],
+      workiq: [
+        { tool: "retrieve", use: "Find routing mail, execution copies and completion certificates.", example: "Fabrikam order 122 signature request, void notice and final certificate" },
+        { tool: "search_paths", use: "Locate envelope status; check get_schema and read with call_function or use an authorised status export.", example: "E-signature envelope status and audit history" },
+      ],
+      steps: [
+        "Match the envelope to the intended parties, document revision and required signing order.",
+        "Check replacement, void, decline and expiry events before counting signatures.",
+        "Compare the provider record and completion certificate to the final copy. Mark missing proof unknown; a sent request is not execution.",
+        "List outstanding parties by role and propose internal follow-up. Do not route, remind, sign or opine on enforceability.",
+      ],
+      output: ["Envelope status as of cutoff.", "Party role, required step, observed state, date and source.", "Conflicts and proposed owner follow-up."],
+      examples: ["Who still needs to sign order 122?", "Did the replacement envelope complete before Friday?"],
+      related: ["final-draft-verification", "obligations-deadline-tracker"],
     },
   ],
 };

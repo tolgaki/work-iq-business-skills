@@ -1,0 +1,5 @@
+wiqr/1.1
+params { policyDriveId: string, policyItemId: string, exceptionMessageId: string }
+policyEvidence = fetch "/drives/${@policyDriveId}/items/${@policyItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+exceptionEvidence = fetch "/me/messages/${@exceptionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { policyEvidence: $policyEvidence, exceptionEvidence: $exceptionEvidence }

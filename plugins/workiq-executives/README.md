@@ -5,7 +5,7 @@ Executive skills for leaders, chiefs of staff and executive assistants. Builds d
 
 **For:** Executives and senior leaders, chiefs of staff, executive assistants and business managers.
 
-This plugin has **14 skills**: 10 cover the original Executives scenarios and 4 are additions. Every skill grounds its work in Microsoft 365 through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and drafts for your approval. Nothing is sent or changed without you.
+This plugin has **15 skills**: 10 cover the original Executives scenarios and 5 are additions. Use direct [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) reads or [Work IQ Recipes](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) for repeatable evidence checks. Nothing is sent or changed without you.
 
 ## Skills
 
@@ -25,6 +25,7 @@ This plugin has **14 skills**: 10 cover the original Executives scenarios and 4 
 | [`exec-one-on-one-prep`](skills/exec-one-on-one-prep/SKILL.md) | _Added_ | Prepares the executive for a one-on-one with a direct report, peer or manager: open items, recent work and topics to raise. |
 | [`exec-meeting-debrief`](skills/exec-meeting-debrief/SKILL.md) | _Added_ | Turns a meeting's transcript, recap and chat into decisions, owners, deadlines and draft follow-ups. |
 | [`town-hall-follow-up`](skills/town-hall-follow-up/SKILL.md) | _Added_ | After an all-hands, collects the questions left unanswered from Q&A, chat and mail, groups them into themes and prepares answers and an FAQ for approval. |
+| [`exec-decision-recheck`](skills/exec-decision-recheck/SKILL.md) | _Added_ | Checks a recorded decision against later approvals and identifies work still following the old direction. |
 
 ## Install
 
@@ -37,6 +38,7 @@ You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/wo
 | Claude.ai and Claude Desktop | Upload the skill ZIPs from `node scripts/package.mjs` and add the Work IQ connector |
 | ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-business-skills`, then install **Work IQ Executives** from the Plugins Directory |
 | Gemini CLI | `gemini extensions install ./plugins/workiq-executives` from a clone of this repository |
+| Agent Plugins 1.0 | Load the plugin folder or extract `dist/standard/workiq-executives.zip` |
 
 Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md).
 

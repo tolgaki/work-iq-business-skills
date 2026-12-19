@@ -1,5 +1,7 @@
 # Usage
 
+Start with [six worked decisions](showcase.md). Each skill supports [direct Work IQ reads and an optional WIQR evidence check](recipes.md). The recipe does not replace source discovery, reading originals or professional review.
+
 ## Asking for help
 
 Just describe the job. The host reads each skill's description and loads the one that matches.
@@ -105,7 +107,7 @@ Write the post-launch readout for the October campaign.
 
 - **Point at the source when you know it.** "Use the Q3 forecast workbook on the FP&A site" is faster and more accurate than a broad search.
 - **Give a time window.** "Since 1 October" or "last two weeks" keeps results relevant.
-- **Name people by role or name.** Work IQ resolves people, so "the AP lead" or "Priya" works.
+- **Disambiguate people.** Include a team or verified address if several people share a name. Confirm the mailbox before delegated work.
 - **Ask for the next step.** Most skills can turn findings into draft emails, Teams messages or meeting agendas for you to review.
 - **Chain skills.** For example, run `pipeline-risk-review`, then ask for a customer meeting brief on the riskiest deal.
 

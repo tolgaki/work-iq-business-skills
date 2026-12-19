@@ -1,0 +1,5 @@
+wiqr/1.1
+params { agendaDriveId: string, agendaItemId: string, minutesDriveId: string, minutesItemId: string }
+agendaEvidence = fetch "/drives/${@agendaDriveId}/items/${@agendaItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+minutesEvidence = fetch "/drives/${@minutesDriveId}/items/${@minutesItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { agendaEvidence: $agendaEvidence, minutesEvidence: $minutesEvidence }

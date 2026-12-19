@@ -1,0 +1,5 @@
+wiqr/1.1
+params { researchDriveId: string, researchItemId: string, feedbackMessageId: string }
+researchEvidence = fetch "/drives/${@researchDriveId}/items/${@researchItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+feedbackEvidence = fetch "/me/messages/${@feedbackMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { researchEvidence: $researchEvidence, feedbackEvidence: $feedbackEvidence }

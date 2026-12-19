@@ -1,0 +1,5 @@
+wiqr/1.1
+params { postmortemDriveId: string, postmortemItemId: string, releaseChatId: string, releaseMessageId: string }
+postmortemEvidence = fetch "/drives/${@postmortemDriveId}/items/${@postmortemItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+releaseEvidence = fetch "/chats/${@releaseChatId}/messages/${@releaseMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
+output { postmortemEvidence: $postmortemEvidence, releaseEvidence: $releaseEvidence }

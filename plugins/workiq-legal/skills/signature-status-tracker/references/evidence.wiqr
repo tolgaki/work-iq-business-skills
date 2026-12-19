@@ -1,0 +1,5 @@
+wiqr/1.1
+params { certificateDriveId: string, certificateItemId: string, requestMessageId: string }
+certificateEvidence = fetch "/drives/${@certificateDriveId}/items/${@certificateItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+requestEvidence = fetch "/me/messages/${@requestMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { certificateEvidence: $certificateEvidence, requestEvidence: $requestEvidence }

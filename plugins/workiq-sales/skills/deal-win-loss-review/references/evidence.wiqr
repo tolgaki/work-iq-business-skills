@@ -1,0 +1,5 @@
+wiqr/1.1
+params { decisionMessageId: string, retrospectiveDriveId: string, retrospectiveItemId: string }
+decisionEvidence = fetch "/me/messages/${@decisionMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+retrospectiveEvidence = fetch "/drives/${@retrospectiveDriveId}/items/${@retrospectiveItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { decisionEvidence: $decisionEvidence, retrospectiveEvidence: $retrospectiveEvidence }

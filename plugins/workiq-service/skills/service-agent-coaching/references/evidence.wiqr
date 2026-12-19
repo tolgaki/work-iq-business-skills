@@ -1,0 +1,5 @@
+wiqr/1.1
+params { rubricDriveId: string, rubricItemId: string, reviewMessageId: string }
+rubricEvidence = fetch "/drives/${@rubricDriveId}/items/${@rubricItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+reviewEvidence = fetch "/me/messages/${@reviewMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { rubricEvidence: $rubricEvidence, reviewEvidence: $reviewEvidence }

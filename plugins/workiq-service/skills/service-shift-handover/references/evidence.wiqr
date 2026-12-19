@@ -1,0 +1,5 @@
+wiqr/1.1
+params { queueDriveId: string, queueItemId: string, handoverChatId: string, handoverMessageId: string }
+queueEvidence = fetch "/drives/${@queueDriveId}/items/${@queueItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+handoverEvidence = fetch "/chats/${@handoverChatId}/messages/${@handoverMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
+output { queueEvidence: $queueEvidence, handoverEvidence: $handoverEvidence }

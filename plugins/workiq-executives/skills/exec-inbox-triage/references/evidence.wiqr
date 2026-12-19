@@ -1,0 +1,5 @@
+wiqr/1.1
+params { requestMessageId: string, responseMessageId: string }
+requestEvidence = fetch "/me/messages/${@requestMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+responseEvidence = fetch "/me/messages/${@responseMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { requestEvidence: $requestEvidence, responseEvidence: $responseEvidence }

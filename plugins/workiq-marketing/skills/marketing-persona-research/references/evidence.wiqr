@@ -1,0 +1,5 @@
+wiqr/1.1
+params { interviewsDriveId: string, interviewsItemId: string, researchDriveId: string, researchItemId: string }
+interviewsEvidence = fetch "/drives/${@interviewsDriveId}/items/${@interviewsItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+researchEvidence = fetch "/drives/${@researchDriveId}/items/${@researchItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { interviewsEvidence: $interviewsEvidence, researchEvidence: $researchEvidence }

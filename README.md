@@ -4,24 +4,30 @@ Role-based AI plugins for six business functions: **Finance, Sales, Service, Leg
 
 Each plugin is a set of skills. A skill is a short, structured playbook that tells an AI assistant how to do one job well, such as building a close variance pack or preparing a board pack. Every skill gets its facts from your Microsoft 365 work data through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), and every skill drafts for your approval. Nothing is sent, posted or changed without you.
 
-The plugins work in **GitHub Copilot**, **Claude**, **ChatGPT** (and Codex) and **Gemini CLI**.
+Use the same playbooks in **GitHub Copilot**, **Claude**, **ChatGPT** (and Codex), **Gemini CLI** or an **Agent Plugins 1.0** host. Each job has a direct Work IQ workflow and a [Work IQ Recipes (WIQR) option](docs/recipes.md) for repeatable evidence reads on servers with `run_recipe`.
+
+## See the difference
+
+> The forecast says Contoso will sign Friday. Does the buyer agree?
+
+In a [worked example](docs/showcase.md), the seller's forecast says **Commit**, but the buyer's latest mail puts procurement review **after** Friday. The skill keeps the recorded category, flags the conflicting date with both sources, and drafts the question to resolve it. It doesn't change CRM or invent a probability.
+
+From a clone, run `npm run demo -- pipeline-risk-review` to see the prompt, direct request, WIQR dry-run request and decision check with synthetic IDs. No tenant, sign-in or package install required. [Try all six examples](docs/showcase.md) or [browse every skill and recipe](docs/skills-catalog.md).
 
 ## What's inside
 
-The plugins cover all 60 scenarios from the "10 scenarios across 6 functions" overview, plus 28 added skills: 88 in total.
+The plugins cover all 60 original scenarios plus 31 added skills: **91 jobs, 91 read-only recipes**.
 
 | Plugin | For | Skills | Examples |
 |---|---|---|---|
 | [`workiq-finance`](plugins/workiq-finance) | Controllers, FP&A, AP/AR, audit | 15 | Close variance packs, GL reconciliation, audit evidence, OpEx forecast |
 | [`workiq-sales`](plugins/workiq-sales) | Account executives, sales managers, bid teams | 15 | Customer-ready pitch, RFP compliance matrix, pipeline risk, QBRs |
-| [`workiq-service`](plugins/workiq-service) | Support agents, team leads, service ops | 14 | Case-intake briefs, root-cause diagnosis, SLA-risk triage |
-| [`workiq-legal`](plugins/workiq-legal) | In-house counsel, contract managers, paralegals | 15 | Playbook contract review, obligations tracker, case chronology |
-| [`workiq-executives`](plugins/workiq-executives) | Executives, chiefs of staff, executive assistants | 14 | Command center, inbox triage, board prep, decision briefs |
+| [`workiq-service`](plugins/workiq-service) | Support agents, team leads, service ops | 15 | Case intake, SLA risk, post-incident action verification |
+| [`workiq-legal`](plugins/workiq-legal) | In-house counsel, contract managers, paralegals | 16 | Playbook review, obligations, signature tracking |
+| [`workiq-executives`](plugins/workiq-executives) | Executives, chiefs of staff, executive assistants | 15 | Inbox triage, board prep, checking whether decisions still stand |
 | [`workiq-marketing`](plugins/workiq-marketing) | Campaign, product and field marketers | 15 | Launch kits, messaging governance, competitive response |
 
 See every skill in the [skills catalog](docs/skills-catalog.md).
-
-> **About the scenario list.** The source slide is cropped at the bottom. The last items in the Legal, Executives and Marketing columns are partly cut off but readable ("Regulatory gaps", "Out-of-office handoffs", "Post-launch readouts"), so they are included. Each column is treated as ten scenarios. If a column had more items below the crop, add them to the matching file in [`catalog/`](catalog) and run the build.
 
 ## How it works
 
@@ -104,14 +110,15 @@ See the [usage guide](docs/usage.md) for how skills are triggered, what the outp
 | ChatGPT desktop app and Codex | Marketplace (`.agents/plugins/marketplace.json`) | Yes | Official Work IQ plugin in ChatGPT; bundled `mcp.json` in Codex |
 | ChatGPT workspace | Admin imports this GitHub marketplace, or uploads a plugin ZIP | Yes | Official Work IQ plugin |
 | Gemini CLI | Extension (`gemini-extension.json`) | Yes | Bundled (`gemini-extension.json`) |
-| Gemini web app | Not covered | — | No route to install custom skills or MCP servers |
+| [Agent Plugins 1.0](docs/installation.md#standard-agent-plugins-and-agent-skills) | Plugin folder or extracted standard ZIP | Yes | Bundled `mcp.json` for local hosts |
 
 ## Repository layout
 
 ```text
 catalog/            Source of truth: one file per function (skills, prompts, Work IQ usage)
 scripts/build.mjs   Validates the catalog and generates every plugin, skill and manifest
-scripts/package.mjs Builds upload ZIPs for Claude.ai and ChatGPT into dist/
+scripts/package.mjs Builds Claude, ChatGPT and standard ZIPs into dist/
+scripts/recipes.mjs Generates direct paths and read-only WIQR from the same evidence roles
 scripts/*.test.mjs  Validator and packaging tests (npm test)
 plugins/<name>/     Generated plugin (do not edit by hand)
   plugin.json         Agent Plugins manifest (Copilot, VS Code, ChatGPT, Codex)
@@ -120,6 +127,7 @@ plugins/<name>/     Generated plugin (do not edit by hand)
   .mcp.json           Claude Code MCP config for Work IQ
   gemini-extension.json, GEMINI.md   Gemini CLI extension
   skills/<skill>/SKILL.md            The skills (Agent Skills format)
+  skills/<skill>/references/evidence.wiqr   Optional Work IQ recipe
 .github/plugin/     Copilot marketplace
 .claude-plugin/     Claude Code marketplace
 .agents/plugins/    ChatGPT and Codex marketplace

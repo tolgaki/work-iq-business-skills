@@ -5,7 +5,7 @@ Finance skills for controllers, FP&A, accounts payable and receivable, and audit
 
 **For:** Controllers, FP&A analysts, AP/AR and revenue teams, internal audit and procurement finance.
 
-This plugin has **15 skills**: 10 cover the original Finance scenarios and 5 are additions. Every skill grounds its work in Microsoft 365 through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and drafts for your approval. Nothing is sent or changed without you.
+This plugin has **15 skills**: 10 cover the original Finance scenarios and 5 are additions. Use direct [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) reads or [Work IQ Recipes](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) for repeatable evidence checks. Nothing is sent or changed without you.
 
 ## Skills
 
@@ -38,6 +38,7 @@ You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/wo
 | Claude.ai and Claude Desktop | Upload the skill ZIPs from `node scripts/package.mjs` and add the Work IQ connector |
 | ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-business-skills`, then install **Work IQ Finance** from the Plugins Directory |
 | Gemini CLI | `gemini extensions install ./plugins/workiq-finance` from a clone of this repository |
+| Agent Plugins 1.0 | Load the plugin folder or extract `dist/standard/workiq-finance.zip` |
 
 Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md).
 

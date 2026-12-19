@@ -1,0 +1,5 @@
+wiqr/1.1
+params { proposedDriveId: string, proposedItemId: string, standardDriveId: string, standardItemId: string }
+proposedEvidence = fetch "/drives/${@proposedDriveId}/items/${@proposedItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+standardEvidence = fetch "/drives/${@standardDriveId}/items/${@standardItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { proposedEvidence: $proposedEvidence, standardEvidence: $standardEvidence }

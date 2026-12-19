@@ -1,0 +1,5 @@
+wiqr/1.1
+params { planDriveId: string, planItemId: string, buyerMessageId: string }
+planEvidence = fetch "/drives/${@planDriveId}/items/${@planItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+buyerEvidence = fetch "/me/messages/${@buyerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { planEvidence: $planEvidence, buyerEvidence: $buyerEvidence }

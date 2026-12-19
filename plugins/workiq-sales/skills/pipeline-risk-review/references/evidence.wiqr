@@ -1,0 +1,5 @@
+wiqr/1.1
+params { forecastDriveId: string, forecastItemId: string, buyerMessageId: string }
+forecastEvidence = fetch "/drives/${@forecastDriveId}/items/${@forecastItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+buyerEvidence = fetch "/me/messages/${@buyerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { forecastEvidence: $forecastEvidence, buyerEvidence: $buyerEvidence }

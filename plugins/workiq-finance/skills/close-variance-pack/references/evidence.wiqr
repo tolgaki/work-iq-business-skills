@@ -1,0 +1,5 @@
+wiqr/1.1
+params { ledgerDriveId: string, ledgerItemId: string, ownerMessageId: string }
+ledgerEvidence = fetch "/drives/${@ledgerDriveId}/items/${@ledgerItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+ownerEvidence = fetch "/me/messages/${@ownerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { ledgerEvidence: $ledgerEvidence, ownerEvidence: $ownerEvidence }

@@ -1,0 +1,5 @@
+wiqr/1.1
+params { invoiceDriveId: string, invoiceItemId: string, disputeMessageId: string }
+invoiceEvidence = fetch "/drives/${@invoiceDriveId}/items/${@invoiceItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+disputeEvidence = fetch "/me/messages/${@disputeMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { invoiceEvidence: $invoiceEvidence, disputeEvidence: $disputeEvidence }

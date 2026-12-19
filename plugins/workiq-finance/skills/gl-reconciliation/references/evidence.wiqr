@@ -1,0 +1,5 @@
+wiqr/1.1
+params { generalLedgerDriveId: string, generalLedgerItemId: string, subledgerDriveId: string, subledgerItemId: string }
+generalLedgerEvidence = fetch "/drives/${@generalLedgerDriveId}/items/${@generalLedgerItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+subledgerEvidence = fetch "/drives/${@subledgerDriveId}/items/${@subledgerItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { generalLedgerEvidence: $generalLedgerEvidence, subledgerEvidence: $subledgerEvidence }

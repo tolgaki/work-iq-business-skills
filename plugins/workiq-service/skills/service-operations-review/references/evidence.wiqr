@@ -1,0 +1,5 @@
+wiqr/1.1
+params { metricsDriveId: string, metricsItemId: string, incidentChatId: string, incidentMessageId: string }
+metricsEvidence = fetch "/drives/${@metricsDriveId}/items/${@metricsItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+incidentEvidence = fetch "/chats/${@incidentChatId}/messages/${@incidentMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
+output { metricsEvidence: $metricsEvidence, incidentEvidence: $incidentEvidence }

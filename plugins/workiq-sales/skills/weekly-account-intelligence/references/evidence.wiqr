@@ -1,0 +1,5 @@
+wiqr/1.1
+params { customerMessageId: string, reviewEventId: string }
+customerEvidence = fetch "/me/messages/${@customerMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+reviewEvidence = fetch "/me/events/${@reviewEventId}?$select=id,subject,start,end,organizer,isCancelled,webLink"
+output { customerEvidence: $customerEvidence, reviewEvidence: $reviewEvidence }

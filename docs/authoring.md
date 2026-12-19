@@ -26,6 +26,8 @@ All plugin content is generated from `catalog/*.mjs`. Edit the catalog, never th
 | `description` | Yes | 120 to 1,024 characters. Say **what** the skill does and **when** to use it, with phrases people actually say. Hosts route on this text, so it matters most. No angle brackets. |
 | `persona` | No | Overrides the plugin persona for this skill. |
 | `inputs` | Yes | What the skill may need from the user. It asks only for what Work IQ can't supply. |
+| `evidence` | Yes | Two distinct roles for an optional joint read, e.g. `["forecast:file", "buyer:mail"]`. Use lower camel case plus `:file`, `:mail`, `:event` or `:chat`. No code or paths. Files return metadata only. |
+| `check` | Yes | A job-specific decision rule: what would invalidate a conclusion, which source controls, or how to reconcile measurements. |
 | `workiqValue` | No | One or two sentences on why Work IQ makes this skill better. |
 | `workiq` | Yes | List of `{ tool, use, example, approval, effect }`. Must include `ask` or `retrieve`. Write tools need `approval: true` and an `effect`: `saves-mail-draft`, `creates-private-item`, `sends-mail`, `publishes`, `sends-invitations` or `changes-setting`. |
 | `steps` | Yes | Numbered workflow, four to seven concrete steps. |
@@ -42,7 +44,8 @@ Create `catalog/<id>.mjs` exporting a default object with `id`, `order`, `vertic
 ## Work IQ rules the build enforces
 
 - Use only tools in the [Work IQ tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference). For CRM, ticketing or billing data use `retrieve` with `GraphConnectors`, or `search_paths` and `call_function`.
-- Read every file with `ask` (`fileUrls`) or `retrieve`. Never use `fetch_blob` (raw Base64 bytes), `discover` or `run_recipe` (undocumented).
+- Use native file content where available. Never treat `fetch_blob` bytes, a search hit or a delegated answer as proof of completeness. Do not add arbitrary `run_recipe` rows. [WIQR](recipes.md) is generated alongside the direct paths; inspect both with `npm run demo -- <name>`.
+- For availability use the catalog shorthand `getSchedule`, rendered as the fixed read-only `/me/calendar/getSchedule` action. Do not use it for bookings.
 - Keep Graph examples under `/me`, `/users` or `/sites`, and use date filters with a UTC offset.
 - Describe writes by their real effect. Only mail saved to Drafts is a draft; channel posts publish and meetings with attendees send invitations.
 

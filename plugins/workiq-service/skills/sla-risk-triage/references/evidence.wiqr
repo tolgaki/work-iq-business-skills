@@ -1,0 +1,5 @@
+wiqr/1.1
+params { queueDriveId: string, queueItemId: string, escalationMessageId: string }
+queueEvidence = fetch "/drives/${@queueDriveId}/items/${@queueItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+escalationEvidence = fetch "/me/messages/${@escalationMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { queueEvidence: $queueEvidence, escalationEvidence: $escalationEvidence }

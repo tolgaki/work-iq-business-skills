@@ -5,7 +5,7 @@ Customer service skills for support agents, team leads, escalation engineers and
 
 **For:** Support agents, team leads and service managers, escalation and incident engineers, knowledge managers and service operations analysts.
 
-This plugin has **14 skills**: 10 cover the original Service scenarios and 4 are additions. Every skill grounds its work in Microsoft 365 through [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and drafts for your approval. Nothing is sent or changed without you.
+This plugin has **15 skills**: 10 cover the original Service scenarios and 5 are additions. Use direct [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) reads or [Work IQ Recipes](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/recipes.md) for repeatable evidence checks. Nothing is sent or changed without you.
 
 ## Skills
 
@@ -25,6 +25,7 @@ This plugin has **14 skills**: 10 cover the original Service scenarios and 4 are
 | [`case-to-knowledge-article`](skills/case-to-knowledge-article/SKILL.md) | _Added_ | Turns resolved cases into draft knowledge articles, and finds gaps where agents keep solving the same problem without an article. |
 | [`major-incident-comms`](skills/major-incident-comms/SKILL.md) | _Added_ | Drafts customer and internal status updates during an outage or major incident, consistent with the latest engineering facts. |
 | [`customer-health-digest`](skills/customer-health-digest/SKILL.md) | _Added_ | Summarises one account's service health for its account team: open cases, escalations, sentiment, SLA misses and risks to the renewal. |
+| [`incident-action-verification`](skills/incident-action-verification/SKILL.md) | _Added_ | Checks whether corrective actions from an incident review shipped and passed their agreed tests. |
 
 ## Install
 
@@ -37,6 +38,7 @@ You need Work IQ access first. See [Prerequisites](https://github.com/tolgaki/wo
 | Claude.ai and Claude Desktop | Upload the skill ZIPs from `node scripts/package.mjs` and add the Work IQ connector |
 | ChatGPT and Codex | `codex plugin marketplace add tolgaki/work-iq-business-skills`, then install **Work IQ Service** from the Plugins Directory |
 | Gemini CLI | `gemini extensions install ./plugins/workiq-service` from a clone of this repository |
+| Agent Plugins 1.0 | Load the plugin folder or extract `dist/standard/workiq-service.zip` |
 
 Full, per-host steps: [Installation guide](https://github.com/tolgaki/work-iq-business-skills/blob/main/docs/installation.md).
 

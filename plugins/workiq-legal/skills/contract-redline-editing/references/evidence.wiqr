@@ -1,0 +1,5 @@
+wiqr/1.1
+params { currentDraftDriveId: string, currentDraftItemId: string, instructionsMessageId: string }
+currentDraftEvidence = fetch "/drives/${@currentDraftDriveId}/items/${@currentDraftItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+instructionsEvidence = fetch "/me/messages/${@instructionsMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { currentDraftEvidence: $currentDraftEvidence, instructionsEvidence: $instructionsEvidence }

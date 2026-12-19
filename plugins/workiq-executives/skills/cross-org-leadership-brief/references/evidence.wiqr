@@ -1,0 +1,5 @@
+wiqr/1.1
+params { updateDriveId: string, updateItemId: string, dependencyChatId: string, dependencyMessageId: string }
+updateEvidence = fetch "/drives/${@updateDriveId}/items/${@updateItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+dependencyEvidence = fetch "/chats/${@dependencyChatId}/messages/${@dependencyMessageId}?$select=id,createdDateTime,lastModifiedDateTime,from,body"
+output { updateEvidence: $updateEvidence, dependencyEvidence: $dependencyEvidence }

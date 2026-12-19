@@ -1,0 +1,5 @@
+wiqr/1.1
+params { reportMessageId: string, entitlementDriveId: string, entitlementItemId: string }
+reportEvidence = fetch "/me/messages/${@reportMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+entitlementEvidence = fetch "/drives/${@entitlementDriveId}/items/${@entitlementItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { reportEvidence: $reportEvidence, entitlementEvidence: $entitlementEvidence }

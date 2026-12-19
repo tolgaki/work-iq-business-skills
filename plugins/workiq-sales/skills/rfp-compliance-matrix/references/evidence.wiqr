@@ -1,0 +1,5 @@
+wiqr/1.1
+params { solicitationDriveId: string, solicitationItemId: string, clarificationMessageId: string }
+solicitationEvidence = fetch "/drives/${@solicitationDriveId}/items/${@solicitationItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+clarificationEvidence = fetch "/me/messages/${@clarificationMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { solicitationEvidence: $solicitationEvidence, clarificationEvidence: $clarificationEvidence }

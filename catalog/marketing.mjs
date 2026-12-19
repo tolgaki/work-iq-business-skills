@@ -32,6 +32,8 @@ export default {
   skills: [
     {
       name: "campaign-asset-production",
+      evidence: ["brief:file", "claims:file"],
+      check: "Check each channel variant against the approved offer, qualifiers, audience and expiry. Keep required disclosures next to the claim.",
       scenario: "Campaign asset production",
       title: "Campaign asset production",
       summary: "Drafts on-brief campaign assets, such as emails, ads, social posts and landing copy, from the approved brief, messaging house and brand rules.",
@@ -47,7 +49,7 @@ export default {
         "The brief, the approved messaging house, the brand guide and the proof points all sit on SharePoint, and the last-minute changes sit in Teams threads. Work IQ pulls the approved versions and recent decisions, so drafts start on-message instead of from a blank page.",
       workiq: [
         { tool: "retrieve", use: "Find the campaign brief, messaging house, brand voice guide and approved proof points.", example: "Q1 Contoso Analytics nurture campaign brief and approved messaging house (capabilities: OneDriveAndSharePoint)" },
-        { tool: "ask", use: "Find recent changes to the brief or messaging agreed in meetings and chats.", example: "What changes to the Analytics campaign messaging were agreed in the last two weeks? Cite meetings or chats." },
+        { tool: "retrieve", use: "Find recent changes to the brief or messaging agreed in meetings and chats.", example: "What changes to the Analytics campaign messaging were agreed in the last two weeks? Cite meetings or chats." },
         { tool: "ask", use: "Read the brief, messaging house or a previous high-performing asset in full by passing the file in fileUrls.", example: "Summarise the key message, pillars, proof points and mandatory terms in this messaging house (fileUrls: the messaging house link)" },
       ],
       steps: [
@@ -79,6 +81,8 @@ export default {
     },
     {
       name: "launch-kit-builder",
+      evidence: ["plan:file", "decision:mail"],
+      check: "Verify release gate, geography, availability and embargo against the release owner. Split internal enablement from publishable copy.",
       scenario: "Launch kits",
       title: "Launch kit builder",
       summary: "Assembles a complete product launch kit, including positioning, FAQ, sales enablement and channel assets, from launch decisions and approved materials.",
@@ -93,7 +97,7 @@ export default {
         "Launch decisions are made in meetings, pricing is settled in email, and the positioning doc changes in Teams. Work IQ brings the latest agreed version of each together, so the kit reflects what was actually decided, and shows what is still open.",
       workiq: [
         { tool: "retrieve", use: "Find the positioning doc, messaging house, pricing sheet, product specs and the previous launch kit.", example: "Contoso Copilot add-on positioning, pricing and the last launch kit template (capabilities: OneDriveAndSharePoint)" },
-        { tool: "ask", use: "Summarise launch decisions from meetings and chats: date, tier, pricing, naming, availability.", example: "What was decided about naming, pricing and GA date for the Copilot add-on? Cite meeting recaps." },
+        { tool: "retrieve", use: "Summarise launch decisions from meetings and chats: date, tier, pricing, naming, availability.", example: "What was decided about naming, pricing and GA date for the Copilot add-on? Cite meeting recaps." },
         { tool: "retrieve", use: "Find open questions and unresolved risks raised by product, legal or sales in the launch channel.", example: "Unresolved questions about the Copilot add-on launch (capabilities: TeamsMessages)" },
         { tool: "ask", use: "Read the template and key source documents in full by passing them in fileUrls.", example: "List the sections and required fields in this launch kit template (fileUrls: the template link on the PMM site)" },
       ],
@@ -125,6 +129,8 @@ export default {
     },
     {
       name: "messaging-governance-review",
+      evidence: ["copy:file", "guidelines:file"],
+      check: "Compare exact wording and implied promises to the current guide. Distinguish stylistic edits from claims needing new approval.",
       scenario: "Messaging governance",
       title: "Messaging governance review",
       summary: "Checks drafts against the approved messaging house, brand rules and claims register, and flags off-message or unsubstantiated content.",
@@ -139,7 +145,7 @@ export default {
         "The messaging house, naming guide and claims register are usually on a SharePoint site, but approvals and exceptions live in email. Work IQ finds the current version and any approved exceptions, so the review follows today's rules and not last year's.",
       workiq: [
         { tool: "retrieve", use: "Find the current messaging house, naming guide, brand voice guide and claims register.", example: "Approved messaging house and product naming guidelines for Contoso Analytics (capabilities: OneDriveAndSharePoint)" },
-        { tool: "ask", use: "Find recent messaging decisions and approved exceptions.", example: "Has brand approved using 'AI-powered' in Analytics headlines? Cite the approval." },
+        { tool: "retrieve", use: "Find recent messaging decisions and approved exceptions.", example: "Has brand approved using 'AI-powered' in Analytics headlines? Cite the approval." },
         { tool: "ask", use: "Read the draft or the standard documents in full by passing them in fileUrls.", example: "Return the full text of this press release draft (fileUrls: the linked draft)" },
       ],
       steps: [
@@ -169,6 +175,8 @@ export default {
     },
     {
       name: "campaign-optimization",
+      evidence: ["metrics:file", "change:chat"],
+      check: "Compare mature cohorts with matching attribution windows. Check sample size, spend and conversion denominators before proposing a controlled test.",
       scenario: "Campaign optimization",
       title: "Campaign optimisation",
       summary: "Diagnoses in-flight campaign performance against goals and recommends budget, audience, creative and channel changes with evidence.",
@@ -187,7 +195,7 @@ export default {
         { tool: "search_paths", use: "Find a connector path for campaign or lead records when the record IDs or fields are needed exactly.", example: "marketing automation campaign performance" },
         { tool: "call_function", use: "Read the connector records found with search_paths, after checking their fields with get_schema.", example: "Campaign performance records for 'Analytics nurture' from the connector path returned by search_paths" },
         { tool: "retrieve", use: "Find the brief with goals, the latest performance reports and the test plan.", example: "Analytics nurture campaign brief and weekly performance report (capabilities: OneDriveAndSharePoint)" },
-        { tool: "ask", use: "Find agency updates, sales feedback on lead quality and decisions already made about the campaign.", example: "What have sales and the agency said about lead quality from the Analytics campaign this month?" },
+        { tool: "retrieve", use: "Find agency updates, sales feedback on lead quality and decisions already made about the campaign.", example: "What have sales and the agency said about lead quality from the Analytics campaign this month?" },
         { tool: "ask", use: "Read the performance export or dashboard extract by passing the workbook in fileUrls.", example: "Return spend, leads and CPL by channel and week from this workbook (fileUrls: the weekly performance workbook)" },
       ],
       steps: [
@@ -220,6 +228,8 @@ export default {
     },
     {
       name: "content-drift-audit",
+      evidence: ["published:file", "baseline:file"],
+      check: "Check the live version, locale and effective date. An outdated indexed copy is not proof that a page is still wrong.",
       scenario: "Content drift audits",
       title: "Content drift audit",
       summary: "Finds published and in-use content that has drifted from current messaging, naming, pricing or product facts, and prioritises fixes.",
@@ -235,7 +245,7 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Find content in scope and the current standards.", example: "Sales decks and datasheets mentioning Contoso Insights in the Field Enablement site (capabilities: OneDriveAndSharePoint)" },
         { tool: "call_function", use: "Search a known site's document library for outdated terms or old product names, then filter by last modified date.", example: "/sites/{site-id}/drive/root/search(q='Contoso Insights')" },
-        { tool: "ask", use: "Find the decisions that changed messaging, naming or pricing, and their effective dates.", example: "When was Contoso Insights renamed to Contoso Analytics, and who approved it?" },
+        { tool: "retrieve", use: "Find the decisions that changed messaging, naming or pricing, and their effective dates.", example: "When was Contoso Insights renamed to Contoso Analytics, and who approved it?" },
         { tool: "ask", use: "Read each asset's text by passing it in fileUrls and check it against the change list.", example: "Quote every mention of product names, prices and claims in this deck, with slide numbers (fileUrls: the Q2 partner pitch deck)" },
       ],
       steps: [
@@ -265,6 +275,8 @@ export default {
     },
     {
       name: "campaign-command-center",
+      evidence: ["tracker:file", "blocker:chat"],
+      check: "Reconcile committed and actual spend without double counting. Report last refresh and blockers against each launch gate.",
       scenario: "Campaign command center",
       title: "Campaign command centre",
       summary: "Gives one live view of every active campaign: status, milestones, blockers, approvals, spend and owners.",
@@ -279,9 +291,9 @@ export default {
         "Campaign status is scattered across a tracker, approval emails, agency threads and Teams channels. Work IQ reads them together, so blockers and pending approvals show up before a launch date slips.",
       workiq: [
         { tool: "retrieve", use: "Find the campaign tracker, marketing calendar and budget sheet.", example: "FY27 Q1 campaign tracker and marketing calendar (capabilities: OneDriveAndSharePoint)" },
-        { tool: "ask", use: "Find blockers, delays and pending approvals in mail and campaign channels over the last 14 days.", example: "Which campaign assets are waiting for legal or brand approval this week? Cite the threads." },
+        { tool: "retrieve", use: "Find blockers, delays and pending approvals in mail and campaign channels over the last 14 days.", example: "Which campaign assets are waiting for legal or brand approval this week? Cite the threads." },
         { tool: "retrieve", use: "Read live status and spend from connected marketing automation or project systems. If no connector returns data, use the tracker and say so.", example: "Active campaign status, budget and spend to date (capabilities: GraphConnectors, strategy: copilot)" },
-        { tool: "call_function", use: "Check approvers' availability when an approval is on the critical path.", example: "Free/busy for the brand approver from 2026-12-10T08:00:00-08:00 to 2026-12-10T18:00:00-08:00" },
+        { tool: "getSchedule", use: "Check approvers' availability when an approval is on the critical path.", example: "Free/busy for the brand approver from 2026-12-10T08:00:00-08:00 to 2026-12-10T18:00:00-08:00" },
       ],
       steps: [
         "List active and upcoming campaigns with owner, stage, launch date and budget.",
@@ -309,6 +321,8 @@ export default {
     },
     {
       name: "event-command-center",
+      evidence: ["runbook:file", "confirmation:mail"],
+      check: "Confirm venue time zone, capacity, speaker commitments and fallback owner. Registrations are not attendance.",
       scenario: "Event command center",
       title: "Event command centre",
       summary: "Runs an event from one view: logistics, speakers, content, registrations, risks and follow-ups, before, during and after the event.",
@@ -323,7 +337,7 @@ export default {
         "Events run on email with venues, agencies and speakers, plus a busy Teams channel. Work IQ pulls the latest confirmations, changes and open issues, so the team sees what is confirmed and what is not.",
       workiq: [
         { tool: "retrieve", use: "Find the event plan, run-of-show, budget and speaker tracker.", example: "Contoso Summit 2027 run-of-show and speaker tracker (capabilities: OneDriveAndSharePoint)" },
-        { tool: "ask", use: "Find speaker confirmations, venue and vendor issues and changes in mail and the event channel.", example: "Which Summit speakers have not confirmed or sent slides? Cite emails." },
+        { tool: "retrieve", use: "Find speaker confirmations, venue and vendor issues and changes in mail and the event channel.", example: "Which Summit speakers have not confirmed or sent slides? Cite emails." },
         { tool: "retrieve", use: "Read registration and attendance from a connected event, registration or CRM system. If no connector returns data, ask for an export.", example: "Contoso Summit 2027 registrations by segment and check-ins (capabilities: GraphConnectors, strategy: copilot)" },
         { tool: "fetch", use: "Read rehearsals and sessions on the user's calendar for the event window, 100 at a time.", example: "/me/calendarView?startDateTime=2027-02-22T00:00:00-08:00&endDateTime=2027-03-06T00:00:00-08:00&$top=100" },
         { tool: "create_entity", use: "Optionally create a rehearsal or check-in meeting with the speakers as attendees, only after the user approves the invitation list.", example: "Create 'Summit keynote rehearsal' at 2027-03-03T10:00:00-08:00 with the keynote speakers invited", approval: true, effect: "sends-invitations" },
@@ -359,6 +373,8 @@ export default {
     },
     {
       name: "marketing-customer-signal-synthesis",
+      evidence: ["research:file", "feedback:mail"],
+      check: "Separate first-hand evidence from repeated field summaries. Count unique accounts and include disconfirming signals.",
       scenario: "Customer-signal synthesis",
       title: "Customer-signal synthesis",
       summary: "Synthesises what customers are saying, from field feedback, support themes, win-loss notes and research, into themes that shape messaging and campaigns.",
@@ -372,7 +388,7 @@ export default {
       workiqValue:
         "Real customer language is spread across seller notes in Teams, customer meeting recaps, support escalations and research decks. Work IQ collects it with sources and dates, so themes are backed by real quotes rather than anecdotes.",
       workiq: [
-        { tool: "ask", use: "Find customer feedback and objections raised by the field in mail, chats and meeting recaps.", example: "What objections have customers raised about Contoso Analytics pricing in the last 90 days? Cite sources." },
+        { tool: "retrieve", use: "Find customer feedback and objections raised by the field in mail, chats and meeting recaps.", example: "What objections have customers raised about Contoso Analytics pricing in the last 90 days? Cite sources." },
         { tool: "retrieve", use: "Find research reports, survey results, win-loss analyses and event feedback.", example: "Contoso Analytics win-loss analysis and customer survey results FY26 (capabilities: OneDriveAndSharePoint)" },
         { tool: "retrieve", use: "Find seller and partner feedback in Teams channels and chats.", example: "Customer feedback on Contoso Analytics pricing in field channels (capabilities: TeamsMessages)" },
         { tool: "retrieve", use: "Read connected CRM, survey or support records. If no connector returns data, say the theme counts exclude those sources.", example: "Survey verbatims and opportunity loss reasons for Contoso Analytics, last 90 days (capabilities: GraphConnectors, strategy: copilot)" },
@@ -407,6 +423,8 @@ export default {
     },
     {
       name: "marketing-competitive-response",
+      evidence: ["announcement:file", "analysis:mail"],
+      check: "Verify public competitor claims against the original dated source. Keep internal speculation out of comparative copy.",
       scenario: "Competitive response",
       title: "Competitive response",
       summary: "Assesses a competitor move and drafts the marketing response: positioning, talking points, proof and recommended actions.",
@@ -421,7 +439,7 @@ export default {
         "The best competitive intelligence is internal: what sellers hear in deals, what analysts said in briefings, past battlecards and what worked last time. Work IQ brings that together so the response is grounded in field reality, not only the competitor's press release.",
       workiq: [
         { tool: "retrieve", use: "Find current battlecards, competitive analyses and past responses.", example: "Fabrikam battlecard and competitive response from their last pricing change (capabilities: OneDriveAndSharePoint)" },
-        { tool: "ask", use: "Find what sellers, partners and analysts are saying about the competitor move.", example: "What are sellers hearing from customers about Fabrikam's new free tier? Cite chats and emails." },
+        { tool: "retrieve", use: "Find what sellers, partners and analysts are saying about the competitor move.", example: "What are sellers hearing from customers about Fabrikam's new free tier? Cite chats and emails." },
         { tool: "list_agents", use: "Find a competitive intelligence Copilot agent, if the organisation has one.", example: "Agents for competitive intelligence" },
         { tool: "ask", use: "Ask the competitive agent for structured context, when available.", example: "Summarise Fabrikam's positioning versus Contoso Analytics (agentId set)" },
       ],
@@ -456,6 +474,8 @@ export default {
     },
     {
       name: "post-launch-readout",
+      evidence: ["goals:file", "results:file"],
+      check: "Freeze the pre-launch baseline and attribution window. Separate observed lift from causal impact and immature conversions.",
       scenario: "Post-launch readouts",
       title: "Post-launch readout",
       summary: "Writes a post-launch readout: results against goals, what worked, what did not, field and customer reaction, and lessons for next time.",
@@ -472,7 +492,7 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Find the launch plan with goals, performance reports and coverage summaries.", example: "Spring release launch plan, KPIs and 30-day results report (capabilities: OneDriveAndSharePoint)" },
         { tool: "retrieve", use: "Read pipeline, lead and web traffic results from connected marketing automation, analytics or CRM systems. If no connector returns data, mark those KPIs **Not measured** or ask for an export.", example: "Spring release pipeline, leads and trial sign-ups since launch (capabilities: GraphConnectors, strategy: copilot)" },
-        { tool: "ask", use: "Summarise field and customer reaction and execution issues from mail, chats and meetings.", example: "What went well and badly in the spring launch? Cite the launch channel and retro notes." },
+        { tool: "retrieve", use: "Summarise field and customer reaction and execution issues from mail, chats and meetings.", example: "What went well and badly in the spring launch? Cite the launch channel and retro notes." },
         { tool: "ask", use: "Read the results workbook or retro notes by passing them in fileUrls.", example: "Return each KPI with goal, result and date from this workbook (fileUrls: the launch results workbook)" },
       ],
       steps: [
@@ -503,6 +523,8 @@ export default {
     },
     {
       name: "content-calendar-planner",
+      evidence: ["calendar:file", "approval:mail"],
+      check: "Match each asset to audience, embargo, review lead time and owner capacity. Proposed slots are not publication approvals.",
       title: "Content calendar planner",
       summary: "Builds or updates the marketing content calendar from launches, campaigns, events and team capacity, and flags conflicts and gaps.",
       description:
@@ -516,8 +538,8 @@ export default {
         "Launch dates move in product meetings, event dates sit in calendars and content owners' capacity shows in their schedules. Work IQ brings these together, so the calendar reflects real dates and real capacity.",
       workiq: [
         { tool: "retrieve", use: "Find the launch roadmap, campaign plans and existing content calendar.", example: "Q1 launch roadmap and marketing content calendar (capabilities: OneDriveAndSharePoint)" },
-        { tool: "ask", use: "Find recent date changes for launches and events.", example: "Have any Q1 launch or event dates moved in the last month? Cite the decisions." },
-        { tool: "call_function", use: "Check content owners' availability around key dates.", example: "Free/busy for the content team from 2027-02-08T00:00:00-08:00 to 2027-02-13T00:00:00-08:00" },
+        { tool: "retrieve", use: "Find recent date changes for launches and events.", example: "Have any Q1 launch or event dates moved in the last month? Cite the decisions." },
+        { tool: "getSchedule", use: "Check content owners' availability around key dates.", example: "Free/busy for the content team from 2027-02-08T00:00:00-08:00 to 2027-02-13T00:00:00-08:00" },
         { tool: "create_entity", use: "Optionally create private holds on the user's own calendar for key publish dates, without attendees, only after approval.", example: "Create 'Analytics launch blog publish' at 2027-03-15T09:00:00-07:00 without attendees, shown as free", approval: true, effect: "creates-private-item" },
         { tool: "create_entity", use: "Optionally create a planning check-in meeting with content owners invited, only after the user approves the invitation list.", example: "Create 'Q1 content calendar review' at 2027-01-12T10:00:00-08:00 with the content team invited", approval: true, effect: "sends-invitations" },
       ],
@@ -526,7 +548,7 @@ export default {
         "Place campaigns and content pieces with owner, channel and due date.",
         "Check for clashes, overloaded owners, empty weeks and content with no clear theme.",
         "Propose changes to balance the calendar and cover gaps.",
-        "Offer private calendar holds for approved publish dates. These have no attendees and only the user sees them.",
+        "Offer calendar holds marked private for approved publish dates. No invitations are sent; delegate access may still apply.",
         "If the team needs a review meeting, ask: 'Send invitations for this check-in now to these people? Each of them gets the invitation immediately.'",
       ],
       output: [
@@ -545,6 +567,8 @@ export default {
     },
     {
       name: "press-and-analyst-briefing-prep",
+      evidence: ["interview:event", "lines:file"],
+      check: "Verify embargo and on-record status. Use approved lines only and provide a holding response for unapproved topics.",
       title: "Press and analyst briefing prep",
       summary: "Prepares a spokesperson for a press interview or analyst briefing with background, likely questions, approved answers and history with the contact.",
       description:
@@ -557,7 +581,7 @@ export default {
       workiqValue:
         "History with a journalist or analyst lives in past briefing notes, agency emails and inquiry follow-ups. Work IQ finds it, so the spokesperson knows what was said before, what was promised and which questions are still open.",
       workiq: [
-        { tool: "ask", use: "Find prior interactions, commitments and open follow-ups with the contact or firm.", example: "Past briefings and follow-ups with the analyst covering us at Northwind Research. Cite notes and emails." },
+        { tool: "retrieve", use: "Find prior interactions, commitments and open follow-ups with the contact or firm.", example: "Past briefings and follow-ups with the analyst covering us at Northwind Research. Cite notes and emails." },
         { tool: "retrieve", use: "Find approved messaging, the press release, Q&A and agency briefing notes.", example: "Analytics launch press release, approved Q&A and agency briefing doc" },
         { tool: "fetch", use: "Read the calendar event for attendees and logistics, passing the task intent as query.", example: "/me/events/{event-id}" },
       ],
@@ -589,6 +613,8 @@ export default {
     },
     {
       name: "marketing-persona-research",
+      evidence: ["interviews:file", "research:file"],
+      check: "State sample and selection bias. Separate observed needs from hypotheses; do not infer sensitive attributes.",
       title: "Persona and segment research",
       summary: "Builds or refreshes buyer personas and segment profiles from research, customer conversations and field knowledge.",
       description:
@@ -602,7 +628,7 @@ export default {
         "Persona decks get stale while sellers and customer success hear the real story every week. Work IQ compares the documented persona with recent customer conversations, so updates are based on evidence.",
       workiq: [
         { tool: "retrieve", use: "Find current persona documents and segment research.", example: "Mid-market IT decision maker persona and FY26 segment research (capabilities: OneDriveAndSharePoint)" },
-        { tool: "ask", use: "Find what buyers in this segment care about, from meeting recaps and seller notes.", example: "What do mid-market IT directors ask about in Contoso Analytics evaluations? Cite meetings and chats." },
+        { tool: "retrieve", use: "Find what buyers in this segment care about, from meeting recaps and seller notes.", example: "What do mid-market IT directors ask about in Contoso Analytics evaluations? Cite meetings and chats." },
         { tool: "retrieve", use: "Read role and segment data from connected CRM or survey systems. If no connector returns data, say the persona rests on documents and conversations only.", example: "Opportunity contact roles and survey responses for mid-market IT buyers (capabilities: GraphConnectors, strategy: copilot)" },
       ],
       steps: [
@@ -631,6 +657,8 @@ export default {
     },
     {
       name: "webinar-follow-up",
+      evidence: ["session:event", "attendance:file"],
+      check: "Check current purpose-specific permission and suppression at handoff, not just registration. Keep service responses separate from promotion.",
       title: "Webinar and event follow-up",
       summary: "Turns a webinar or event into follow-ups: session recap, attendee questions, hot leads for sales and tailored follow-up drafts.",
       description:
@@ -643,23 +671,22 @@ export default {
       workiqValue:
         "The recording, transcript, Q&A and chat are in Teams, and account context is in sellers' mail. Work IQ pulls them together, so follow-ups answer what people actually asked and sales gets leads with context.",
       workiq: [
-        { tool: "ask", use: "Summarise the session and list attendee questions from the transcript, Q&A and chat.", example: "Summarise the Analytics webinar on 2026-11-12T09:00:00-08:00 and list all attendee questions" },
+        { tool: "retrieve", use: "Summarise the session and list attendee questions from the transcript, Q&A and chat.", example: "Summarise the Analytics webinar on 2026-11-12T09:00:00-08:00 and list all attendee questions" },
         { tool: "retrieve", use: "Find the deck, recording link and approved answers to common questions.", example: "Analytics webinar deck and FAQ (capabilities: OneDriveAndSharePoint)" },
         { tool: "retrieve", use: "Read registrants, attendance, consent status and lead records from connected registration, marketing automation or CRM systems. If no connector returns data, ask for the registration export.", example: "Analytics webinar registrants, attendance and opt-in status (capabilities: GraphConnectors, strategy: copilot)" },
-        { tool: "create_entity", use: "Optionally save one follow-up email per segment as a draft in the user's Outlook Drafts folder, only after approval. Nothing is sent.", example: "/me/messages with subject 'Thanks for joining the Analytics webinar' and the opted-in contacts in Bcc", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
         "Find the session and its recap, transcript, Q&A and chat.",
         "Write the recap and list questions with suggested answers from approved material.",
-        "Group attendees into the follow-up segments the user chose, and drop anyone without known marketing consent.",
+        "Check current channel and purpose opt-in against later unsubscribes and suppression lists. Exclude unknown, withdrawn or suppressed contacts from promotion and lead outreach. If current records are missing, provide templates only.",
         "Flag hot leads, such as buying questions or pricing requests, with context for the account owner.",
-        "Write follow-up emails for each segment. Ask: 'Save these follow-ups to your Outlook Drafts? Nothing will be sent.'",
+        "Write recipient-free templates for the approved marketing platform, including required opt-out copy. Require suppression recheck there before release. Never build Outlook recipient lists.",
       ],
       output: [
         "Session recap.",
         "Attendee questions and answers.",
         "Hot leads for sales: contact, company, signal, account owner.",
-        "Follow-up emails by segment (not sent; saved to Drafts only on approval).",
+        "Unaddressed segment templates, eligibility gaps and exclusions by reason.",
       ],
       guardrails: [
         "Respect marketing consent. Do not draft promotional follow-ups to people without opt-in, and note where consent is unknown.",
@@ -674,6 +701,8 @@ export default {
     },
     {
       name: "claims-substantiation-check",
+      evidence: ["copy:file", "proof:file"],
+      check: "Match express and implied claims to evidence available before publication, including population, conditions, date and comparison baseline.",
       title: "Claims substantiation check",
       summary: "Checks every marketing claim against its evidence, such as benchmarks, customer proof and legal approvals, and flags unsupported claims for removal or legal review.",
       description:
@@ -688,7 +717,7 @@ export default {
       workiq: [
         { tool: "ask", use: "Read the draft in full and list every claim, by passing the file in fileUrls.", example: "List every factual, numeric, comparative and customer claim in this draft, quoting each exactly (fileUrls: the draft landing page)" },
         { tool: "retrieve", use: "Find the claims register, benchmark and test reports, analyst data and approved proof points.", example: "Contoso Analytics claims register and query performance benchmark report (capabilities: OneDriveAndSharePoint)" },
-        { tool: "ask", use: "Find legal or brand approvals, and customer approvals for named quotes, logos and case-study figures.", example: "Has legal approved the claim '3x faster than Fabrikam' for Contoso Analytics, and when? Cite the approval." },
+        { tool: "retrieve", use: "Find legal or brand approvals, and customer approvals for named quotes, logos and case-study figures.", example: "Has legal approved the claim '3x faster than Fabrikam' for Contoso Analytics, and when? Cite the approval." },
         { tool: "retrieve", use: "Find customer reference approvals in a connected CRM or reference system. If no connector returns data, treat the customer claim as unapproved until an approval is cited.", example: "Reference approval status for Northwind Traders logo and quote use (capabilities: GraphConnectors, strategy: copilot)" },
         { tool: "ask", use: "Read a benchmark or proof document to confirm the exact figure, test conditions and date.", example: "What figure, test conditions and date does this benchmark report give for query speed? (fileUrls: the benchmark report)" },
       ],

@@ -1,0 +1,5 @@
+wiqr/1.1
+params { baselineDriveId: string, baselineItemId: string, changeMessageId: string }
+baselineEvidence = fetch "/drives/${@baselineDriveId}/items/${@baselineItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+changeEvidence = fetch "/me/messages/${@changeMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+output { baselineEvidence: $baselineEvidence, changeEvidence: $changeEvidence }

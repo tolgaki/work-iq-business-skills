@@ -1,0 +1,5 @@
+wiqr/1.1
+params { sessionEventId: string, attendanceDriveId: string, attendanceItemId: string }
+sessionEvidence = fetch "/me/events/${@sessionEventId}?$select=id,subject,start,end,organizer,isCancelled,webLink"
+attendanceEvidence = fetch "/drives/${@attendanceDriveId}/items/${@attendanceItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
+output { sessionEvidence: $sessionEvidence, attendanceEvidence: $attendanceEvidence }
