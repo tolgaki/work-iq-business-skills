@@ -154,7 +154,7 @@ docs/               Guides
 
 ## Review
 
-Read the [22-model usability results](docs/model-review.md) for three rounds of skill selection, example outputs and WIQR comprehension, including remaining gaps. The [earlier technical review](docs/review.md) covers evidence quality, permissions and packaging.
+The plugins went through a two-model adversarial review. See [docs/review.md](docs/review.md) for what was found and fixed, and the known open risks.
 
 ## License
 
