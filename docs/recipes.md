@@ -4,6 +4,21 @@
 
 Each [skill](skills-catalog.md) has one set of business rules and two ways to verify a recurring pair of sources. The host still resolves identities, reads file **content**, checks other records, evaluates the evidence and writes the answer. A recipe alone does not perform the business analysis.
 
+## When the recipe helps
+
+Use it to recheck the same two known records in one reproducible request, for example a forecast snapshot and a buyer's objection. **Start with direct reads** when exploring, using one source, working in another mailbox, reading a channel or checking a different source combination. Do not collect an unnecessary second record to fill a recipe.
+
+Ask the assistant: “Show me the two records this skill would check and what they can prove. Plan only; don't execute.” The assistant, not the business user, resolves the following keys from authorised structured results. Each parameter starts with its role in the job. Every [catalog row](skills-catalog.md) links the actual paths, parameters and named outputs.
+
+| Parameter suffix | Where to find it | What the read **does not** establish |
+|---|---|---|
+| `DriveId` + `ItemId` | `parentReference.driveId` and `id` of the same verified drive item, not its sharing URL | File text, totals, tracked edits, signatures. Read the original and check the version again if it changed. |
+| `MessageId` under `/me/messages` | `id` of one message in the signed-in mailbox, not `conversationId` | Complete thread, attachments, later corrections or another mailbox's state. |
+| `EventId` | `id` of the intended calendar occurrence, not its join link or series master | Attendance, minutes or decisions. |
+| `ChatId` + `MessageId` | Chat `id` and the selected message's `id` in that chat | Channel replies, full context or subsequent updates. |
+
+If no structured match is available, request the source link or clarify scope, not a guessed ID. For a shared mailbox verify direct access to `/users/{mailbox}`; for channel posts resolve team, channel and message IDs. Never edit a bundled recipe to change stores. For two-file pairs the entire recipe result is metadata: **no content-based decision yet**.
+
 ## Walk through a forecast challenge
 
 1. Ask: “Use `pipeline-risk-review` for opportunity C-41. Compare the forecast snapshot with the buyer's latest procurement date. No writes.” If needed, find candidates with scoped `retrieve`, for example `{"query":"C-41 procurement sign-off","strategy":"grounding","capabilities":[{"name":"Email"}]}`. Add the task `sessionId` if supported. For exact CRM records discover the connector with `search_paths`, check `get_schema`, then read with `call_function`.
@@ -43,4 +58,4 @@ The generator emits only fixed `fetch` statements. No recipe sends, updates or d
 
 ## Reproduce without a tenant
 
-Run `node scripts/demo.mjs close-variance-pack` or substitute any catalog name. The output shows **arguments**, not fabricated Work IQ results. `npm test` checks the paired paths, parameters, output bindings and packaged files. The [six walkthroughs](showcase.md) supply synthetic evidence for evaluating judgement separately from transport.
+Run `node scripts/demo.mjs close-variance-pack` or substitute any catalog name. The output shows **arguments** and a separately labelled fictional business conclusion, not a server response. `npm test` checks the paired paths, parameters, output bindings and packaged files. The [six walkthroughs](showcase.md) supply synthetic evidence for evaluating judgement separately from transport.

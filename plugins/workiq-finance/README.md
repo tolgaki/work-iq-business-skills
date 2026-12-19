@@ -9,23 +9,23 @@ This plugin has **15 skills**: 10 cover the original Finance scenarios and 5 are
 
 ## Skills
 
-| Skill | Scenario | What it does |
-|---|---|---|
-| [`close-variance-pack`](skills/close-variance-pack/SKILL.md) | Close variance packs | Explains period-over-period and budget-versus-actual variances with the business reasons found in mail, meetings and files. |
-| [`gl-reconciliation`](skills/gl-reconciliation/SKILL.md) | GL reconciliation | Reconciles GL balances to sub-ledgers or statements and documents each reconciling item with its source. |
-| [`reconciliation-checks`](skills/reconciliation-checks/SKILL.md) | Reconciliation checks | Reviews a batch of completed reconciliations for staleness, missing evidence, aged items and sign-off gaps. |
-| [`audit-evidence-pack`](skills/audit-evidence-pack/SKILL.md) | Audit evidence packs | Assembles evidence for an audit request or control test, with an index that maps each request to its source. |
-| [`supplier-evaluation`](skills/supplier-evaluation/SKILL.md) | Supplier evaluation | Scores suppliers on cost, performance, risk and relationship, using contracts, invoices, issues and stakeholder feedback. |
-| [`opex-forecasting`](skills/opex-forecasting/SKILL.md) | OpEx forecasting | Updates the operating expense forecast with the hiring, project and vendor changes people have discussed but not yet entered. |
-| [`quote-to-cash`](skills/quote-to-cash/SKILL.md) | Quote-to-cash | Traces a deal from quote to cash and finds where billing, collection or revenue recognition is stuck. |
-| [`budget-consolidation`](skills/budget-consolidation/SKILL.md) | Budget consolidation | Collects budget submissions, chases missing ones, and consolidates them with the assumptions each owner stated. |
-| [`expense-reconciliation`](skills/expense-reconciliation/SKILL.md) | Expense reconciliation | Matches card and expense transactions to receipts, approvals and policy, and writes the queries for exceptions. |
-| [`market-intelligence-monitoring`](skills/market-intelligence-monitoring/SKILL.md) | Market intelligence monitoring | Summarises market, rate, competitor and customer signals relevant to the finance plan, from internal discussion and shared research. |
-| [`close-status-tracker`](skills/close-status-tracker/SKILL.md) | _Added_ | Shows where the month-end close stands: tasks done, late or blocked, with owners and the blocking threads. |
-| [`invoice-dispute-resolution`](skills/invoice-dispute-resolution/SKILL.md) | _Added_ | Assembles the facts of a customer or supplier invoice dispute and drafts a response grounded in the contract and correspondence. |
-| [`finance-policy-qa`](skills/finance-policy-qa/SKILL.md) | _Added_ | Answers questions about finance policies and past rulings, citing the policy and precedent decisions. |
-| [`accruals-review`](skills/accruals-review/SKILL.md) | _Added_ | Checks month-end accrual completeness against open POs, contracts, invoices in flight and owner confirmations. |
-| [`cash-position-brief`](skills/cash-position-brief/SKILL.md) | _Added_ | Briefs treasury on today's cash position, expected receipts and payments, and risks, from bank mail, AR and AP threads and forecasts. |
+| Skill | Scenario | What it does | Example result (fictional) |
+|---|---|---|---|
+| [`close-variance-pack`](skills/close-variance-pack/SKILL.md) | Close variance packs | Explains period-over-period and budget-versus-actual variances with the business reasons found in mail, meetings and files. | Travel ran $12k over budget. Invoices explain $8k; ask the owner to reconcile the remaining $4k. |
+| [`gl-reconciliation`](skills/gl-reconciliation/SKILL.md) | GL reconciliation | Reconciles GL balances to sub-ledgers or statements and documents each reconciling item with its source. | The $900 ledger gap falls to $100 after matching an $800 deposit in transit. Keep the account open. |
+| [`reconciliation-checks`](skills/reconciliation-checks/SKILL.md) | Reconciliation checks | Reviews a batch of completed reconciliations for staleness, missing evidence, aged items and sign-off gaps. | Two of 18 accounts changed after approval. Send those versions back for independent review. |
+| [`audit-evidence-pack`](skills/audit-evidence-pack/SKILL.md) | Audit evidence packs | Assembles evidence for an audit request or control test, with an index that maps each request to its source. | Nine of ten selected journals have dated approvals. JE-04 has only a forwarded assurance; obtain the original. |
+| [`supplier-evaluation`](skills/supplier-evaluation/SKILL.md) | Supplier evaluation | Scores suppliers on cost, performance, risk and relationship, using contracts, invoices, issues and stakeholder feedback. | Bid B costs less but lacks a required certificate. Do not shortlist it until procurement verifies eligibility. |
+| [`opex-forecasting`](skills/opex-forecasting/SKILL.md) | OpEx forecasting | Updates the operating expense forecast with the hiring, project and vendor changes people have discussed but not yet entered. | The signed start-date change shifts $30k to Q4. Keep the unapproved hire outside the baseline. |
+| [`quote-to-cash`](skills/quote-to-cash/SKILL.md) | Quote-to-cash | Traces a deal from quote to cash and finds where billing, collection or revenue recognition is stuck. | Delivery is accepted, but the invoice cites the old PO. Ask billing to confirm a correction before chasing cash. |
+| [`budget-consolidation`](skills/budget-consolidation/SKILL.md) | Budget consolidation | Consolidates budget submissions and owner assumptions, flags gaps and drafts reminders. | The revision replaces the original, reducing the subtotal by $40k. One cost centre is still missing. |
+| [`expense-reconciliation`](skills/expense-reconciliation/SKILL.md) | Expense reconciliation | Matches card and expense transactions to receipts, approvals and policy, and writes the queries for exceptions. | The $120 charge and $20 refund match a $100 receipt. The separate taxi claim still lacks support. |
+| [`market-intelligence-monitoring`](skills/market-intelligence-monitoring/SKILL.md) | Market intelligence monitoring | Summarises market, rate, competitor and customer signals relevant to the finance plan, from internal discussion and shared research. | Three forwards cite the same rate forecast. Stress-test one downside scenario, not three independent signals. |
+| [`close-status-tracker`](skills/close-status-tracker/SKILL.md) | _Added_ | Shows where the month-end close stands: tasks done, late or blocked, with owners and the blocking threads. | Eight of ten tasks are complete. Inventory review blocks sign-off; ask the controller for a revised cutoff. |
+| [`invoice-dispute-resolution`](skills/invoice-dispute-resolution/SKILL.md) | _Added_ | Assembles the facts of a customer or supplier invoice dispute and drafts a response grounded in the contract and correspondence. | The customer disputes $4k of $20k. Confirm the rate card before proposing a credit; $16k is undisputed. |
+| [`finance-policy-qa`](skills/finance-policy-qa/SKILL.md) | _Added_ | Answers questions about finance policies and past rulings, citing the policy and precedent decisions. | The prior waiver covered another entity. Refer this purchase to the approver named in the current policy. |
+| [`accruals-review`](skills/accruals-review/SKILL.md) | _Added_ | Checks month-end accrual completeness against open POs, contracts, invoices in flight and owner confirmations. | November delivery is confirmed but the PO covers December too. Request the November split before estimating. |
+| [`cash-position-brief`](skills/cash-position-brief/SKILL.md) | _Added_ | Briefs treasury on today's cash position, expected receipts and payments, and risks, from bank mail, AR and AP threads and forecasts. | The bank shows $90k available. Keep the promised $25k receipt outside cleared cash until settlement. |
 
 ## Install
 

@@ -23,12 +23,13 @@ All plugin content is generated from `catalog/*.mjs`. Edit the catalog, never th
 | `scenario` | No | The exact scenario text from the vertical's `scenarios` list. Each listed scenario must map to exactly one skill. Leave it out for added skills. |
 | `title` | Yes | Heading of the skill. |
 | `summary` | Yes | One sentence, shown in tables and the Gemini context file. |
+| `sample` | Yes | A fictional result showing a decision and next step. One line, no pipe characters. Never use tenant content. |
 | `description` | Yes | 120 to 1,024 characters. Say **what** the skill does and **when** to use it, with phrases people actually say. Hosts route on this text, so it matters most. No angle brackets. |
 | `persona` | No | Overrides the plugin persona for this skill. |
 | `inputs` | Yes | What the skill may need from the user. It asks only for what Work IQ can't supply. |
-| `evidence` | Yes | Two distinct roles for an optional joint read, e.g. `["forecast:file", "buyer:mail"]`. Use lower camel case plus `:file`, `:mail`, `:event` or `:chat`. No code or paths. Files return metadata only. |
+| `evidence` | Yes | Two distinct roles for an optional joint read, e.g. `["forecast:file", "buyer:mail"]`. Use lower camel case plus `:file`, `:mail`, `:event` or `:chat`. Use `:approvalMail` only when sent time matters and `:invite` only when attendee responses are needed. No code or paths. Files return metadata only. |
 | `check` | Yes | A job-specific decision rule: what would invalidate a conclusion, which source controls, or how to reconcile measurements. |
-| `workiqValue` | No | One or two sentences on why Work IQ makes this skill better. |
+| `workiqValue` | Yes | Which sources Work IQ connects and how they change the decision. |
 | `workiq` | Yes | List of `{ tool, use, example, approval, effect }`. Must include `ask` or `retrieve`. Write tools need `approval: true` and an `effect`: `saves-mail-draft`, `creates-private-item`, `sends-mail`, `publishes`, `sends-invitations` or `changes-setting`. |
 | `steps` | Yes | Numbered workflow, four to seven concrete steps. |
 | `output` | Yes | Output sections. The bottom line, Sources and Gaps sections are added automatically. |

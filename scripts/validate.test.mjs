@@ -18,8 +18,10 @@ function skill(overrides = {}) {
     description:
       "Builds a sample output from Microsoft 365 mail and files through Work IQ. Use when the user asks for the sample report, the sample brief or a sample summary.",
     inputs: ["Period"],
+    workiqValue: "Match the report to owner confirmations in mail.",
     evidence: ["report:file", "owner:mail"],
     check: "Match the owner's confirmation to the reporting period.",
+    sample: "The March report is unsigned. Ask the reviewer for approval.",
     workiq: [{ tool: "ask", use: "Find context.", example: "What happened?" }],
     steps: ["Do it."],
     output: ["Result"],
@@ -95,6 +97,12 @@ test("catalog cannot inject recipe operations or ambiguous bindings", () => {
   }
 });
 
+test("examples must work in both the installed skill and the plugin table", () => {
+  for (const sample of [undefined, " ", "a | b", "two\nlines"]) {
+    assert.ok(validate([vertical([skill({ sample })])]).some((e) => e.includes("fictional result")));
+  }
+});
+
 test("fetch_blob is rejected for every file type, including plain text", () => {
   for (const use of ["Read the contract .docx.", "Read the sync.log file."]) {
     assert.ok(errorsFor({ tool: "fetch_blob", use }).some((e) => e.includes("raw Base64 bytes")), use);
@@ -134,12 +142,19 @@ test("every WIQR file binds only the two exact direct reads and returns both res
   const paths = {
     file: /^\/drives\/\w+\/items\/\w+\?/,
     mail: /^\/me\/messages\/\w+\?/,
+    approvalMail: /^\/me\/messages\/\w+\?.*sentDateTime,receivedDateTime,/,
     event: /^\/me\/events\/\w+\?/,
+    invite: /^\/me\/events\/\w+\?.*,attendees,/,
     chat: /^\/chats\/\w+\/messages\/\w+\?/,
   };
   for (const v of await loadCatalog()) for (const s of v.skills) {
     const dir = join(ROOT, "plugins", v.plugin, "skills", s.name);
     const md = readFileSync(join(dir, "SKILL.md"), "utf8");
+    assert.ok(md.includes(`Use ${s.name}. ${s.examples[0]} No writes.`), s.name);
+    assert.ok(md.includes(`(fictional, not evidence):** ${s.sample}`), s.name);
+    if (s.evidence.some((r) => /:(mail|event|approvalMail|invite)$/.test(r))) assert.match(md, /delegated mailbox, skip this recipe/);
+    if (s.evidence.some((r) => r.endsWith(":file"))) assert.match(md, /metadata only/);
+    if (s.evidence.some((r) => r.endsWith(":chat"))) assert.match(md, /channel posts skip this recipe/);
     const lines = readFileSync(join(dir, "references/evidence.wiqr"), "utf8").trim().split(/\r?\n/);
     assert.equal(lines.length, 5, s.name);
     assert.equal(lines[0], "wiqr/1.1");

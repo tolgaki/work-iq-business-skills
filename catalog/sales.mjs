@@ -32,6 +32,7 @@ export default {
   skills: [
     {
       name: "customer-ready-pitch",
+      sample: "Lead with the buyer's month-end delay. Use the approved pilot result, not another client's private savings.",
       evidence: ["customer:mail", "proof:file"],
       check: "Pair each buyer priority with approved, audience-safe proof for the same use case. Strip internal links and unapproved customer names from the pitch.",
       scenario: "Customer-ready pitch",
@@ -84,6 +85,7 @@ export default {
     },
     {
       name: "rfp-compliance-matrix",
+      sample: "R17 requires local hosting. The roadmap is not proof of availability; mark evidence pending and ask engineering.",
       evidence: ["solicitation:file", "clarification:mail"],
       check: "Reconcile requirement IDs to the latest addendum, including pass/fail gates. Distinguish shipped capability, conditional support and roadmap; missing proof is not compliance.",
       scenario: "RFP compliance matrix",
@@ -136,6 +138,7 @@ export default {
     },
     {
       name: "proposal-pursuit-plan",
+      sample: "Hold the bid decision. The addendum makes certification mandatory and the current certificate expires before delivery.",
       evidence: ["tender:file", "buyer:mail"],
       check: "Work backwards from the submission portal time zone and latest amendments. Flag unmet mandatory criteria before scoring win probability.",
       scenario: "Proposal pursuit",
@@ -183,6 +186,7 @@ export default {
     },
     {
       name: "weekly-account-intelligence",
+      sample: "Move Northwind up the list: the buyer moved procurement forward a week and pricing approval is still open.",
       evidence: ["customer:mail", "review:event"],
       check: "Separate customer-confirmed changes since the prior cutoff from internal plans. An invitation alone is not customer engagement.",
       scenario: "Weekly account intelligence",
@@ -233,6 +237,7 @@ export default {
     },
     {
       name: "buying-committee-map",
+      sample: "Finance was invited twice but never confirmed authority. Ask the sponsor who owns budget approval.",
       evidence: ["meeting:event", "buyer:mail"],
       check: "Distinguish observed participation from decision authority. Mark inferred influence unknown until confirmed; never infer personal traits.",
       scenario: "Buying-committee engagement",
@@ -284,6 +289,7 @@ export default {
     },
     {
       name: "pipeline-risk-review",
+      sample: "Keep C-41 recorded as Commit. Friday is at risk because the buyer's review starts Monday; verify an exception.",
       evidence: ["forecast:file", "buyer:mail"],
       check: "Match by opportunity ID, not just account. Compare the buyer milestone with CRM close date and category; an internal forecast call is not buyer commitment.",
       scenario: "Pipeline risk reviews",
@@ -293,7 +299,7 @@ export default {
         "For sales managers and sellers. Reviews a seller's or team's pipeline for risk. Compares each deal's stage, amount and close date from CRM with the real evidence in Microsoft 365 through Work IQ: last customer contact, next meeting booked, decision process, champion activity and competitor mentions. Use when a sales manager or seller asks for a pipeline review, forecast call prep, deals at risk, commit versus upside, slipped deals or a deal inspection.",
       notFor: "Finance revenue or opex forecasting; use `opex-forecasting` (Work IQ Finance).",
       inputs: [
-        "CRM snapshot or export with opportunity ID, stage, close date, forecast category, amount and currency. Obtain the team's rollup, adjustment rules and dated FX rates.",
+        "Start with deal IDs, stages and close dates from CRM or a dated export. For totals also obtain categories, amounts, currencies and rollup rules; require dated FX only for conversion and adjustment rules only for adjusted totals.",
         "Period: quarter or month in scope.",
         "Qualification method used by the team, such as MEDDICC or BANT. Default: a simple evidence checklist.",
       ],
@@ -333,6 +339,7 @@ export default {
     },
     {
       name: "qbr-renewal-review",
+      sample: "Adoption rose from 40% to 55%. Show that gain to the customer; keep discount limits in the internal brief.",
       evidence: ["outcomes:file", "renewal:mail"],
       check: "Tie realised outcomes to the agreed baseline and measurement period. Keep negotiating position and account risk out of the customer version.",
       scenario: "QBR and renewal review",
@@ -385,6 +392,7 @@ export default {
     },
     {
       name: "expansion-upsell-plays",
+      sample: "The requested seats are already licensed. Fix activation first rather than proposing a larger contract.",
       evidence: ["entitlement:file", "customer:mail"],
       check: "Check existing entitlements, adoption and unresolved blockers before proposing incremental scope. A feature question is not budget approval.",
       scenario: "Expansion and upsell",
@@ -428,6 +436,7 @@ export default {
     },
     {
       name: "sales-customer-onboarding",
+      sample: "The signed scope covers one region. Confirm the second region promised in email before staffing it.",
       evidence: ["agreement:file", "handoff:mail"],
       check: "Distinguish signed deliverables and acceptance criteria from seller promises. Escalate any uncontracted date or scope before handoff.",
       scenario: "Customer onboarding",
@@ -478,6 +487,7 @@ export default {
     },
     {
       name: "value-case-approval",
+      sample: "The conservative case never recovers setup costs within 24 months. Validate volume assumptions before approval.",
       evidence: ["model:file", "assumptions:mail"],
       check: "Use incremental cash flows, agreed horizon and a rate matching the cash-flow period. Show upfront costs at time zero, sensitivity and no payback if cumulative net stays negative.",
       scenario: "Value case approval",
@@ -527,7 +537,8 @@ export default {
     },
     {
       name: "customer-call-prep",
-      evidence: ["meeting:event", "customer:mail"],
+      sample: "The buyer raised migration risk after the invite went out. Open with the cutover plan and confirm the owner.",
+      evidence: ["meeting:invite", "customer:mail"],
       check: "Verify the occurrence is current and not cancelled. Separate invited participants from confirmed attendees and open with the latest unresolved buyer question.",
       title: "Customer call prep",
       summary: "Briefs a seller before a customer meeting: attendees, history, open items, goals for the call and questions to ask.",
@@ -542,7 +553,7 @@ export default {
         "Everything a seller needs before a call is already in Microsoft 365: the invite, who is coming, what was said last time and what we still owe them. Work IQ pulls it into one page in seconds.",
       workiq: [
         { tool: "fetch", use: "Find the next customer meeting when the user does not name one. Pass query with the task's intent.", example: "/me/calendarView?startDateTime=2026-12-02T15:00:00-08:00&endDateTime=2026-12-09T23:59:59-08:00&$top=100&$select=subject,start,attendees" },
-        { tool: "fetch", use: "Read the meeting invite, attendees and agenda. Pass query with the task's intent.", example: "/me/events/{id}" },
+        { tool: "fetch", use: "Read the meeting invite and agenda. Check each attendee's response; acceptance is not actual attendance.", example: "/me/events/{id}?$select=id,subject,start,end,isCancelled,attendees,body,webLink" },
         { tool: "retrieve", use: "Summarise recent interactions and open items with this customer.", example: "Summarise my last three interactions with Contoso and anything we still owe them." },
         { tool: "retrieve", use: "Brief on each attendee: role, past interactions and stated interests.", example: "Who is Jane Doe at Contoso and what has she raised with us before?" },
         { tool: "retrieve", use: "Find files shared for or since the last meeting (capabilities: OneDriveAndSharePoint, Email).", example: "Documents attached to or shared after the last Contoso meeting" },
@@ -573,6 +584,7 @@ export default {
     },
     {
       name: "sales-meeting-follow-up",
+      sample: "The buyer accepted a pilot, not the rollout date. Draft the recap with the date marked proposed.",
       evidence: ["meeting:event", "correction:mail"],
       check: "Reconcile the recap with later corrections. Separate proposed actions from accepted commitments before drafting the external note.",
       title: "Sales meeting follow-up",
@@ -622,6 +634,7 @@ export default {
     },
     {
       name: "deal-win-loss-review",
+      sample: "The buyer cited implementation time. Pricing was a seller hypothesis; keep it out of confirmed loss reasons.",
       evidence: ["decision:mail", "retrospective:file"],
       check: "Compare buyer reasons with seller hypotheses. Define closed cohort and treatment of no-decisions before computing win rate.",
       title: "Deal win/loss review",
@@ -666,6 +679,7 @@ export default {
     },
     {
       name: "mutual-action-plan",
+      sample: "Legal review is agreed for Tuesday. Signature on Friday remains proposed until the buyer confirms procurement timing.",
       evidence: ["plan:file", "buyer:mail"],
       check: "Mark each milestone proposed until both sides confirm owner and date. Show critical dependencies and the first missed handoff.",
       title: "Mutual action plan",
@@ -719,6 +733,7 @@ export default {
     },
     {
       name: "deal-desk-brief",
+      sample: "One free month on a 12-month term raises the effective discount. Recheck approval against net price.",
       evidence: ["quote:file", "approval:mail"],
       check: "Recompute net price including credits and free periods. Match approval scope to this exact quote revision, term and currency.",
       title: "Deal desk brief",

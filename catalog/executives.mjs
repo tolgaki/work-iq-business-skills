@@ -32,6 +32,7 @@ export default {
   skills: [
     {
       name: "exec-command-center",
+      sample: "Resolve the funding decision before noon. Delegate the routine status update after confirming cover.",
       evidence: ["meeting:event", "decision:mail"],
       check: "Rank by decision deadline and impact, not sender seniority. Separate items only the executive can decide from proposed delegation.",
       scenario: "Executive command center",
@@ -71,7 +72,7 @@ export default {
         "Can wait: items safe to defer or delegate, with a suggested delegate.",
       ],
       guardrails: [
-        "When working for another executive, use only what delegate access exposes. Do not infer private meeting details marked private.",
+        "When working for another executive, skip personal /me examples and the recipe. Use only verified delegate reads and return proposed wording or holds, not writes. Never infer private meeting details.",
         "Keep the brief to the executive and their support staff. Do not paste calendar details into shared channels.",
       ],
       examples: [
@@ -83,11 +84,12 @@ export default {
     },
     {
       name: "exec-inbox-triage",
+      sample: "The thread is unread but a delegate answered yesterday. Review the remaining pricing question only.",
       evidence: ["request:mail", "response:mail"],
       check: "Reconcile the latest ask with replies in the same mailbox. Unread is not unanswered; flag incomplete sent-item visibility.",
       scenario: "Inbox triage at scale",
       title: "Executive inbox triage",
-      summary: "Sorts a large executive inbox into reply, delegate, read and archive, and drafts the replies and handoffs.",
+      summary: "Recommends which threads to answer, delegate or defer and drafts replies without moving mail.",
       description:
         "Triages a high-volume executive inbox through Work IQ, for an executive or for the executive assistant or chief of staff who runs their mailbox. Reads the Inbox in a bounded window, groups messages by thread, ranks them by sender importance and urgency, suggests reply, delegate, read later or no action, and saves approved reply drafts in the executive's voice. Use when asked to triage my inbox, clear the backlog, find what I must answer, catch up after travel, or sort mail for an executive the user supports.",
       inputs: [
@@ -103,10 +105,10 @@ export default {
         { tool: "retrieve", use: "Pull grounding passages for ranking and summaries, scoped with capabilities Email.", example: "capabilities [Email]: the Contoso pricing escalation thread and what they need from me" },
         { tool: "fetch", use: "List unread Inbox messages in an offset time window, newest first, capped at 100.", example: "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-11-30T00:00:00-08:00 and isRead eq false&$top=100&$orderby=receivedDateTime desc&$select=subject,from,importance,conversationId,receivedDateTime" },
         { tool: "fetch", use: "For an EA or chief of staff, read the executive's Inbox through delegate access. If access is denied, say so and stop.", example: "/users/{exec}/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-11-30T00:00:00-08:00 and isRead eq false&$top=100&$orderby=receivedDateTime desc" },
-        { tool: "fetch", use: "Read one specific thread in full by its conversation ID.", example: "/me/messages?$filter=conversationId eq '{conversationId}'&$top=50" },
+        { tool: "fetch", use: "Read a thread in the confirmed mailbox; use /me only for the signed-in user's own inbox.", example: "/users/{exec}/messages?$filter=conversationId eq '{conversationId}'&$top=50" },
         { tool: "retrieve", use: "Check whether an item was already handled elsewhere.", example: "Has anyone already answered Fabrikam's question about the delivery date, in mail or Teams?" },
         { tool: "do_action", use: "Save an approved reply as a threaded draft in the mailbox that received the message: /me for your own mail, /users/{exec} for a delegated mailbox.", example: "/users/{exec}/messages/{id}/createReply (or /me/messages/{id}/createReply for your own mailbox)", approval: true, effect: "saves-mail-draft" },
-        { tool: "create_entity", use: "Save an approved delegation note as a new draft to the delegate.", example: "/me/messages with toRecipients the CFO's chief of staff, subject 'Over to you: Northwind invoice query'", approval: true, effect: "saves-mail-draft" },
+        { tool: "create_entity", use: "Save an approved note only in the confirmed target mailbox with draft permissions; otherwise give text only.", example: "/users/{exec}/messages with the confirmed delegate and approved subject", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
         "Confirm whose mailbox to read and state it at the top of the output. For another executive, use /users/{exec}/... and report clearly if access is denied.",
@@ -139,6 +141,7 @@ export default {
     },
     {
       name: "board-meeting-prep",
+      sample: "Two papers disagree on headcount. Ask Finance to reconcile versions before distributing the pack.",
       evidence: ["agenda:file", "minutes:file"],
       check: "Reconcile agenda asks to prior resolutions and the approved pack version. Keep restricted session material out of general circulation.",
       scenario: "Board prep",
@@ -157,7 +160,7 @@ export default {
         { tool: "retrieve", use: "Find the agenda, last minutes, action log and draft papers, scoped with capabilities OneDriveAndSharePoint.", example: "capabilities [OneDriveAndSharePoint]: December board agenda, September board minutes and action log" },
         { tool: "retrieve", use: "Find questions and concerns directors raised since the last meeting.", example: "What have board members asked or raised by email since the September meeting?" },
         { tool: "retrieve", use: "Check paper status with owners.", example: "Status of the FY27 plan paper and the cyber risk paper for the December board" },
-        { tool: "ask", use: "Read draft papers by passing them in fileUrls, to check numbers and messages are consistent.", example: "fileUrls [FY27 plan paper, cyber risk paper]: list every revenue, headcount and capex figure in each paper with its page" },
+        { tool: "retrieve", use: "Locate candidate figures. Check the original papers, units and reporting dates before calling a discrepancy.", example: "Revenue, headcount and capex in the FY27 plan and risk papers" },
         { tool: "create_entity", use: "Save an approved reminder to a late paper owner as a mail draft.", example: "/me/messages to the FY27 plan paper owner, subject 'Board paper due Friday'", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
@@ -189,6 +192,7 @@ export default {
     },
     {
       name: "cross-org-leadership-brief",
+      sample: "Engineering expects Friday; Operations has not accepted the handoff. Ask both leads to confirm readiness.",
       evidence: ["update:file", "dependency:chat"],
       check: "Check both teams agree on the dependency, date and owner. Flag divergent status instead of averaging traffic lights.",
       scenario: "Cross-org leadership briefs",
@@ -236,6 +240,7 @@ export default {
     },
     {
       name: "exec-weekly-synthesis",
+      sample: "The pilot decision slipped to Tuesday. Prepare the revised cost options rather than reporting approval this week.",
       evidence: ["review:event", "update:mail"],
       check: "Separate actual outcomes from scheduled meetings. Show carry-over decisions, next deadline and changes since last week.",
       scenario: "Weekly synthesis and prep",
@@ -285,6 +290,7 @@ export default {
     },
     {
       name: "exec-topic-briefing",
+      sample: "The revised brief supersedes last month's expansion plan. Confirm the smaller scope before meeting the sponsor.",
       evidence: ["brief:file", "correction:mail"],
       check: "Identify the latest authorised position and what superseded earlier advice. Limit personal context to relevant professional facts.",
       scenario: "Topic and relationship briefings",
@@ -336,6 +342,7 @@ export default {
     },
     {
       name: "exec-performance-exceptions",
+      sample: "Retention fell two percentage points. Check the changed cohort definition before assigning a cause.",
       evidence: ["scorecard:file", "owner:mail"],
       check: "Check KPI definition, direction, denominator, period and restatements. Distinguish percentage points from relative change and label proposed causes.",
       scenario: "Performance and exception analytics",
@@ -386,6 +393,7 @@ export default {
     },
     {
       name: "exec-decision-brief",
+      sample: "Option B saves more but misses the deadline. Decide whether the delay is acceptable before committing funds.",
       evidence: ["analysis:file", "sponsor:mail"],
       check: "Include the status quo, decision owner, irreversible costs and what evidence would change the recommendation.",
       scenario: "Cited decision briefs",
@@ -433,6 +441,7 @@ export default {
     },
     {
       name: "exec-memo-and-deck",
+      sample: "Slide 3 uses the prior forecast. Reconcile it with the memo before circulating either draft.",
       evidence: ["memo:file", "deck:file"],
       check: "Match figures, units and as-of dates across memo and slides. Flag differences and keep speaker-only caveats out of public copy.",
       scenario: "Delegated memo and deck",
@@ -442,7 +451,7 @@ export default {
         "Drafts a memo and a matching slide outline from a short executive brief, as a chief of staff, business manager or speechwriter would for their leader. Uses Work IQ to collect the source material, numbers and prior messaging from Microsoft 365 and matches the executive's voice and house templates. Returns both in Markdown, ready for the host's Word or PowerPoint tools. Use when asked to write a memo, draft an all-staff note, turn this into slides, build a deck for a meeting, or produce a memo and deck from a few bullet points.",
       inputs: [
         "The brief: purpose, audience, key messages and any must-include points.",
-        "Format and length (for example, a one-page memo and a 6-slide deck).",
+        "Format and length (for example, a one-page memo and a six-slide outline).",
         "Source material or topics to draw from, and a house template if one exists.",
       ],
       workiqValue:
@@ -451,7 +460,7 @@ export default {
         { tool: "retrieve", use: "Find source documents, latest figures and approved messaging, scoped with capabilities OneDriveAndSharePoint.", example: "capabilities [OneDriveAndSharePoint]: approved FY27 strategy messaging and latest headcount figures" },
         { tool: "retrieve", use: "Learn the executive's voice and structure from their recent memos and posts.", example: "My last three all-staff memos and how I usually structure them" },
         { tool: "retrieve", use: "Find the house slide template and a recent deck to match.", example: "capabilities [OneDriveAndSharePoint]: corporate PowerPoint template and last quarter's leadership deck" },
-        { tool: "ask", use: "Read a reference deck or memo by passing it in fileUrls, to match its structure and numbers.", example: "fileUrls [Q3 leadership deck]: slide titles, key message per slide and every figure used" },
+        { tool: "retrieve", use: "Identify the reference deck. Verify figures against original slides and current reporting sources.", example: "Q3 leadership deck, section headings and operating metrics" },
         { tool: "create_entity", use: "Optionally save the memo text as a mail draft to the executive for review.", example: "/me/messages to the executive, subject 'For review: FY27 priorities memo', memo text as the body", approval: true, effect: "saves-mail-draft" },
       ],
       steps: [
@@ -474,7 +483,7 @@ export default {
         "Use only figures that are already approved or cited. Flag any number that differs between sources.",
       ],
       examples: [
-        "Turn these five bullets into an all-staff memo and a 6-slide deck.",
+        "Turn these five bullets into an all-staff memo and a six-slide outline.",
         "Draft the memo announcing the new operating rhythm, in my voice.",
         "Build the deck outline for the Q3 business review from the memo I sent last week.",
       ],
@@ -484,6 +493,7 @@ export default {
     },
     {
       name: "exec-ooo-handoff",
+      sample: "Cover is confirmed for the launch, not the board meeting. Obtain a delegate before listing that meeting as covered.",
       evidence: ["meeting:event", "cover:mail"],
       check: "Verify the target mailbox and delegate acceptance. Do not infer permission to disclose restricted items or change another person's settings.",
       scenario: "Out-of-office handoffs",
@@ -527,7 +537,7 @@ export default {
         "Do not delegate board, HR or legal matters unless the user names the delegate for them.",
       ],
       examples: [
-        "I'm off from 21 December to 4 January. Set up my handoff.",
+        "I'm off from 21 December to 4 January. Draft my handoff plan and automatic replies.",
         "Who should cover my meetings while I'm on leave?",
         "I'm back. Catch me up on what happened with everything I handed off.",
       ],
@@ -535,6 +545,7 @@ export default {
     },
     {
       name: "exec-commitment-tracker",
+      sample: "The owner accepted Friday, not Wednesday. Keep the original request and track Friday as the commitment.",
       evidence: ["promise:mail", "update:chat"],
       check: "Match commitments by deliverable and parties. Separate requests from acceptances and record changed dates without erasing the original.",
       title: "Commitment tracker",
@@ -584,6 +595,7 @@ export default {
     },
     {
       name: "exec-one-on-one-prep",
+      sample: "Start with the promised staffing decision. Ask what changed since the last check-in and agree the next step.",
       evidence: ["meeting:event", "followup:mail"],
       check: "Use shared commitments, not private hearsay. Confirm the correct participant and keep sensitive topics out of shareable notes.",
       title: "One-on-one prep",
@@ -630,6 +642,7 @@ export default {
     },
     {
       name: "exec-meeting-debrief",
+      sample: "The recap proposes May. A later correction confirms June; mark the change and ask for the missing owner.",
       evidence: ["meeting:event", "correction:chat"],
       check: "Check decisions against the actual recap and subsequent corrections. Invitations do not prove attendance and silence is not agreement.",
       title: "Meeting debrief and actions",
@@ -677,6 +690,7 @@ export default {
     },
     {
       name: "town-hall-follow-up",
+      sample: "Seven questions concern relocation. Two address exceptions not covered live; route those privately to HR.",
       evidence: ["session:event", "question:chat"],
       check: "Group duplicate questions but preserve unanswered variants. Remove author identifiers and route sensitive questions privately.",
       title: "Town hall follow-up",
@@ -733,12 +747,14 @@ export default {
     },
     {
       name: "exec-decision-recheck",
+      workiqValue: "Compare council minutes with later authorisations and downstream plans to spot teams acting on an outdated decision.",
+      sample: "The chair lifted the freeze for France only. Flag the global rollout plan for correction.",
       evidence: ["minutes:file", "revision:mail"],
       check: "Match the same decision, scope and authority before treating a later statement as superseding. Keep unresolved contradictions visible.",
       title: "Is that decision still in force?",
-      summary: "Checks a recorded decision against later approvals and identifies work still following the old direction.",
+      summary: "Determines whether a prior decision still applies, changed only for one group or was superseded, and flags stale plans.",
       description: "Use when a leader asks whether a decision still stands, what reversed it or which teams need to change course. Trace minutes, later approvals and downstream plans through Work IQ.",
-      inputs: ["Decision or meeting, responsible forum, scope and as-of date."],
+      inputs: ["Name the decision or meeting and scope. Confirm authority and as-of date before declaring the current position."],
       workiq: [
         { tool: "retrieve", use: "Find the original resolution and plans relying on it.", example: "Pricing council minutes and rollout plan for the July pilot" },
         { tool: "retrieve", use: "Look for later amendments, dissent and ratification in mail and Teams.", example: "July pilot delay approved, exception, superseded or proposed" },

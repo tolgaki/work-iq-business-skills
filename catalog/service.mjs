@@ -32,6 +32,7 @@ export default {
   skills: [
     {
       name: "case-intake-brief",
+      sample: "The customer reports a site-wide outage. Only one tenant is verified; confirm scope before assigning severity.",
       evidence: ["report:mail", "entitlement:file"],
       check: "Match the customer, tenant and product version before linking incidents. Separate reported impact from verified severity and coverage.",
       scenario: "Case-intake briefs",
@@ -84,6 +85,7 @@ export default {
     },
     {
       name: "case-root-cause-diagnosis",
+      sample: "The error predates the rollout. Compare affected builds before naming the release as the cause.",
       evidence: ["diagnostics:file", "engineer:chat"],
       check: "Test the timeline against the affected build and a counterexample. A similar symptom without reproduction is a hypothesis, not a confirmed cause.",
       scenario: "Root-cause diagnosis",
@@ -133,6 +135,7 @@ export default {
     },
     {
       name: "knowledge-cited-reply",
+      sample: "The article applies to version 4 only. Ask for the installed version before recommending the reset.",
       evidence: ["question:mail", "article:file"],
       check: "Check article revision, product version and audience. Keep internal notes and diagnostics out of the external reply and cite only accessible guidance there.",
       scenario: "Knowledge-cited replying",
@@ -183,6 +186,7 @@ export default {
     },
     {
       name: "sla-risk-triage",
+      sample: "First response met. Resolution is paused with two service hours left; verify resumption after the customer reply.",
       evidence: ["queue:file", "escalation:mail"],
       check: "Evaluate response and resolution separately using contractual hours, time zone, holidays, pauses and resumptions. Prefer the system clock; flag conflicts rather than subtracting wall time.",
       scenario: "SLA-risk triage",
@@ -230,6 +234,7 @@ export default {
     },
     {
       name: "stalled-case-reengagement",
+      sample: "A bot replied yesterday, but the customer has waited six days for logs. Draft a follow-up to support.",
       evidence: ["lastReply:mail", "handoff:chat"],
       check: "Establish who owes the next action and whether a promised wait is still active. Ignore automated acknowledgements when measuring silence.",
       scenario: "Stalled-case re-engagement",
@@ -276,6 +281,7 @@ export default {
     },
     {
       name: "service-manager-intervention",
+      sample: "Two commitments slipped and no owner is assigned. Ask the duty manager to confirm coverage today.",
       evidence: ["escalation:mail", "owner:chat"],
       check: "Verify impact, missed commitments and current owner before recommending intervention. Do not escalate on inferred tone alone.",
       scenario: "Manager interventions",
@@ -321,6 +327,7 @@ export default {
     },
     {
       name: "case-escalation-handoff",
+      sample: "Sync fails only on build 42. Give engineering the redacted reproduction and request a build comparison.",
       evidence: ["reproduction:file", "engineer:chat"],
       check: "Match reproduction to environment, timestamps and build. Remove secrets and personal data; name the next diagnostic question and receiving owner.",
       scenario: "Escalation handoffs",
@@ -371,6 +378,7 @@ export default {
     },
     {
       name: "voice-of-customer-synthesis",
+      sample: "Nine complaints trace to two accounts. Report concentrated impact rather than a broad decline.",
       evidence: ["survey:file", "complaint:mail"],
       check: "Deduplicate copied cases and separate unique customers from mentions. Report sampling bias and denominator before ranking themes.",
       scenario: "Voice-of-customer synthesis",
@@ -420,6 +428,7 @@ export default {
     },
     {
       name: "service-operations-review",
+      sample: "Backlog rose by 12, but flows explain only 10. Reconcile transfers before reporting the trend.",
       evidence: ["metrics:file", "incident:chat"],
       check: "Reconcile opening backlog plus new and reopened cases minus closures and net transfers to closing backlog. Show exclusions and survey response rate.",
       scenario: "Service operations review",
@@ -469,6 +478,7 @@ export default {
     },
     {
       name: "service-agent-coaching",
+      sample: "Two sampled replies omit next steps. Practise a clear handoff using the approved rubric, not an employee ranking.",
       evidence: ["rubric:file", "review:mail"],
       check: "Map de-identified examples to the current rubric. Separate process constraints from observable behaviours; no personnel decisions from a sample.",
       scenario: "Coaching and training",
@@ -517,6 +527,7 @@ export default {
     },
     {
       name: "service-shift-handover",
+      sample: "Case 412 needs an update at 09:00 UTC. Keep the current owner until the receiving shift acknowledges.",
       evidence: ["queue:file", "handover:chat"],
       check: "Check each open promise against the latest update and convert deadlines to the receiving shift. Do not mark ownership transferred without acknowledgement.",
       title: "Service shift handover",
@@ -562,6 +573,7 @@ export default {
     },
     {
       name: "case-to-knowledge-article",
+      sample: "The workaround is verified on v3 only. Limit the article to v3 and include rollback instructions.",
       evidence: ["resolution:mail", "validation:file"],
       check: "Verify the workaround on the affected version and include rollback and escalation criteria. Remove customer identifiers and distinguish mitigation from fix.",
       title: "Case-to-knowledge article",
@@ -605,6 +617,7 @@ export default {
     },
     {
       name: "major-incident-comms",
+      sample: "Service is recovering in Europe. The cause is unconfirmed; give the next update time instead of a repair estimate.",
       evidence: ["incident:chat", "approval:mail"],
       check: "Check impact and recovery against the incident lead. Give a next update time, not an invented resolution estimate; separate restoration from root cause.",
       title: "Major incident communications",
@@ -657,6 +670,7 @@ export default {
     },
     {
       name: "customer-health-digest",
+      sample: "Three reopenings share one incident. Review the outstanding workaround before treating them as separate risks.",
       evidence: ["cases:file", "customer:mail"],
       check: "Compare reopenings and misses to case volume and period. A single complaint is not an account-wide trend or proof of churn.",
       title: "Customer service health digest",
@@ -708,6 +722,8 @@ export default {
     },
     {
       name: "incident-action-verification",
+      workiqValue: "Join incident review promises to rollout updates, ticket history and test results to distinguish a closed task from a verified fix.",
+      sample: "The ticket closed, but Europe has no rollout record. Keep the action pending until deployment and tests are verified.",
       evidence: ["postmortem:file", "release:chat"],
       check: "Match each action ID to deployment scope and the agreed acceptance test. A closed ticket or merged change alone does not prove the fix reached affected users.",
       title: "Post-incident action verification",

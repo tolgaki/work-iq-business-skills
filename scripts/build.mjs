@@ -18,7 +18,7 @@ export const MARKETPLACE = {
   repository: "https://github.com/tolgaki/work-iq-business-skills",
   description:
     "Role-based plugins for Finance, Sales, Service, Legal, Executives and Marketing. Each skill is grounded in Microsoft 365 work data through Work IQ.",
-  version: "1.1.0",
+  version: "1.2.0",
   license: "MIT",
 };
 
@@ -27,7 +27,7 @@ const AGENT_PLUGINS_MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.sc
 const WORKIQ_STDIO = { command: "npx", args: ["-y", "@microsoft/workiq@1.0.1", "mcp"] };
 
 const NAME_RE = /^[a-z0-9](?:[a-z0-9]|-(?!-))*[a-z0-9]$/;
-const REQUIRED_SKILL_FIELDS = ["name", "title", "summary", "description", "inputs", "workiq", "steps", "output", "examples"];
+const REQUIRED_SKILL_FIELDS = ["name", "title", "summary", "description", "inputs", "workiqValue", "workiq", "steps", "output", "examples"];
 // Tools documented in the Work IQ MCP tool reference.
 // https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference
 const WORKIQ_TOOLS = new Set([
@@ -89,6 +89,7 @@ export function validate(verticals) {
         errors.push(`${sw}: ${error.message}`);
       }
       if (typeof s.check !== "string" || !s.check.trim()) errors.push(`${sw}: missing domain check`);
+      if (typeof s.sample !== "string" || !s.sample.trim() || /[|\r\n]/.test(s.sample)) errors.push(`${sw}: expected a one-line fictional result without table delimiters`);
       for (const k of REQUIRED_SKILL_FIELDS) {
         if (s[k] === undefined || (Array.isArray(s[k]) && s[k].length === 0)) errors.push(`${sw}: missing "${k}"`);
       }

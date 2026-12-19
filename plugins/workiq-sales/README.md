@@ -9,23 +9,23 @@ This plugin has **15 skills**: 10 cover the original Sales scenarios and 5 are a
 
 ## Skills
 
-| Skill | Scenario | What it does |
-|---|---|---|
-| [`customer-ready-pitch`](skills/customer-ready-pitch/SKILL.md) | Customer-ready pitch | Tailors a pitch or deck to one customer using their stated priorities, past conversations and proof points from similar wins. |
-| [`rfp-compliance-matrix`](skills/rfp-compliance-matrix/SKILL.md) | RFP compliance matrix | Breaks an RFP into requirements and maps each one to a compliant answer, evidence and owner, with gaps flagged. |
-| [`proposal-pursuit-plan`](skills/proposal-pursuit-plan/SKILL.md) | Proposal pursuit | Runs a proposal pursuit: bid/no-bid view, win themes, team, timeline and the actions to win. |
-| [`weekly-account-intelligence`](skills/weekly-account-intelligence/SKILL.md) | Weekly account intelligence | Summarises what happened with each account this week: customer contact, internal discussion, risks, opportunities and next steps. |
-| [`buying-committee-map`](skills/buying-committee-map/SKILL.md) | Buying-committee engagement | Maps the customer's buying committee, how engaged each person is, and who on our side covers them. |
-| [`pipeline-risk-review`](skills/pipeline-risk-review/SKILL.md) | Pipeline risk reviews | Tests each open deal against the evidence in mail and meetings and flags the ones whose stage or close date is not supported. |
-| [`qbr-renewal-review`](skills/qbr-renewal-review/SKILL.md) | QBR and renewal review | Prepares a quarterly business review or renewal review with outcomes delivered, issues, health and the renewal position. |
-| [`expansion-upsell-plays`](skills/expansion-upsell-plays/SKILL.md) | Expansion and upsell | Finds expansion and upsell opportunities in an account from needs the customer has already raised, and plans the play. |
-| [`sales-customer-onboarding`](skills/sales-customer-onboarding/SKILL.md) | Customer onboarding | Hands a newly won customer from sales to delivery with everything promised, everyone involved and a first-90-days plan. |
-| [`value-case-approval`](skills/value-case-approval/SKILL.md) | Value case approval | Builds a quantified value case for the customer and the internal deal approval pack, with every assumption sourced. |
-| [`customer-call-prep`](skills/customer-call-prep/SKILL.md) | _Added_ | Briefs a seller before a customer meeting: attendees, history, open items, goals for the call and questions to ask. |
-| [`sales-meeting-follow-up`](skills/sales-meeting-follow-up/SKILL.md) | _Added_ | Turns a customer meeting into a recap, action list, follow-up email draft and suggested CRM notes. |
-| [`deal-win-loss-review`](skills/deal-win-loss-review/SKILL.md) | _Added_ | Explains why a deal was won or lost from the evidence, and finds patterns across many deals. |
-| [`mutual-action-plan`](skills/mutual-action-plan/SKILL.md) | _Added_ | Builds a joint close plan with the customer: milestones, owners on both sides and dates, drawn from what was agreed in meetings and mail. |
-| [`deal-desk-brief`](skills/deal-desk-brief/SKILL.md) | _Added_ | Prepares the deal desk or approval brief: pricing, terms against standard, the customer's discount history and the approvals needed. |
+| Skill | Scenario | What it does | Example result (fictional) |
+|---|---|---|---|
+| [`customer-ready-pitch`](skills/customer-ready-pitch/SKILL.md) | Customer-ready pitch | Tailors a pitch or deck to one customer using their stated priorities, past conversations and proof points from similar wins. | Lead with the buyer's month-end delay. Use the approved pilot result, not another client's private savings. |
+| [`rfp-compliance-matrix`](skills/rfp-compliance-matrix/SKILL.md) | RFP compliance matrix | Breaks an RFP into requirements and maps each one to a compliant answer, evidence and owner, with gaps flagged. | R17 requires local hosting. The roadmap is not proof of availability; mark evidence pending and ask engineering. |
+| [`proposal-pursuit-plan`](skills/proposal-pursuit-plan/SKILL.md) | Proposal pursuit | Runs a proposal pursuit: bid/no-bid view, win themes, team, timeline and the actions to win. | Hold the bid decision. The addendum makes certification mandatory and the current certificate expires before delivery. |
+| [`weekly-account-intelligence`](skills/weekly-account-intelligence/SKILL.md) | Weekly account intelligence | Summarises what happened with each account this week: customer contact, internal discussion, risks, opportunities and next steps. | Move Northwind up the list: the buyer moved procurement forward a week and pricing approval is still open. |
+| [`buying-committee-map`](skills/buying-committee-map/SKILL.md) | Buying-committee engagement | Maps the customer's buying committee, how engaged each person is, and who on our side covers them. | Finance was invited twice but never confirmed authority. Ask the sponsor who owns budget approval. |
+| [`pipeline-risk-review`](skills/pipeline-risk-review/SKILL.md) | Pipeline risk reviews | Tests each open deal against the evidence in mail and meetings and flags the ones whose stage or close date is not supported. | Keep C-41 recorded as Commit. Friday is at risk because the buyer's review starts Monday; verify an exception. |
+| [`qbr-renewal-review`](skills/qbr-renewal-review/SKILL.md) | QBR and renewal review | Prepares a quarterly business review or renewal review with outcomes delivered, issues, health and the renewal position. | Adoption rose from 40% to 55%. Show that gain to the customer; keep discount limits in the internal brief. |
+| [`expansion-upsell-plays`](skills/expansion-upsell-plays/SKILL.md) | Expansion and upsell | Finds expansion and upsell opportunities in an account from needs the customer has already raised, and plans the play. | The requested seats are already licensed. Fix activation first rather than proposing a larger contract. |
+| [`sales-customer-onboarding`](skills/sales-customer-onboarding/SKILL.md) | Customer onboarding | Hands a newly won customer from sales to delivery with everything promised, everyone involved and a first-90-days plan. | The signed scope covers one region. Confirm the second region promised in email before staffing it. |
+| [`value-case-approval`](skills/value-case-approval/SKILL.md) | Value case approval | Builds a quantified value case for the customer and the internal deal approval pack, with every assumption sourced. | The conservative case never recovers setup costs within 24 months. Validate volume assumptions before approval. |
+| [`customer-call-prep`](skills/customer-call-prep/SKILL.md) | _Added_ | Briefs a seller before a customer meeting: attendees, history, open items, goals for the call and questions to ask. | The buyer raised migration risk after the invite went out. Open with the cutover plan and confirm the owner. |
+| [`sales-meeting-follow-up`](skills/sales-meeting-follow-up/SKILL.md) | _Added_ | Turns a customer meeting into a recap, action list, follow-up email draft and suggested CRM notes. | The buyer accepted a pilot, not the rollout date. Draft the recap with the date marked proposed. |
+| [`deal-win-loss-review`](skills/deal-win-loss-review/SKILL.md) | _Added_ | Explains why a deal was won or lost from the evidence, and finds patterns across many deals. | The buyer cited implementation time. Pricing was a seller hypothesis; keep it out of confirmed loss reasons. |
+| [`mutual-action-plan`](skills/mutual-action-plan/SKILL.md) | _Added_ | Builds a joint close plan with the customer: milestones, owners on both sides and dates, drawn from what was agreed in meetings and mail. | Legal review is agreed for Tuesday. Signature on Friday remains proposed until the buyer confirms procurement timing. |
+| [`deal-desk-brief`](skills/deal-desk-brief/SKILL.md) | _Added_ | Prepares the deal desk or approval brief: pricing, terms against standard, the customer's discount history and the approvals needed. | One free month on a 12-month term raises the effective discount. Recheck approval against net price. |
 
 ## Install
 

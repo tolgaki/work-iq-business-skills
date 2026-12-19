@@ -9,23 +9,23 @@ This plugin has **15 skills**: 10 cover the original Executives scenarios and 5 
 
 ## Skills
 
-| Skill | Scenario | What it does |
-|---|---|---|
-| [`exec-command-center`](skills/exec-command-center/SKILL.md) | Executive command center | Shows on one page what needs the executive today: decisions, meetings, at-risk items and messages from key people. |
-| [`exec-inbox-triage`](skills/exec-inbox-triage/SKILL.md) | Inbox triage at scale | Sorts a large executive inbox into reply, delegate, read and archive, and drafts the replies and handoffs. |
-| [`board-meeting-prep`](skills/board-meeting-prep/SKILL.md) | Board prep | Assembles the board pre-read, tracks open actions from the last meeting, and prepares talking points and likely questions. |
-| [`cross-org-leadership-brief`](skills/cross-org-leadership-brief/SKILL.md) | Cross-org leadership briefs | Summarises what is happening across several organisations: progress, risks, dependencies and asks of leadership. |
-| [`exec-weekly-synthesis`](skills/exec-weekly-synthesis/SKILL.md) | Weekly synthesis and prep | Looks back at what happened this week and forward at what next week needs, with prep for each key meeting. |
-| [`exec-topic-briefing`](skills/exec-topic-briefing/SKILL.md) | Topic and relationship briefings | Briefs the executive on a topic, account or person: history, current state, open issues and who is involved. |
-| [`exec-performance-exceptions`](skills/exec-performance-exceptions/SKILL.md) | Performance and exception analytics | Finds the metrics that are off plan, explains why using the discussion behind them, and names who owns the fix. |
-| [`exec-decision-brief`](skills/exec-decision-brief/SKILL.md) | Cited decision briefs | Frames a decision with options, evidence, trade-offs and a recommendation, every claim linked to its source. |
-| [`exec-memo-and-deck`](skills/exec-memo-and-deck/SKILL.md) | Delegated memo and deck | Turns an executive's brief into a draft memo and a slide outline grounded in the source material. |
-| [`exec-ooo-handoff`](skills/exec-ooo-handoff/SKILL.md) | Out-of-office handoffs | Prepares an executive's time away: handoff notes for delegates, meeting coverage, automatic replies and a return catch-up. |
-| [`exec-commitment-tracker`](skills/exec-commitment-tracker/SKILL.md) | _Added_ | Lists what the executive has promised others and what others owe the executive, from mail, chats and meetings. |
-| [`exec-one-on-one-prep`](skills/exec-one-on-one-prep/SKILL.md) | _Added_ | Prepares the executive for a one-on-one with a direct report, peer or manager: open items, recent work and topics to raise. |
-| [`exec-meeting-debrief`](skills/exec-meeting-debrief/SKILL.md) | _Added_ | Turns a meeting's transcript, recap and chat into decisions, owners, deadlines and draft follow-ups. |
-| [`town-hall-follow-up`](skills/town-hall-follow-up/SKILL.md) | _Added_ | After an all-hands, collects the questions left unanswered from Q&A, chat and mail, groups them into themes and prepares answers and an FAQ for approval. |
-| [`exec-decision-recheck`](skills/exec-decision-recheck/SKILL.md) | _Added_ | Checks a recorded decision against later approvals and identifies work still following the old direction. |
+| Skill | Scenario | What it does | Example result (fictional) |
+|---|---|---|---|
+| [`exec-command-center`](skills/exec-command-center/SKILL.md) | Executive command center | Shows on one page what needs the executive today: decisions, meetings, at-risk items and messages from key people. | Resolve the funding decision before noon. Delegate the routine status update after confirming cover. |
+| [`exec-inbox-triage`](skills/exec-inbox-triage/SKILL.md) | Inbox triage at scale | Recommends which threads to answer, delegate or defer and drafts replies without moving mail. | The thread is unread but a delegate answered yesterday. Review the remaining pricing question only. |
+| [`board-meeting-prep`](skills/board-meeting-prep/SKILL.md) | Board prep | Assembles the board pre-read, tracks open actions from the last meeting, and prepares talking points and likely questions. | Two papers disagree on headcount. Ask Finance to reconcile versions before distributing the pack. |
+| [`cross-org-leadership-brief`](skills/cross-org-leadership-brief/SKILL.md) | Cross-org leadership briefs | Summarises what is happening across several organisations: progress, risks, dependencies and asks of leadership. | Engineering expects Friday; Operations has not accepted the handoff. Ask both leads to confirm readiness. |
+| [`exec-weekly-synthesis`](skills/exec-weekly-synthesis/SKILL.md) | Weekly synthesis and prep | Looks back at what happened this week and forward at what next week needs, with prep for each key meeting. | The pilot decision slipped to Tuesday. Prepare the revised cost options rather than reporting approval this week. |
+| [`exec-topic-briefing`](skills/exec-topic-briefing/SKILL.md) | Topic and relationship briefings | Briefs the executive on a topic, account or person: history, current state, open issues and who is involved. | The revised brief supersedes last month's expansion plan. Confirm the smaller scope before meeting the sponsor. |
+| [`exec-performance-exceptions`](skills/exec-performance-exceptions/SKILL.md) | Performance and exception analytics | Finds the metrics that are off plan, explains why using the discussion behind them, and names who owns the fix. | Retention fell two percentage points. Check the changed cohort definition before assigning a cause. |
+| [`exec-decision-brief`](skills/exec-decision-brief/SKILL.md) | Cited decision briefs | Frames a decision with options, evidence, trade-offs and a recommendation, every claim linked to its source. | Option B saves more but misses the deadline. Decide whether the delay is acceptable before committing funds. |
+| [`exec-memo-and-deck`](skills/exec-memo-and-deck/SKILL.md) | Delegated memo and deck | Turns an executive's brief into a draft memo and a slide outline grounded in the source material. | Slide 3 uses the prior forecast. Reconcile it with the memo before circulating either draft. |
+| [`exec-ooo-handoff`](skills/exec-ooo-handoff/SKILL.md) | Out-of-office handoffs | Prepares an executive's time away: handoff notes for delegates, meeting coverage, automatic replies and a return catch-up. | Cover is confirmed for the launch, not the board meeting. Obtain a delegate before listing that meeting as covered. |
+| [`exec-commitment-tracker`](skills/exec-commitment-tracker/SKILL.md) | _Added_ | Lists what the executive has promised others and what others owe the executive, from mail, chats and meetings. | The owner accepted Friday, not Wednesday. Keep the original request and track Friday as the commitment. |
+| [`exec-one-on-one-prep`](skills/exec-one-on-one-prep/SKILL.md) | _Added_ | Prepares the executive for a one-on-one with a direct report, peer or manager: open items, recent work and topics to raise. | Start with the promised staffing decision. Ask what changed since the last check-in and agree the next step. |
+| [`exec-meeting-debrief`](skills/exec-meeting-debrief/SKILL.md) | _Added_ | Turns a meeting's transcript, recap and chat into decisions, owners, deadlines and draft follow-ups. | The recap proposes May. A later correction confirms June; mark the change and ask for the missing owner. |
+| [`town-hall-follow-up`](skills/town-hall-follow-up/SKILL.md) | _Added_ | After an all-hands, collects the questions left unanswered from Q&A, chat and mail, groups them into themes and prepares answers and an FAQ for approval. | Seven questions concern relocation. Two address exceptions not covered live; route those privately to HR. |
+| [`exec-decision-recheck`](skills/exec-decision-recheck/SKILL.md) | _Added_ | Determines whether a prior decision still applies, changed only for one group or was superseded, and flags stale plans. | The chair lifted the freeze for France only. Flag the global rollout plan for correction. |
 
 ## Install
 

@@ -17,6 +17,7 @@ const entityUrls = reads.map((r) => r.url.replace(/\$\{@(\w+)\}/g, (_, id) => va
 console.log(JSON.stringify({
   skill: name,
   prompt: skill.examples[0],
+  fictionalResult: skill.sample,
   fixture: "Synthetic IDs only. No requests sent. Do not execute these reads against a tenant.",
   direct: { name: "fetch", arguments: { sessionId, entityUrls, query: skill.summary } },
   recipe: { name: "run_recipe", arguments: { sessionId, wiqr: renderRecipe(skill), values, dryRun: true } },

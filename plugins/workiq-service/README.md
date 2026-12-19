@@ -9,23 +9,23 @@ This plugin has **15 skills**: 10 cover the original Service scenarios and 5 are
 
 ## Skills
 
-| Skill | Scenario | What it does |
-|---|---|---|
-| [`case-intake-brief`](skills/case-intake-brief/SKILL.md) | Case-intake briefs | Turns a new case into a one-page brief with the customer's history, entitlement, related cases and open questions. |
-| [`case-root-cause-diagnosis`](skills/case-root-cause-diagnosis/SKILL.md) | Root-cause diagnosis | Works out the likely root cause of a case by matching its symptoms to known issues, incidents, changes and similar resolved cases. |
-| [`knowledge-cited-reply`](skills/knowledge-cited-reply/SKILL.md) | Knowledge-cited replying | Drafts a customer reply that answers the question and cites the knowledge articles and documents it relies on. |
-| [`sla-risk-triage`](skills/sla-risk-triage/SKILL.md) | SLA-risk triage | Ranks open cases by risk of breaching their SLA and recommends who should act on each one now. |
-| [`stalled-case-reengagement`](skills/stalled-case-reengagement/SKILL.md) | Stalled-case re-engagement | Finds cases that have gone quiet, works out why, and drafts the message that gets each one moving again. |
-| [`service-manager-intervention`](skills/service-manager-intervention/SKILL.md) | Manager interventions | Spots the cases and customers that need a manager to step in now, and prepares the manager to act. |
-| [`case-escalation-handoff`](skills/case-escalation-handoff/SKILL.md) | Escalation handoffs | Packages a case for escalation to a higher tier, engineering or another team so nobody has to ask the customer again. |
-| [`voice-of-customer-synthesis`](skills/voice-of-customer-synthesis/SKILL.md) | Voice-of-customer synthesis | Turns cases, complaints, surveys and account conversations into ranked customer themes with quotes and business impact. |
-| [`service-operations-review`](skills/service-operations-review/SKILL.md) | Service operations review | Prepares the weekly, monthly or quarterly service review with metrics, the stories behind them and actions. |
-| [`service-agent-coaching`](skills/service-agent-coaching/SKILL.md) | Coaching and training | Builds coaching plans and training material from real case work, quality reviews and knowledge gaps. |
-| [`service-shift-handover`](skills/service-shift-handover/SKILL.md) | _Added_ | Writes the end-of-shift or follow-the-sun handover: open critical cases, promises due and what the next shift must do first. |
-| [`case-to-knowledge-article`](skills/case-to-knowledge-article/SKILL.md) | _Added_ | Turns resolved cases into draft knowledge articles, and finds gaps where agents keep solving the same problem without an article. |
-| [`major-incident-comms`](skills/major-incident-comms/SKILL.md) | _Added_ | Drafts customer and internal status updates during an outage or major incident, consistent with the latest engineering facts. |
-| [`customer-health-digest`](skills/customer-health-digest/SKILL.md) | _Added_ | Summarises one account's service health for its account team: open cases, escalations, sentiment, SLA misses and risks to the renewal. |
-| [`incident-action-verification`](skills/incident-action-verification/SKILL.md) | _Added_ | Checks whether corrective actions from an incident review shipped and passed their agreed tests. |
+| Skill | Scenario | What it does | Example result (fictional) |
+|---|---|---|---|
+| [`case-intake-brief`](skills/case-intake-brief/SKILL.md) | Case-intake briefs | Turns a new case into a one-page brief with the customer's history, entitlement, related cases and open questions. | The customer reports a site-wide outage. Only one tenant is verified; confirm scope before assigning severity. |
+| [`case-root-cause-diagnosis`](skills/case-root-cause-diagnosis/SKILL.md) | Root-cause diagnosis | Works out the likely root cause of a case by matching its symptoms to known issues, incidents, changes and similar resolved cases. | The error predates the rollout. Compare affected builds before naming the release as the cause. |
+| [`knowledge-cited-reply`](skills/knowledge-cited-reply/SKILL.md) | Knowledge-cited replying | Drafts a customer reply that answers the question and cites the knowledge articles and documents it relies on. | The article applies to version 4 only. Ask for the installed version before recommending the reset. |
+| [`sla-risk-triage`](skills/sla-risk-triage/SKILL.md) | SLA-risk triage | Ranks open cases by risk of breaching their SLA and recommends who should act on each one now. | First response met. Resolution is paused with two service hours left; verify resumption after the customer reply. |
+| [`stalled-case-reengagement`](skills/stalled-case-reengagement/SKILL.md) | Stalled-case re-engagement | Finds cases that have gone quiet, works out why, and drafts the message that gets each one moving again. | A bot replied yesterday, but the customer has waited six days for logs. Draft a follow-up to support. |
+| [`service-manager-intervention`](skills/service-manager-intervention/SKILL.md) | Manager interventions | Spots the cases and customers that need a manager to step in now, and prepares the manager to act. | Two commitments slipped and no owner is assigned. Ask the duty manager to confirm coverage today. |
+| [`case-escalation-handoff`](skills/case-escalation-handoff/SKILL.md) | Escalation handoffs | Packages a case for escalation to a higher tier, engineering or another team so nobody has to ask the customer again. | Sync fails only on build 42. Give engineering the redacted reproduction and request a build comparison. |
+| [`voice-of-customer-synthesis`](skills/voice-of-customer-synthesis/SKILL.md) | Voice-of-customer synthesis | Turns cases, complaints, surveys and account conversations into ranked customer themes with quotes and business impact. | Nine complaints trace to two accounts. Report concentrated impact rather than a broad decline. |
+| [`service-operations-review`](skills/service-operations-review/SKILL.md) | Service operations review | Prepares the weekly, monthly or quarterly service review with metrics, the stories behind them and actions. | Backlog rose by 12, but flows explain only 10. Reconcile transfers before reporting the trend. |
+| [`service-agent-coaching`](skills/service-agent-coaching/SKILL.md) | Coaching and training | Builds coaching plans and training material from real case work, quality reviews and knowledge gaps. | Two sampled replies omit next steps. Practise a clear handoff using the approved rubric, not an employee ranking. |
+| [`service-shift-handover`](skills/service-shift-handover/SKILL.md) | _Added_ | Writes the end-of-shift or follow-the-sun handover: open critical cases, promises due and what the next shift must do first. | Case 412 needs an update at 09:00 UTC. Keep the current owner until the receiving shift acknowledges. |
+| [`case-to-knowledge-article`](skills/case-to-knowledge-article/SKILL.md) | _Added_ | Turns resolved cases into draft knowledge articles, and finds gaps where agents keep solving the same problem without an article. | The workaround is verified on v3 only. Limit the article to v3 and include rollback instructions. |
+| [`major-incident-comms`](skills/major-incident-comms/SKILL.md) | _Added_ | Drafts customer and internal status updates during an outage or major incident, consistent with the latest engineering facts. | Service is recovering in Europe. The cause is unconfirmed; give the next update time instead of a repair estimate. |
+| [`customer-health-digest`](skills/customer-health-digest/SKILL.md) | _Added_ | Summarises one account's service health for its account team: open cases, escalations, sentiment, SLA misses and risks to the renewal. | Three reopenings share one incident. Review the outstanding workaround before treating them as separate risks. |
+| [`incident-action-verification`](skills/incident-action-verification/SKILL.md) | _Added_ | Checks whether corrective actions from an incident review shipped and passed their agreed tests. | The ticket closed, but Europe has no rollout record. Keep the action pending until deployment and tests are verified. |
 
 ## Install
 

@@ -32,6 +32,7 @@ export default {
   skills: [
     {
       name: "campaign-asset-production",
+      sample: "The offer ends Friday. Include the deadline in each variant and withhold copy for unapproved markets.",
       evidence: ["brief:file", "claims:file"],
       check: "Check each channel variant against the approved offer, qualifiers, audience and expiry. Keep required disclosures next to the claim.",
       scenario: "Campaign asset production",
@@ -81,6 +82,7 @@ export default {
     },
     {
       name: "launch-kit-builder",
+      sample: "The release owner cleared preview only. Replace general availability wording and keep the launch announcement on hold.",
       evidence: ["plan:file", "decision:mail"],
       check: "Verify release gate, geography, availability and embargo against the release owner. Split internal enablement from publishable copy.",
       scenario: "Launch kits",
@@ -129,6 +131,7 @@ export default {
     },
     {
       name: "messaging-governance-review",
+      sample: "The headline uses the approved name but implies a guarantee. Route the claim for substantiation.",
       evidence: ["copy:file", "guidelines:file"],
       check: "Compare exact wording and implied promises to the current guide. Distinguish stylistic edits from claims needing new approval.",
       scenario: "Messaging governance",
@@ -175,6 +178,7 @@ export default {
     },
     {
       name: "campaign-optimization",
+      sample: "The newer cohort has not completed its conversion window. Wait before shifting spend.",
       evidence: ["metrics:file", "change:chat"],
       check: "Compare mature cohorts with matching attribution windows. Check sample size, spend and conversion denominators before proposing a controlled test.",
       scenario: "Campaign optimization",
@@ -228,6 +232,7 @@ export default {
     },
     {
       name: "content-drift-audit",
+      sample: "An old deck still appears in search, but the live page is current. Fix the deck only.",
       evidence: ["published:file", "baseline:file"],
       check: "Check the live version, locale and effective date. An outdated indexed copy is not proof that a page is still wrong.",
       scenario: "Content drift audits",
@@ -275,11 +280,12 @@ export default {
     },
     {
       name: "campaign-command-center",
+      sample: "Committed spend includes the paid invoice. Remove the overlap before reporting remaining budget.",
       evidence: ["tracker:file", "blocker:chat"],
       check: "Reconcile committed and actual spend without double counting. Report last refresh and blockers against each launch gate.",
       scenario: "Campaign command center",
       title: "Campaign command centre",
-      summary: "Gives one live view of every active campaign: status, milestones, blockers, approvals, spend and owners.",
+      summary: "Shows an as-of snapshot of campaign status, spend and blockers, with owners, source refresh times and coverage gaps.",
       description:
         "For marketing leads, campaign managers and marketing operations. Produces a command-centre view across active campaigns: status, upcoming milestones, overdue tasks, pending approvals, budget and pacing, risks and owners. Uses Work IQ to read the campaign tracker and calendar, approval emails, agency threads and Teams channels in Microsoft 365, plus connected marketing data. Use when a marketing lead asks what is happening across campaigns, what is blocked or at risk, for a weekly campaign stand-up, or what needs their decision.",
       inputs: [
@@ -292,7 +298,7 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Find the campaign tracker, marketing calendar and budget sheet.", example: "FY27 Q1 campaign tracker and marketing calendar (capabilities: OneDriveAndSharePoint)" },
         { tool: "retrieve", use: "Find blockers, delays and pending approvals in mail and campaign channels over the last 14 days.", example: "Which campaign assets are waiting for legal or brand approval this week? Cite the threads." },
-        { tool: "retrieve", use: "Read live status and spend from connected marketing automation or project systems. If no connector returns data, use the tracker and say so.", example: "Active campaign status, budget and spend to date (capabilities: GraphConnectors, strategy: copilot)" },
+        { tool: "retrieve", use: "Locate status and spend signals. Verify against a dated connector read or tracker and state its coverage.", example: "Active campaign status, budget and spend to date (capabilities: GraphConnectors, strategy: copilot)" },
         { tool: "getSchedule", use: "Check approvers' availability when an approval is on the critical path.", example: "Free/busy for the brand approver from 2026-12-10T08:00:00-08:00 to 2026-12-10T18:00:00-08:00" },
       ],
       steps: [
@@ -303,7 +309,7 @@ export default {
         "Write the stand-up summary and nudges for overdue owners as text the user can paste.",
       ],
       output: [
-        "Portfolio summary: campaigns by status, spend versus plan.",
+        "Portfolio snapshot: refresh time, campaigns covered versus expected, missing sources, status and spend versus plan.",
         "Campaign table: campaign, owner, stage, next milestone, status, issue, source.",
         "Decisions needed and pending approvals.",
         "Next two weeks' milestones.",
@@ -321,11 +327,12 @@ export default {
     },
     {
       name: "event-command-center",
+      sample: "Registrations exceed room capacity by 20. Confirm overflow space; registrations are not attendance.",
       evidence: ["runbook:file", "confirmation:mail"],
       check: "Confirm venue time zone, capacity, speaker commitments and fallback owner. Registrations are not attendance.",
       scenario: "Event command center",
       title: "Event command centre",
-      summary: "Runs an event from one view: logistics, speakers, content, registrations, risks and follow-ups, before, during and after the event.",
+      summary: "Builds an event readiness brief with logistics, speakers, registrations, risks and proposed follow-ups.",
       description:
         "For event managers, field marketers and webinar producers. Runs a command-centre view for a conference, customer event, field event or webinar: run-of-show, logistics, speakers and content status, registration and attendance, vendor issues, risks and follow-ups. Uses Work IQ to read the event plan, vendor and speaker email, Teams channels, calendars and connected registration data in Microsoft 365. Use when asked where event preparation stands, what is at risk, for a daily event briefing, speaker status, or the follow-up list after the event.",
       inputs: [
@@ -373,6 +380,7 @@ export default {
     },
     {
       name: "marketing-customer-signal-synthesis",
+      sample: "Five field reports repeat one interview. Test the message with more accounts before changing positioning.",
       evidence: ["research:file", "feedback:mail"],
       check: "Separate first-hand evidence from repeated field summaries. Count unique accounts and include disconfirming signals.",
       scenario: "Customer-signal synthesis",
@@ -423,6 +431,7 @@ export default {
     },
     {
       name: "marketing-competitive-response",
+      sample: "The competitor's offer excludes enterprise use. Limit comparisons to the eligible tier and cite the dated terms.",
       evidence: ["announcement:file", "analysis:mail"],
       check: "Verify public competitor claims against the original dated source. Keep internal speculation out of comparative copy.",
       scenario: "Competitive response",
@@ -474,6 +483,7 @@ export default {
     },
     {
       name: "post-launch-readout",
+      sample: "Trials rose 12% after launch. A concurrent promotion prevents attributing the full increase to the release.",
       evidence: ["goals:file", "results:file"],
       check: "Freeze the pre-launch baseline and attribution window. Separate observed lift from causal impact and immature conversions.",
       scenario: "Post-launch readouts",
@@ -523,6 +533,7 @@ export default {
     },
     {
       name: "content-calendar-planner",
+      sample: "The proposed article precedes embargo release. Move the draft slot after clearance and confirm reviewer capacity.",
       evidence: ["calendar:file", "approval:mail"],
       check: "Match each asset to audience, embargo, review lead time and owner capacity. Proposed slots are not publication approvals.",
       title: "Content calendar planner",
@@ -567,6 +578,7 @@ export default {
     },
     {
       name: "press-and-analyst-briefing-prep",
+      sample: "The launch date is still embargoed. Use the approved holding line until communications confirms release.",
       evidence: ["interview:event", "lines:file"],
       check: "Verify embargo and on-record status. Use approved lines only and provide a holding response for unapproved topics.",
       title: "Press and analyst briefing prep",
@@ -613,6 +625,7 @@ export default {
     },
     {
       name: "marketing-persona-research",
+      sample: "Four interviews suggest reporting friction. Label it a hypothesis until the wider segment is sampled.",
       evidence: ["interviews:file", "research:file"],
       check: "State sample and selection bias. Separate observed needs from hypotheses; do not infer sensitive attributes.",
       title: "Persona and segment research",
@@ -657,6 +670,7 @@ export default {
     },
     {
       name: "webinar-follow-up",
+      sample: "Three of 24 opt-ins were withdrawn. Recheck the remaining 21 before outreach; return unaddressed copy.",
       evidence: ["session:event", "attendance:file"],
       check: "Check current purpose-specific permission and suppression at handoff, not just registration. Keep service responses separate from promotion.",
       title: "Webinar and event follow-up",
@@ -701,6 +715,7 @@ export default {
     },
     {
       name: "claims-substantiation-check",
+      sample: "The 3x result applies only to one benchmark. Qualify the claim with its test conditions or remove it.",
       evidence: ["copy:file", "proof:file"],
       check: "Match express and implied claims to evidence available before publication, including population, conditions, date and comparison baseline.",
       title: "Claims substantiation check",

@@ -12,7 +12,7 @@ Use the same playbooks in **GitHub Copilot**, **Claude**, **ChatGPT** (and Codex
 
 In a [worked example](docs/showcase.md), the seller's forecast says **Commit**, but the buyer's latest mail puts procurement review **after** Friday. The skill keeps the recorded category, flags the conflicting date with both sources, and drafts the question to resolve it. It doesn't change CRM or invent a probability.
 
-From a clone, run `npm run demo -- pipeline-risk-review` to see the prompt, direct request, WIQR dry-run request and decision check with synthetic IDs. No tenant, sign-in or package install required. [Try all six examples](docs/showcase.md) or [browse every skill and recipe](docs/skills-catalog.md).
+From a clone, run `npm run demo -- pipeline-risk-review` to see the prompt, direct request, WIQR dry-run request and a fictional result with synthetic IDs. No tenant, sign-in or package install required. [Try all six examples](docs/showcase.md) or [browse every skill and recipe](docs/skills-catalog.md).
 
 ## What's inside
 

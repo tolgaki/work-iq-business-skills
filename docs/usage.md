@@ -2,6 +2,14 @@
 
 Start with [six worked decisions](showcase.md). Each skill supports [direct Work IQ reads and an optional WIQR evidence check](recipes.md). The recipe does not replace source discovery, reading originals or professional review.
 
+## Before your first request
+
+1. [Install your role plugin and connect Work IQ](installation.md). Verify the skill appears in your host and that the correct work account can access the source. Hosted apps need their own approved connection.
+2. Give the job, subject and relevant period or link. Name a shared mailbox or Teams channel explicitly. You do **not** need to look up IDs, paste a recipe or know the tool names.
+3. For figures, contract wording or a full queue, make sure the original is readable. For CRM, ticketing or finance systems, you'll need an authorised connector read or a dated export for exact records. With only search hits, expect leads and gaps, not verified totals.
+
+**Which route?** Start with direct reads. Ask for “WIQR if supported” when repeating the same two source checks. Open the [catalog](skills-catalog.md) for the exact skill and its recipe. The assistant resolves the IDs. Use direct reads for one source, a different source mix, a delegated mailbox or a Teams channel. A denial stops the affected work on either route.
+
 ## Asking for help
 
 Just describe the job. The host reads each skill's description and loads the one that matches.
@@ -33,7 +41,7 @@ Every skill uses the same output shape so you can scan it quickly:
 3. **Sources.** Numbered links to the emails, meetings, chats and files used.
 4. **Gaps and assumptions.** What was missing, stale or inferred, and who could confirm it.
 
-If Work IQ is not connected, the skill says so and can still work from material you paste in. That output is labelled **Not grounded in Work IQ**.
+Each installed skill shows a fictional example result to illustrate the decision. It is never evidence. If Work IQ is disconnected, follow [setup](installation.md#verify-the-install) or provide authorised material for an answer labelled **Not grounded in Work IQ**. An access denial is not a disconnection.
 
 ## Approvals
 
@@ -45,7 +53,7 @@ When an action would help, the skill shows you the content and states exactly wh
 - "Post this to the #sync-escalations channel now? Everyone in the channel will see it."
 - "Send invitations for the Contoso kickoff to these five people now?"
 
-Only mail saved to Drafts is a draft. Posts and invitations go out straight away, so the skill says so. It proceeds only after you approve **that specific action**, and approving one action does not approve the next. By default your tenant blocks these writes; if so, the skill gives you the text to paste instead.
+Only mail saved to Drafts is a draft. Posts and invitations go out straight away. Approving **one specific action** does not approve the next. Work IQ documents mutations as blocked by default; the connected tenant's policy and permissions determine what is allowed. Report the actual outcome. Stop on denial and verify an uncertain result before any retry.
 
 ## Examples by function
 

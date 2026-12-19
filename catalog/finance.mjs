@@ -32,6 +32,7 @@ export default {
   skills: [
     {
       name: "close-variance-pack",
+      sample: "Travel ran $12k over budget. Invoices explain $8k; ask the owner to reconcile the remaining $4k.",
       evidence: ["ledger:file", "owner:mail"],
       check: "Compute actual minus comparator, divide by the absolute comparator and show N/A for zero. Flag zero bases separately by amount. Confirm threshold logic and expense versus revenue direction; tie to the ledger before crediting an explanation.",
       scenario: "Close variance packs",
@@ -83,6 +84,7 @@ export default {
     },
     {
       name: "gl-reconciliation",
+      sample: "The $900 ledger gap falls to $100 after matching an $800 deposit in transit. Keep the account open.",
       evidence: ["generalLedger:file", "subledger:file"],
       check: "Match entity, currency and cutoff. Bridge the signed gap with non-duplicated reconciling items; show the residual, not just matching totals.",
       scenario: "GL reconciliation",
@@ -129,6 +131,8 @@ export default {
     },
     {
       name: "reconciliation-checks",
+      workiqValue: "Compare tracker dates with reviewer mail and file revisions to catch approvals that predate a correction.",
+      sample: "Two of 18 accounts changed after approval. Send those versions back for independent review.",
       evidence: ["register:file", "signoff:mail"],
       check: "Match each account to the period register and an independent review of that version. A later file edit reopens the sign-off question.",
       scenario: "Reconciliation checks",
@@ -149,11 +153,11 @@ export default {
         "Build the list of reconciliations in scope and their status from the tracker.",
         "Read each reconciliation's summary using verified source content. For each one, check: balance agrees, unexplained difference is zero, items are within ageing limits, evidence is attached, preparer and reviewer signed.",
         "Use Work IQ to find sign-offs or open reviewer questions that are not recorded in the file.",
-        "Score each reconciliation Green, Amber or Red and give the reason.",
+        "Apply the approved review rubric. If absent, propose: Red for a verified imbalance or overdue mandatory sign-off, Amber for an open non-blocking issue, Green only when all checks pass. Use Unknown if evidence is incomplete.",
         "Group recurring issues by owner and account type.",
       ],
       output: [
-        "Health summary: counts by Green, Amber and Red.",
+        "Health summary: counts by Green, Amber, Red and Unknown, with rubric and coverage.",
         "Exceptions table: account, issue, amount, age, owner, evidence.",
         "Recurring issues and suggested process fixes.",
         "Reminder text for owners (unsent).",
@@ -167,7 +171,8 @@ export default {
     },
     {
       name: "audit-evidence-pack",
-      evidence: ["population:file", "approval:mail"],
+      sample: "Nine of ten selected journals have dated approvals. JE-04 has only a forwarded assurance; obtain the original.",
+      evidence: ["population:file", "approval:approvalMail"],
       check: "Tie record counts and control totals to the source system. Match sample IDs, reviewer authority and approval timing; a sample hit does not prove population completeness or control effectiveness.",
       scenario: "Audit evidence packs",
       title: "Audit evidence pack",
@@ -187,14 +192,14 @@ export default {
         { tool: "retrieve", use: "Find policies, procedures, minutes and prior-year evidence (capabilities: OneDriveAndSharePoint, Meetings).", example: "Journal entry approval policy and FY25 SOX evidence for JE-02" },
         { tool: "fetch", use: "Capture message metadata (sender, sent time, recipients) for each approval, and list its attachments.", example: "/me/messages/{id}?$select=from,toRecipients,sentDateTime,conversationId then /me/messages/{id}/attachments" },
         { tool: "fetch", use: "Bound a mailbox sweep for approvals to one folder and the test window.", example: "/me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-07-01T00:00:00-07:00 and receivedDateTime lt 2026-10-01T00:00:00-07:00&$top=100" },
-        { tool: "ask", use: "Read a sampled journal or review file to confirm the approval attribute, passing it in fileUrls.", example: "Who approved this journal and when? (fileUrls: JE 10442 support workbook)" },
+        { tool: "retrieve", use: "Locate the sampled journal's approval record. Verify the actual log entry, authority and control timestamp.", example: "JE 10442 journal review and approval log" },
       ],
       steps: [
         "Restate each request item and the attribute the auditor will test (existence, approval, timeliness, completeness).",
         "Obtain the in-scope register from the system of record and the auditor's selection. Reconcile exclusions, duplicates and sample IDs. Without this, label population coverage unknown and limit conclusions to located items.",
         "Search Work IQ for evidence for each item in the test period. Prefer original artefacts over summaries.",
         "When sweeping mail, read one folder and the test window at a time with `$top=100`. If a page comes back full, split the window and say which ranges were not covered.",
-        "Record for every item: what it proves, who, when, and the link.",
+        "Record for every item: what it proves, who, when, and the link. Apply the control's time zone and defined approval event. Distinguish sent and received times from approval time; if the controlling timestamp is absent, mark timeliness unverified.",
         "Mark items with no evidence or weak evidence, and suggest who could supply it.",
         "Return the evidence index as a Markdown table. If the user wants a file, offer the host's document tool to save it in their own folder.",
       ],
@@ -217,6 +222,8 @@ export default {
     },
     {
       name: "supplier-evaluation",
+      workiqValue: "Pair quoted terms with delivery escalations and credits so a lower bid does not hide a service shortfall.",
+      sample: "Bid B costs less but lacks a required certificate. Do not shortlist it until procurement verifies eligibility.",
       evidence: ["scorecard:file", "complaint:mail"],
       check: "Normalise bids to one volume, term and currency. Show weights and missing dimensions; a mandatory compliance failure cannot be averaged away.",
       scenario: "Supplier evaluation",
@@ -242,7 +249,7 @@ export default {
         "Gather contract terms (price, term, renewal date, termination, SLAs) from the contract files.",
         "Gather performance evidence: escalations, delays, quality issues, credits, praise.",
         "Gather risk signals mentioned internally: financial health concerns, security reviews, single-source dependence.",
-        "Score each dimension 1-5 with cited evidence, then compute the weighted score.",
+        "Confirm weights total 100% and agree anchors (1 fails, 3 meets, 5 exceeds). Score only supported dimensions. Withhold the weighted score if evidence is missing; never average away a failed mandatory gate.",
         "Recommend renew, renegotiate, replace or monitor, with negotiation points.",
       ],
       output: [
@@ -261,6 +268,7 @@ export default {
     },
     {
       name: "opex-forecasting",
+      sample: "The signed start-date change shifts $30k to Q4. Keep the unapproved hire outside the baseline.",
       evidence: ["baseline:file", "change:mail"],
       check: "Bridge actuals through cutoff plus remaining commitments and scenarios. Do not double count an invoice already in actuals or put proposed hires in the approved baseline.",
       scenario: "OpEx forecasting",
@@ -304,6 +312,8 @@ export default {
     },
     {
       name: "quote-to-cash",
+      workiqValue: "Match acceptance mail and buyer disputes to order and invoice records to identify who can unblock collection.",
+      sample: "Delivery is accepted, but the invoice cites the old PO. Ask billing to confirm a correction before chasing cash.",
       evidence: ["order:file", "acceptance:mail"],
       check: "Match order, delivery, invoice and remittance IDs separately. Neither billing nor collection proves performance or recognition under the applicable policy.",
       scenario: "Quote-to-cash",
@@ -349,11 +359,13 @@ export default {
     },
     {
       name: "budget-consolidation",
+      workiqValue: "Check submission versions against owner corrections in mail before rolling up the numbers.",
+      sample: "The revision replaces the original, reducing the subtotal by $40k. One cost centre is still missing.",
       evidence: ["submission:file", "revision:mail"],
       check: "Use one authorised submission per entity and version. Reconcile source totals to the rolled-up number after currency conversion and eliminations.",
       scenario: "Budget consolidation",
       title: "Budget consolidation",
-      summary: "Collects budget submissions, chases missing ones, and consolidates them with the assumptions each owner stated.",
+      summary: "Consolidates budget submissions and owner assumptions, flags gaps and drafts reminders.",
       description:
         "Consolidates annual or quarterly budget submissions from many owners. Uses Work IQ to find each submission and its assumptions in mail, Teams and SharePoint, tracks who has not submitted, checks submissions against guidance and builds the consolidated view. Use when FP&A asks to consolidate budgets, track submission status, compare submissions to targets or summarise budget assumptions.",
       inputs: [
@@ -391,6 +403,8 @@ export default {
     },
     {
       name: "expense-reconciliation",
+      workiqValue: "Connect statement lines to booking confirmations, refunds and approvals so reviewers see which exceptions need receipts.",
+      sample: "The $120 charge and $20 refund match a $100 receipt. The separate taxi claim still lacks support.",
       evidence: ["statement:file", "receipt:mail"],
       check: "Match card, date, amount and currency, net refunds and check split claims. A receipt alone proves neither business purpose nor approval.",
       scenario: "Expense reconciliation",
@@ -434,6 +448,8 @@ export default {
     },
     {
       name: "market-intelligence-monitoring",
+      workiqValue: "Trace repeated internal commentary to the underlying research and the forecast assumptions it could affect.",
+      sample: "Three forwards cite the same rate forecast. Stress-test one downside scenario, not three independent signals.",
       evidence: ["research:file", "commentary:mail"],
       check: "Trace each forecast assumption to the original publication and as-of date. Count forwarded copies once and label internal speculation.",
       scenario: "Market intelligence monitoring",
@@ -478,6 +494,8 @@ export default {
     },
     {
       name: "close-status-tracker",
+      workiqValue: "Read the checklist alongside blocker threads to spot dependencies that make the planned sign-off date unrealistic.",
+      sample: "Eight of ten tasks are complete. Inventory review blocks sign-off; ask the controller for a revised cutoff.",
       evidence: ["checklist:file", "blocker:chat"],
       check: "Compare task status to required reviewer sign-off and predecessor completion. Show downstream deadlines affected by an unresolved dependency.",
       title: "Close status tracker",
@@ -516,6 +534,8 @@ export default {
     },
     {
       name: "invoice-dispute-resolution",
+      workiqValue: "Reconcile disputed amounts in correspondence to the applicable rate card, order and proof of delivery.",
+      sample: "The customer disputes $4k of $20k. Confirm the rate card before proposing a credit; $16k is undisputed.",
       evidence: ["invoice:file", "dispute:mail"],
       check: "Reconcile disputed units, prices, tax and credits to accepted deliveries. Split disputed from undisputed amounts without conceding liability.",
       title: "Invoice dispute resolution",
@@ -556,6 +576,8 @@ export default {
     },
     {
       name: "finance-policy-qa",
+      workiqValue: "Compare the effective policy with past approvals to separate a standing rule from a one-off waiver.",
+      sample: "The prior waiver covered another entity. Refer this purchase to the approver named in the current policy.",
       evidence: ["policy:file", "exception:mail"],
       check: "Check the effective policy for the entity and transaction date. Do not generalise a one-off exception to another cost centre.",
       title: "Finance policy Q&A",
@@ -584,6 +606,7 @@ export default {
     },
     {
       name: "accruals-review",
+      sample: "November delivery is confirmed but the PO covers December too. Request the November split before estimating.",
       evidence: ["accruals:file", "receipt:mail"],
       check: "Check service period and receipt before cutoff, subsequent invoices, reversals and existing payables. An open purchase order alone is not a liability.",
       title: "Month-end accruals review",
@@ -611,6 +634,7 @@ export default {
       steps: [
         "Read the proposed accrual list using verified source content. Note the basis for each line (PO, contract, estimate, owner confirmation).",
         "Build the expected list from open POs received but not invoiced, contract fees and milestones in the period, and invoices in flight mentioned in mail or chats.",
+        "Before totalling, group PO lines, contract milestones, invoices and confirmations by entity, vendor, obligation and service period. Count the same obligation once, keep distinct instalments separate and exclude uncertain overlaps pending review.",
         "Read mail only for the close window and the AP or accruals folder, `$top=100`. If a page comes back full, split the window and report any range not covered.",
         "Compare the two lists. Flag likely unrecorded accruals, accruals with no support, accruals that look reversed or already invoiced, and amounts that differ from the evidence.",
         "Check owner confirmations: who confirmed, who has not replied, and stale confirmations from a prior period.",
@@ -636,6 +660,7 @@ export default {
     },
     {
       name: "cash-position-brief",
+      sample: "The bank shows $90k available. Keep the promised $25k receipt outside cleared cash until settlement.",
       evidence: ["bankReport:file", "remittance:mail"],
       check: "Separate available from restricted and book balances. Bridge cleared flows once by entity and currency; show promised receipts only in a scenario.",
       title: "Cash position brief",

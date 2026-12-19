@@ -33,6 +33,7 @@ export default {
   skills: [
     {
       name: "contract-playbook-review",
+      sample: "Clause 8 exceeds the approved cap. Show the authorised fallback and route the exception to counsel.",
       evidence: ["contract:file", "playbook:file"],
       check: "Match jurisdiction, transaction type and playbook version. Quote clause and fallback separately; escalate missing schedules or exceptions beyond authority.",
       scenario: "Playbook contract review",
@@ -85,6 +86,7 @@ export default {
     },
     {
       name: "draft-from-precedent",
+      sample: "Reuse the approved reseller form but leave governing law open; the prior deal used another jurisdiction.",
       evidence: ["precedent:file", "instructions:mail"],
       check: "Check permission to reuse the form and remove prior-party facts, comments and commercial terms. Flag undefined terms and broken cross-references.",
       scenario: "Draft from precedent",
@@ -108,7 +110,7 @@ export default {
       steps: [
         "Confirm the document type and gather the deal facts. List any facts still missing.",
         "Find up to three candidate precedents. Compare type, jurisdiction, date, value and how far they were negotiated.",
-        "Recommend one precedent and explain why. Confirm it is the executed or approved version from its version history.",
+        "Recommend one precedent and explain why. Match its version to a signed copy or explicit approval record; history alone cannot prove execution.",
         "Read the precedent's full text using verified source content. If it cannot be read in full, say which parts are missing and do not fill them from memory.",
         "Adapt the precedent: replace party details and commercial terms, and remove deal-specific concessions that should not carry over.",
         "Mark every change from the precedent and every placeholder still to fill.",
@@ -135,6 +137,7 @@ export default {
     },
     {
       name: "contract-key-terms-extraction",
+      sample: "Amendment 2 changes notice to 60 days for Order A only. Preserve the master term for Order B.",
       evidence: ["agreement:file", "amendment:file"],
       check: "Resolve amendment scope and effective date per field. Distinguish missing text from an express exclusion; quote the controlling clause.",
       scenario: "Portfolio key terms extraction",
@@ -183,6 +186,7 @@ export default {
     },
     {
       name: "playbook-from-precedents",
+      sample: "Two exceptions were deal-specific. Keep the standard clause and ask counsel whether to add a fallback.",
       evidence: ["signedForm:file", "exception:mail"],
       check: "Distinguish negotiated outliers from authorised fallbacks. Count distinct deals and submit any proposed standard for counsel approval.",
       scenario: "Playbook from precedents",
@@ -231,6 +235,7 @@ export default {
     },
     {
       name: "contract-relationship-map",
+      sample: "The order controls pricing only. Trace confidentiality to the master agreement and flag the missing schedule.",
       evidence: ["master:file", "order:file"],
       check: "Trace incorporation and precedence clauses for the disputed subject. Later signature alone does not override the master.",
       scenario: "Map how contracts fit together",
@@ -278,11 +283,12 @@ export default {
     },
     {
       name: "contract-redline-editing",
+      sample: "Clause 7 appears twice. Return a proposed edit with section context; do not apply an ambiguous replacement.",
       evidence: ["currentDraft:file", "instructions:mail"],
       check: "Verify unique clause anchors and existing revisions. Apply only if the editor supports tracked changes on a separate copy; verify the saved revisions, otherwise return instructions only.",
       scenario: "Tracked-change editing",
       title: "Tracked-change editing",
-      summary: "Prepares exact find-and-replace redlines and comments that map one-to-one to Word tracked changes, and applies them to a copy only with approval.",
+      summary: "Drafts clause edits and comments for counsel. Applying tracked changes requires a capable editor, a separate copy and approval.",
       description:
         "For in-house counsel and contract managers redlining a Word contract. Prepares exact tracked-change instructions: the clause, the current text, the proposed text and a comment for each change, so each maps one-to-one to a Word tracked change. Uses Work IQ to read the current version and its history, the playbook and the agreed positions from email and meetings. Where the host has a Word or document editing tool, offers to apply the changes as tracked changes on a copy after approval. Use when counsel asks to redline a contract, mark up a draft, respond to the other side's tracked changes, or turn an issues list into tracked changes.",
       inputs: [
@@ -294,7 +300,7 @@ export default {
       workiqValue:
         "A good redline reflects what was agreed on calls and in email, not only the playbook. Work IQ finds those agreements and the document's version history, so each change has a reason and nothing already conceded is re-opened by mistake.",
       workiq: [
-        { tool: "ask", use: "Read the current document, including the counterparty's changes and comments, passing the file in fileUrls.", example: "Give me the full text of each clause, and list every tracked change and comment by the other side. fileUrls: ['…/Contoso MSA v4 (Contoso comments).docx']" },
+        { tool: "retrieve", use: "Locate the exact marked-up copy. Inspect revisions and comments in a revision-aware reader, not a summary.", example: "Contoso MSA v4 with counterparty comments and response instructions" },
         { tool: "fetch", use: "Check version history to see what changed since our last turn.", example: "/sites/{site-id}/drive/items/{item-id}/versions" },
         { tool: "retrieve", use: "Find positions agreed in calls and email since the last draft.", example: "What did we agree with Contoso on the liability cap and audit rights in last week's call and follow-up emails?" },
         { tool: "retrieve", use: "Find the playbook fallback language to use in the redline.", example: "capabilities: [OneDriveAndSharePoint]; 'MSA playbook fallback wording for audit rights'" },
@@ -331,6 +337,7 @@ export default {
     },
     {
       name: "obligations-deadline-tracker",
+      sample: "The notice clause requires receipt. A dispatch email alone leaves completion unverified; obtain delivery evidence.",
       evidence: ["contract:file", "trigger:mail"],
       check: "Distinguish dispatch from deemed receipt and calendar from business days. Show trigger, counting rule, holidays and uncertainty before giving a deadline.",
       scenario: "Obligations and deadlines tracker",
@@ -381,6 +388,7 @@ export default {
     },
     {
       name: "final-draft-verification",
+      sample: "Schedule B is unreadable. Comparison incomplete; obtain the full execution set for counsel.",
       evidence: ["agreed:file", "execution:file"],
       check: "Require full version-specific comparison including annexes, changes and embedded terms. A summary or matching filenames cannot establish identity.",
       scenario: "Final draft verification",
@@ -403,6 +411,7 @@ export default {
       ],
       steps: [
         "Identify the agreed draft and the execution version. State which files and versions you compared.",
+        "For two revisions of one item, skip the paired current-item reads. Retrieve the specific historical versions through approved version history or obtain the two verified originals. Never compare today's copy to itself.",
         "Require a verified full comparison (for example Word Compare reviewed by counsel) of the identified versions, including schedules, revisions, headers and footnotes. Check the comparison report against both originals. List every difference; never infer a clean diff from retrieved passages.",
         "If either version cannot be fully read and compared (scanned pages, protected file, missing schedules, truncated answer), stop the comparison and output 'Comparison incomplete — not cleared for signature', listing what could not be compared.",
         "Check commercial terms against the approval: price, term, caps, discounts, payment terms.",
@@ -430,6 +439,7 @@ export default {
     },
     {
       name: "case-chronology",
+      sample: "The outage occurred Monday and was reported Wednesday. Preserve both dates and flag conflicting start times.",
       evidence: ["report:mail", "record:file"],
       check: "Distinguish occurrence, record creation and report dates. Preserve conflicting accounts and segregate potentially privileged material for counsel.",
       scenario: "Case chronology",
@@ -482,6 +492,7 @@ export default {
     },
     {
       name: "regulatory-gap-analysis",
+      sample: "The policy describes annual review, but no review log was located. Request evidence before alleging non-compliance.",
       evidence: ["regulation:file", "policy:file"],
       check: "Confirm official text, territory, applicability and effective dates. A missing policy hit is an evidence gap, not a finding of non-compliance.",
       scenario: "Regulatory gaps",
@@ -531,6 +542,7 @@ export default {
     },
     {
       name: "nda-fast-track",
+      sample: "The residuals clause falls outside the playbook. Route to counsel rather than recommending signature.",
       evidence: ["proposed:file", "standard:file"],
       check: "Check parties, permitted purpose, survival and exceptions against the current playbook. No route confers signing authority.",
       title: "NDA fast track",
@@ -576,6 +588,7 @@ export default {
     },
     {
       name: "legal-intake-triage",
+      sample: "A response may be due tomorrow. Escalate privately to counsel to verify the deadline and matter access.",
       evidence: ["request:mail", "routing:file"],
       check: "Check conflicts and matter access before sharing context. Escalate possible hard deadlines to counsel instead of promising a response date.",
       title: "Legal intake triage",
@@ -601,7 +614,7 @@ export default {
       ],
       steps: [
         "Collect requests in the window. For the inbox, read the folder with a received-date filter and $top=100; if the page is full or has a next link, split the window and report any period not covered. Use Teams results for chat and channel requests.",
-        "Merge follow-ups and duplicates into one item using conversationId.",
+        "Group mail by mailbox and conversationId, Teams by conversation and parent message. Verify matter, parties and request before merging; one thread may contain multiple matters.",
         "For each request with attachments, list them and read Office and PDF files using verified source content. Say when an attachment could not be read.",
         "Classify each: type (contract, NDA, dispute, employment, privacy, regulatory, corporate, advice), urgency and risk.",
         "List the information missing for each request, such as counterparty, value, deadline or documents.",
@@ -630,6 +643,7 @@ export default {
     },
     {
       name: "litigation-hold-custodians",
+      sample: "The project lead appears in the relevant thread. Ask counsel to verify custody; no hold has been issued.",
       evidence: ["notice:mail", "scope:file"],
       check: "Distinguish likely custodians from verified repositories. Do not collect, release, notify or assert preservation; counsel owns scope and hold instructions.",
       title: "Litigation hold custodian mapping",
@@ -679,6 +693,7 @@ export default {
     },
     {
       name: "contract-renewal-radar",
+      sample: "The notice window closes before the next committee meeting. Escalate the decision now and verify receipt terms.",
       evidence: ["agreement:file", "amendment:file"],
       check: "Trace renewal term, notice method, receipt rule and latest amendment. Flag missing proof of delivery before assuming termination.",
       title: "Contract renewal radar",
@@ -731,6 +746,7 @@ export default {
     },
     {
       name: "privacy-impact-intake",
+      sample: "The design names a processor but omits retention. Ask the privacy lead to confirm deletion and transfer controls.",
       evidence: ["design:file", "vendor:mail"],
       check: "Separate controller and processor roles, purposes, retention and transfers per data flow. Minimise personal data and refer unresolved risk to the privacy lead.",
       title: "Privacy impact intake",
@@ -784,10 +800,13 @@ export default {
     },
     {
       name: "signature-status-tracker",
+      workiqValue: "Match the latest routing mail with provider history and completion certificates so a voided request is not mistaken for a signed agreement.",
+      sample: "Envelope A was voided. Replacement B lacks a countersignature; verify the provider record before marking complete.",
       evidence: ["certificate:file", "request:mail"],
       check: "Tie the latest non-void envelope ID to the exact execution copy. Distinguish provider completion from legal effectiveness.",
       title: "Signature status tracker",
-      summary: "Reconciles signature requests with completion certificates, missing parties and superseded envelopes.",
+      summary: "Checks whether the current or replacement signature envelope completed, who still needs to sign and which requests were voided.",
+      notFor: "Comparing an execution copy before signature (use `final-draft-verification`) or proposing edits (use `contract-redline-editing`).",
       description: "Use when legal operations asks who still needs to sign, whether a contract was countersigned or which requests expired. Use Work IQ to reconcile correspondence with signature system evidence, not to approve or sign.",
       inputs: ["Agreement ID, required parties, envelope reference and cutoff."],
       workiq: [

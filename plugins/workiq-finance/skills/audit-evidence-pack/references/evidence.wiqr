@@ -1,5 +1,5 @@
 wiqr/1.1
 params { populationDriveId: string, populationItemId: string, approvalMessageId: string }
 populationEvidence = fetch "/drives/${@populationDriveId}/items/${@populationItemId}?$select=id,name,webUrl,lastModifiedDateTime,eTag"
-approvalEvidence = fetch "/me/messages/${@approvalMessageId}?$select=id,subject,from,receivedDateTime,conversationId,webLink,body"
+approvalEvidence = fetch "/me/messages/${@approvalMessageId}?$select=id,subject,from,sentDateTime,receivedDateTime,conversationId,webLink,body"
 output { populationEvidence: $populationEvidence, approvalEvidence: $approvalEvidence }
