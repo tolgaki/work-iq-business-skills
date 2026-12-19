@@ -31,7 +31,7 @@ Lists upcoming renewals and closing notice windows across the contract portfolio
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - Portfolio in scope: a contracts library, register, contract type, business unit or counterparties.
 - Horizon. Default: the next 180 days, with notice windows closing in the next 90 days first.

@@ -31,7 +31,7 @@ Briefs a seller before a customer meeting: attendees, history, open items, goals
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - The meeting: name, time or customer. Default: the next customer meeting on the user's calendar.
 - Goal for the meeting, if the user has one.

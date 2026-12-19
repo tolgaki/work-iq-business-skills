@@ -443,7 +443,7 @@ export default {
       name: "exec-memo-and-deck",
       sample: "Slide 3 uses the prior forecast. Reconcile it with the memo before circulating either draft.",
       evidence: ["memo:file", "deck:file"],
-      check: "Match figures, units and as-of dates across memo and slides. Flag differences and keep speaker-only caveats out of public copy.",
+      check: "Match figures, units and as-of dates across memo and slides. Flag differences. Omit private speaker notes but preserve every qualification necessary for accurate public claims.",
       scenario: "Delegated memo and deck",
       title: "Delegated memo and deck",
       summary: "Turns an executive's brief into a draft memo and a slide outline grounded in the source material.",

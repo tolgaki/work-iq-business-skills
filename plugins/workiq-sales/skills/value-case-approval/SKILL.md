@@ -31,7 +31,7 @@ Builds a quantified value case for the customer and the internal deal approval p
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - Customer, opportunity, products and proposed price.
 - Customer baseline figures (costs, volumes, time spent), if known. Work IQ can find what the customer shared.
@@ -97,7 +97,7 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 
 Sections:
 
-- Value headline: payback, ROI and the three biggest benefits.
+- Value headline: supported payback and ROI or reasons withheld, plus up to three supported benefits.
 - Assumptions table: assumption, value, source (customer, benchmark or estimate).
 - Value model with conservative and expected cases.
 - Approval request: terms requested, policy limit, approver, justification, precedents.

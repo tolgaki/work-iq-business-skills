@@ -29,7 +29,7 @@ Shows where the month-end close stands: tasks done, late or blocked, with owners
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - Close period and the close checklist or calendar (file or list).
 - Today's close day (for example, Day 3).
@@ -80,7 +80,7 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 
 1. Read the checklist: task, owner, due day, status.
 2. Overlay Work IQ evidence from the close window only (Day 1 to today): completion emails, blockers raised in the close channel, questions waiting for answers. Say if results look partial.
-3. Mark each task done, on track, late or blocked. Identify the critical path to sign-off.
+3. Count a task as done only with all required sign-offs. Divide completed tasks by all in-scope tasks, disclosing exclusions. Apply weights only under an approved rule. Withhold the percentage if coverage is incomplete. Flag late, blocked or unverified tasks on the critical path.
 4. For a handoff, check the backup owner's free/busy with offset times and suggest a slot.
 5. Write the stand-up summary and nudges for late owners as text the user can paste into the channel or mail (unsent).
 
@@ -92,7 +92,7 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 
 Sections:
 
-- Close status: day, percentage complete, forecast sign-off day.
+- Close status: day, completed versus in-scope tasks, percentage and basis if verified, forecast sign-off day.
 - Blocked and late tasks with owner, reason and source.
 - Critical path.
 - Stand-up note and nudge text to paste.

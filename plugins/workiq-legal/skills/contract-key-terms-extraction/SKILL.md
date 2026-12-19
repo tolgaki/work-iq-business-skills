@@ -31,7 +31,7 @@ Extracts key terms from a portfolio of contracts into one comparable table, with
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - The portfolio: a SharePoint library, folder, list of counterparties or contract type.
 - Terms to extract. Default: parties, effective date, term, renewal, notice period, termination, liability cap, governing law, assignment, change of control, data protection.

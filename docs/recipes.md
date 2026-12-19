@@ -8,7 +8,7 @@ Each [skill](skills-catalog.md) has one set of business rules and two ways to ve
 
 Use it to recheck the same two known records in one reproducible request, for example a forecast snapshot and a buyer's objection. **Start with direct reads** when exploring, using one source, working in another mailbox, reading a channel or checking a different source combination. Do not collect an unnecessary second record to fill a recipe.
 
-Ask the assistant: “Show me the two records this skill would check and what they can prove. Plan only; don't execute.” The assistant, not the business user, resolves the following keys from authorised structured results. Each parameter starts with its role in the job. Every [catalog row](skills-catalog.md) links the actual paths, parameters and named outputs.
+For a **no-read preview**, say “Explain the two record types and their limits from the bundled recipe. Do not access Work IQ.” For a **bound dry run**, say “You may look up IDs for these two named records. Plan the recipe only; do not execute it.” Without permission for discovery, show the template only. The assistant resolves the following keys from authorised structured results. Each parameter starts with its role in the job. Every [catalog row](skills-catalog.md) links the actual paths, parameters and named outputs.
 
 **Count records, not IDs.** One file needs two IDs (drive and item). One chat message also needs two (chat and message). A file plus an email needs three IDs; two files need four. Both recipes still read just **two records**. These are execution details, not questions for the business user.
 

@@ -102,7 +102,7 @@ export default {
       workiqValue:
         "Most RFP questions have been answered before, in a past bid, a security review or a product team thread. Work IQ finds those answers and the people who wrote them, so the matrix starts mostly filled and every answer has a source.",
       workiq: [
-        { tool: "ask", use: "Read the RFP and its addenda by passing each file link in fileUrls, and list every requirement with the buyer's numbering.", example: "List every numbered requirement in this RFP and mark mandatory ones. fileUrls: [link to Fabrikam RFP PDF in the bid team site]" },
+        { tool: "search_paths", use: "Locate an authorised content reader. Confirm get_schema, then read the full RFP and addenda via call_function or verified originals. Check all schedules and numbering; mark incomplete coverage explicitly.", example: "SharePoint get_structured_text for the Fabrikam RFP and each amendment" },
         { tool: "retrieve", use: "Find past RFP answers, the answer library, certifications and product documentation (capabilities: OneDriveAndSharePoint).", example: "Previous RFP answers about data residency and ISO 27001 certificate" },
         { tool: "retrieve", use: "Find subject-matter experts and recent decisions for requirements with no stored answer.", example: "Who has answered questions about on-premises deployment support in past bids?" },
         { tool: "retrieve", use: "Check for clarifications from the buyer in mail.", example: "Emails from Fabrikam procurement about the RFP clarifications since 2026-11-01T00:00:00-08:00" },
@@ -520,7 +520,7 @@ export default {
         "Write the customer-facing value summary and the internal approval request with precedents.",
       ],
       output: [
-        "Value headline: payback, ROI and the three biggest benefits.",
+        "Value headline: supported payback and ROI or reasons withheld, plus up to three supported benefits.",
         "Assumptions table: assumption, value, source (customer, benchmark or estimate).",
         "Value model with conservative and expected cases.",
         "Approval request: terms requested, policy limit, approver, justification, precedents.",

@@ -29,7 +29,7 @@ Finds cases that have gone quiet, works out why, and drafts the message that get
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - Queue, team or list of cases.
 - Inactivity threshold. Default: no activity for 5 business days.
@@ -43,7 +43,7 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 
 | Work IQ tool | Use it to | Example request |
 |---|---|---|
-| `retrieve` | Read case status and last-activity dates through a case-system connector: capabilities [GraphConnectors], strategy "copilot". If no connector exists, ask for a case export. | My open support cases with status and last modified date |
+| `search_paths` | Find the case queue, inspect get_schema and read via call_function or obtain a dated authorised export. Check coverage and pagination before claiming complete counts. | Open support cases with owner, status and activity history |
 | `retrieve` | Find the latest exchanges about each case across mail and Teams. | Latest emails or chats about case 02231 with Northwind or engineering |
 | `fetch` | Read the last message in full, passing query with the task's intent, and follow its conversationId to see who replied last. | /me/messages/{id} |
 | `retrieve` | Find the policy for closing unresponsive cases. | Support policy for cases awaiting customer response |
@@ -79,8 +79,8 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 
 **Decision check:** Establish who owes the next action and whether a promised wait is still active. Ignore automated acknowledgements when measuring silence.
 
-1. List cases with no activity beyond the threshold, from the connector or the user's export. Say which source you used.
-2. For each case, use Work IQ to find the last real exchange and who holds the next action: customer, agent, engineering or third party. Search only from the case's last recorded activity to now, and note any case you could not check.
+1. Start with all in-scope open cases. Do not exclude a case because a bot recently modified it. State the source and any missing history.
+2. Follow each case thread backwards past automated activity to the last substantive exchange. Check subsequent mail and Teams for the next owner and agreed waits. Apply the inactivity threshold to real exchanges only; report unknown where history is incomplete.
 3. Classify the stall: waiting on customer, waiting on internal team, waiting on vendor, forgotten or resolved but not closed.
 4. Draft a short re-engagement message for each case, addressed to whoever holds the next action.
 5. Flag cases that meet the closure policy and propose closure wording for the agent to confirm.

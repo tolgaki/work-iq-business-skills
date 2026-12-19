@@ -102,7 +102,7 @@ export default {
       workiq: [
         { tool: "retrieve", use: "Find the prior reconciliation, statements and supporting schedules (capabilities: OneDriveAndSharePoint).", example: "September reconciliation for account 2100 accrued liabilities" },
         { tool: "retrieve", use: "Explain specific reconciling items from mail and chats.", example: "Any emails about the 48,200 wire to Contoso not cleared at month end?" },
-        { tool: "ask", use: "Read balances and open items from statements or schedules the user links, passing each file in fileUrls.", example: "List the closing balance and every uncleared item in this bank statement PDF (fileUrls: the Treasury site link)" },
+        { tool: "search_paths", use: "Find a supported source reader. Inspect get_schema, then call the advertised read function or use a verified statement export. Reconcile rows and totals before computing the difference.", example: "SharePoint get_structured_text for the September statement and ledger schedule" },
       ],
       steps: [
         "Read the GL and comparison balances. For linked statements or schedules, verify the source rows and totals. Compute the difference.",
@@ -515,12 +515,12 @@ export default {
       steps: [
         "Read the checklist: task, owner, due day, status.",
         "Overlay Work IQ evidence from the close window only (Day 1 to today): completion emails, blockers raised in the close channel, questions waiting for answers. Say if results look partial.",
-        "Mark each task done, on track, late or blocked. Identify the critical path to sign-off.",
+        "Count a task as done only with all required sign-offs. Divide completed tasks by all in-scope tasks, disclosing exclusions. Apply weights only under an approved rule. Withhold the percentage if coverage is incomplete. Flag late, blocked or unverified tasks on the critical path.",
         "For a handoff, check the backup owner's free/busy with offset times and suggest a slot.",
         "Write the stand-up summary and nudges for late owners as text the user can paste into the channel or mail (unsent).",
       ],
       output: [
-        "Close status: day, percentage complete, forecast sign-off day.",
+        "Close status: day, completed versus in-scope tasks, percentage and basis if verified, forecast sign-off day.",
         "Blocked and late tasks with owner, reason and source.",
         "Critical path.",
         "Stand-up note and nudge text to paste.",
@@ -637,7 +637,7 @@ export default {
         "Before totalling, group PO lines, contract milestones, invoices and confirmations by entity, vendor, obligation and service period. Count the same obligation once, keep distinct instalments separate and exclude uncertain overlaps pending review.",
         "Read mail only for the close window and the AP or accruals folder, `$top=100`. If a page comes back full, split the window and report any range not covered.",
         "Compare the two lists. Flag likely unrecorded accruals, accruals with no support, accruals that look reversed or already invoiced, and amounts that differ from the evidence.",
-        "Check owner confirmations: who confirmed, who has not replied, and stale confirmations from a prior period.",
+        "Match current-period replies to the original request's required recipients or confirmed owner roster. Report nonresponse only with verified roster and complete reply coverage; otherwise mark unverified. Separate stale replies.",
         "Write a question for each owner who needs to confirm or size an item. Ask: 'Save this reply to Priya's accrual thread in your Drafts? Nothing is sent.' Save it only after a yes.",
       ],
       output: [

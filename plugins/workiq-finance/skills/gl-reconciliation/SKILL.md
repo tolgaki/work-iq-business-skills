@@ -29,7 +29,7 @@ Reconciles GL balances to sub-ledgers or statements and documents each reconcili
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - Account number and name, entity and period end.
 - GL balance and the comparison balance (sub-ledger, bank, intercompany or vendor statement), or links to both files.
@@ -45,7 +45,7 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 |---|---|---|
 | `retrieve` | Find the prior reconciliation, statements and supporting schedules (capabilities: OneDriveAndSharePoint). | September reconciliation for account 2100 accrued liabilities |
 | `retrieve` | Explain specific reconciling items from mail and chats. | Any emails about the 48,200 wire to Contoso not cleared at month end? |
-| `ask` (only on requested delegation; leads, not verification) | Read balances and open items from statements or schedules the user links, passing each file in fileUrls. | List the closing balance and every uncleared item in this bank statement PDF (fileUrls: the Treasury site link) |
+| `search_paths` | Find a supported source reader. Inspect get_schema, then call the advertised read function or use a verified statement export. Reconcile rows and totals before computing the difference. | SharePoint get_structured_text for the September statement and ledger schedule |
 
 Tool details: [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference).
 

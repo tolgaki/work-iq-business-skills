@@ -31,7 +31,7 @@ Sorts incoming legal requests from mail and Teams into a prioritised queue with 
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - Intake sources in scope: personal or authorised shared mailbox, Teams chats or channels, or named meetings.
 - Time window. Default: since the last business day.
@@ -51,7 +51,7 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 | `fetch` | List the legal inbox for the window, bounded by folder and date. | /me/mailFolders/inbox/messages?$filter=receivedDateTime ge 2026-12-01T09:00:00-08:00&$top=100&$select=subject,from,receivedDateTime,conversationId,hasAttachments |
 | `fetch` | Read a request in full before classifying it. One message is not its attachments. | /me/messages/{id} |
 | `fetch` | List the request's attachments. | /me/messages/{id}/attachments?$select=name,contentType,size |
-| `ask` (only on requested delegation; leads, not verification) | Read Word, Excel, PowerPoint or PDF attachments, passing the files in fileUrls. | Summarise what this attached contract asks legal to do, the counterparty, value and any deadline. fileUrls: ['…/Supplier agreement.docx'] |
+| `search_paths` | Identify a supported attachment reader and check its schema. Use verified content from the source mailbox or an authorised export, not a summary or guessed file URL. | Read the contract attachment on the selected intake message |
 | `retrieve` | Find requests posted in Teams chats and channels in the window. | capabilities: [TeamsMessages]; 'Requests for legal help in the Legal Help channel since Monday' |
 | `do_action` at `/me/calendar/getSchedule` only (free/busy, not booking; verify schema and policy first) | Check a lawyer's availability before suggesting assignment. | /me/calendar/getSchedule for the commercial counsel, 2026-12-02T09:00:00-08:00 to 2026-12-04T17:00:00-08:00 |
 

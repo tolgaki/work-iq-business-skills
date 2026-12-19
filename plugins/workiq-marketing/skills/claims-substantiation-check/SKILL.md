@@ -31,7 +31,7 @@ Checks every marketing claim against its evidence, such as benchmarks, customer 
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - The draft to check: pasted text or a file link.
 - Market and channel, since substantiation rules differ by region and medium.
@@ -45,11 +45,11 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 
 | Work IQ tool | Use it to | Example request |
 |---|---|---|
-| `ask` (only on requested delegation; leads, not verification) | Read the draft in full and list every claim, by passing the file in fileUrls. | List every factual, numeric, comparative and customer claim in this draft, quoting each exactly (fileUrls: the draft landing page) |
+| `search_paths` | For linked copy, inspect get_schema and read the original via the supported content function or verified export. Record omitted pages, graphics and footnotes. | SharePoint get_structured_text for the draft landing page |
 | `retrieve` | Find the claims register, benchmark and test reports, analyst data and approved proof points. | Contoso Analytics claims register and query performance benchmark report (capabilities: OneDriveAndSharePoint) |
 | `retrieve` | Find legal or brand approvals, and customer approvals for named quotes, logos and case-study figures. | Has legal approved the claim '3x faster than Fabrikam' for Contoso Analytics, and when? Cite the approval. |
 | `retrieve` | Find customer reference approvals in a connected CRM or reference system. If no connector returns data, treat the customer claim as unapproved until an approval is cited. | Reference approval status for Northwind Traders logo and quote use (capabilities: GraphConnectors, strategy: copilot) |
-| `ask` (only on requested delegation; leads, not verification) | Read a benchmark or proof document to confirm the exact figure, test conditions and date. | What figure, test conditions and date does this benchmark report give for query speed? (fileUrls: the benchmark report) |
+| `call_function` | Read the original benchmark via the discovered function. Check the relevant table, population, conditions and date; withhold support if the evidence is incomplete. | Query speed benchmark results and methodology, including comparison baseline |
 
 Tool details: [Work IQ MCP tool reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference).
 
@@ -85,7 +85,7 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 3. Compare the claim with the evidence. Check the figure, scope, test conditions, date and any required qualifier or footnote.
 4. Check approvals: claims-register status, legal sign-off, and customer approval for names, logos and quotes.
 5. Rate each claim: **Supported**, **Supported with qualifier**, **Outdated**, **Over-stated** or **Unsupported**.
-6. Recommend keep, qualify, remove or send to legal, with suggested replacement wording from approved language.
+6. Separate unavailable proof (request the original) from reviewed proof that does not support the claim (remove or correct it). Neither permits publication as written. Recommend keep, qualify, remove or send to legal with approved replacement wording.
 7. List the claims for legal review with their evidence pack, as text the user can paste into a review request.
 
 ## Output

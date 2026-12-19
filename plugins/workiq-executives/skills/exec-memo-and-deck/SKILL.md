@@ -31,7 +31,7 @@ Turns an executive's brief into a draft memo and a slide outline grounded in the
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - The brief: purpose, audience, key messages and any must-include points.
 - Format and length (for example, a one-page memo and a six-slide outline).
@@ -78,7 +78,7 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 
 ## Workflow
 
-**Decision check:** Match figures, units and as-of dates across memo and slides. Flag differences and keep speaker-only caveats out of public copy.
+**Decision check:** Match figures, units and as-of dates across memo and slides. Flag differences. Omit private speaker notes but preserve every qualification necessary for accurate public claims.
 
 1. Restate the purpose, audience and key messages. Confirm length and format.
 2. Gather facts and figures with Work IQ. Note the source of each one.

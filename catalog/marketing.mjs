@@ -730,11 +730,11 @@ export default {
       workiqValue:
         "Proof for a claim is scattered: the benchmark report on an engineering site, the customer's quote approval in a seller's mail, the legal sign-off in a Teams thread. Work IQ finds each piece and its date, so every claim is either backed by a citable source or flagged before it ships.",
       workiq: [
-        { tool: "ask", use: "Read the draft in full and list every claim, by passing the file in fileUrls.", example: "List every factual, numeric, comparative and customer claim in this draft, quoting each exactly (fileUrls: the draft landing page)" },
+        { tool: "search_paths", use: "For linked copy, inspect get_schema and read the original via the supported content function or verified export. Record omitted pages, graphics and footnotes.", example: "SharePoint get_structured_text for the draft landing page" },
         { tool: "retrieve", use: "Find the claims register, benchmark and test reports, analyst data and approved proof points.", example: "Contoso Analytics claims register and query performance benchmark report (capabilities: OneDriveAndSharePoint)" },
         { tool: "retrieve", use: "Find legal or brand approvals, and customer approvals for named quotes, logos and case-study figures.", example: "Has legal approved the claim '3x faster than Fabrikam' for Contoso Analytics, and when? Cite the approval." },
         { tool: "retrieve", use: "Find customer reference approvals in a connected CRM or reference system. If no connector returns data, treat the customer claim as unapproved until an approval is cited.", example: "Reference approval status for Northwind Traders logo and quote use (capabilities: GraphConnectors, strategy: copilot)" },
-        { tool: "ask", use: "Read a benchmark or proof document to confirm the exact figure, test conditions and date.", example: "What figure, test conditions and date does this benchmark report give for query speed? (fileUrls: the benchmark report)" },
+        { tool: "call_function", use: "Read the original benchmark via the discovered function. Check the relevant table, population, conditions and date; withhold support if the evidence is incomplete.", example: "Query speed benchmark results and methodology, including comparison baseline" },
       ],
       steps: [
         "Extract every claim from the draft and number it. Classify each: factual, numeric, comparative, superlative, customer, award or forward-looking.",
@@ -742,7 +742,7 @@ export default {
         "Compare the claim with the evidence. Check the figure, scope, test conditions, date and any required qualifier or footnote.",
         "Check approvals: claims-register status, legal sign-off, and customer approval for names, logos and quotes.",
         "Rate each claim: **Supported**, **Supported with qualifier**, **Outdated**, **Over-stated** or **Unsupported**.",
-        "Recommend keep, qualify, remove or send to legal, with suggested replacement wording from approved language.",
+        "Separate unavailable proof (request the original) from reviewed proof that does not support the claim (remove or correct it). Neither permits publication as written. Recommend keep, qualify, remove or send to legal with approved replacement wording.",
         "List the claims for legal review with their evidence pack, as text the user can paste into a review request.",
       ],
       output: [

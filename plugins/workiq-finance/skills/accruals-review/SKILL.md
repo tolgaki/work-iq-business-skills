@@ -31,7 +31,7 @@ Checks month-end accrual completeness against open POs, contracts, invoices in f
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - Period end and entity.
 - The proposed accrual list or accrual workbook (file link or pasted table).
@@ -90,7 +90,7 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 3. Before totalling, group PO lines, contract milestones, invoices and confirmations by entity, vendor, obligation and service period. Count the same obligation once, keep distinct instalments separate and exclude uncertain overlaps pending review.
 4. Read mail only for the close window and the AP or accruals folder, `$top=100`. If a page comes back full, split the window and report any range not covered.
 5. Compare the two lists. Flag likely unrecorded accruals, accruals with no support, accruals that look reversed or already invoiced, and amounts that differ from the evidence.
-6. Check owner confirmations: who confirmed, who has not replied, and stale confirmations from a prior period.
+6. Match current-period replies to the original request's required recipients or confirmed owner roster. Report nonresponse only with verified roster and complete reply coverage; otherwise mark unverified. Separate stale replies.
 7. Write a question for each owner who needs to confirm or size an item. Ask: 'Save this reply to Priya's accrual thread in your Drafts? Nothing is sent.' Save it only after a yes.
 
 ## Output

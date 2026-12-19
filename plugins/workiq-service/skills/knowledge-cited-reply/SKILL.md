@@ -29,7 +29,7 @@ Drafts a customer reply that answers the question and cites the knowledge articl
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - The customer's message or case number.
 - Tone and channel (email, chat, portal). Default: email in the house style.
@@ -43,7 +43,9 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 
 | Work IQ tool | Use it to | Example request |
 |---|---|---|
-| `retrieve` | Find approved knowledge articles, product docs and support policies (capabilities [OneDriveAndSharePoint, GraphConnectors] when the knowledge base is a connector). | Knowledge articles about resetting SSO configuration for tenant admins |
+| `retrieve` | Find internal articles and policies using OneDriveAndSharePoint with strategy grounding. | Knowledge articles about resetting SSO configuration for tenant admins |
+| `retrieve` | For external knowledge bases, find candidate articles separately with GraphConnectors and strategy copilot. | Published SSO reset guidance for tenant administrators |
+| `search_paths` | Verify the original published article and its audience. For a connector check get_schema and read the record with call_function before citing it. | Knowledge article by ID and product version |
 | `retrieve` | Check what has already been sent to this customer on the case. | What troubleshooting steps have we already sent Fabrikam about the login issue? |
 | `list_agents` | Find a specialised Copilot agent for support knowledge, if one exists. | Agents for product support or knowledge base |
 | `fetch` | Read the customer's last message, passing query with the task's intent, and follow its conversationId to see the whole thread. | /me/messages/{id} |

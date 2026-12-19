@@ -151,7 +151,9 @@ export default {
       workiqValue:
         "Good replies quote the current, approved answer. Work IQ finds the latest knowledge article, the product doc and the policy, and checks what was already sent to this customer, so the reply is accurate and does not repeat steps they already tried.",
       workiq: [
-        { tool: "retrieve", use: "Find approved knowledge articles, product docs and support policies (capabilities [OneDriveAndSharePoint, GraphConnectors] when the knowledge base is a connector).", example: "Knowledge articles about resetting SSO configuration for tenant admins" },
+        { tool: "retrieve", use: "Find internal articles and policies using OneDriveAndSharePoint with strategy grounding.", example: "Knowledge articles about resetting SSO configuration for tenant admins" },
+        { tool: "retrieve", use: "For external knowledge bases, find candidate articles separately with GraphConnectors and strategy copilot.", example: "Published SSO reset guidance for tenant administrators" },
+        { tool: "search_paths", use: "Verify the original published article and its audience. For a connector check get_schema and read the record with call_function before citing it.", example: "Knowledge article by ID and product version" },
         { tool: "retrieve", use: "Check what has already been sent to this customer on the case.", example: "What troubleshooting steps have we already sent Fabrikam about the login issue?" },
         { tool: "list_agents", use: "Find a specialised Copilot agent for support knowledge, if one exists.", example: "Agents for product support or knowledge base" },
         { tool: "fetch", use: "Read the customer's last message, passing query with the task's intent, and follow its conversationId to see the whole thread.", example: "/me/messages/{id}" },
@@ -250,14 +252,14 @@ export default {
       workiqValue:
         "A case looks stalled in the queue but the conversation may have moved to an engineer's chat or a customer's reply to the account manager. Work IQ finds the latest real activity and who is actually waiting on whom.",
       workiq: [
-        { tool: "retrieve", use: "Read case status and last-activity dates through a case-system connector: capabilities [GraphConnectors], strategy \"copilot\". If no connector exists, ask for a case export.", example: "My open support cases with status and last modified date" },
+        { tool: "search_paths", use: "Find the case queue, inspect get_schema and read via call_function or obtain a dated authorised export. Check coverage and pagination before claiming complete counts.", example: "Open support cases with owner, status and activity history" },
         { tool: "retrieve", use: "Find the latest exchanges about each case across mail and Teams.", example: "Latest emails or chats about case 02231 with Northwind or engineering" },
         { tool: "fetch", use: "Read the last message in full, passing query with the task's intent, and follow its conversationId to see who replied last.", example: "/me/messages/{id}" },
         { tool: "retrieve", use: "Find the policy for closing unresponsive cases.", example: "Support policy for cases awaiting customer response" },
       ],
       steps: [
-        "List cases with no activity beyond the threshold, from the connector or the user's export. Say which source you used.",
-        "For each case, use Work IQ to find the last real exchange and who holds the next action: customer, agent, engineering or third party. Search only from the case's last recorded activity to now, and note any case you could not check.",
+        "Start with all in-scope open cases. Do not exclude a case because a bot recently modified it. State the source and any missing history.",
+        "Follow each case thread backwards past automated activity to the last substantive exchange. Check subsequent mail and Teams for the next owner and agreed waits. Apply the inactivity threshold to real exchanges only; report unknown where history is incomplete.",
         "Classify the stall: waiting on customer, waiting on internal team, waiting on vendor, forgotten or resolved but not closed.",
         "Draft a short re-engagement message for each case, addressed to whoever holds the next action.",
         "Flag cases that meet the closure policy and propose closure wording for the agent to confirm.",

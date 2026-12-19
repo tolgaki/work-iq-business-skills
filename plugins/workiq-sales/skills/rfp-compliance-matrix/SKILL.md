@@ -29,7 +29,7 @@ Breaks an RFP into requirements and maps each one to a compliant answer, evidenc
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - The RFP document or link, and any addenda or clarifications.
 - Submission deadline and response format required.
@@ -44,7 +44,7 @@ Use known IDs directly. For discovery, replace examples with the actual scope. U
 
 | Work IQ tool | Use it to | Example request |
 |---|---|---|
-| `ask` (only on requested delegation; leads, not verification) | Read the RFP and its addenda by passing each file link in fileUrls, and list every requirement with the buyer's numbering. | List every numbered requirement in this RFP and mark mandatory ones. fileUrls: [link to Fabrikam RFP PDF in the bid team site] |
+| `search_paths` | Locate an authorised content reader. Confirm get_schema, then read the full RFP and addenda via call_function or verified originals. Check all schedules and numbering; mark incomplete coverage explicitly. | SharePoint get_structured_text for the Fabrikam RFP and each amendment |
 | `retrieve` | Find past RFP answers, the answer library, certifications and product documentation (capabilities: OneDriveAndSharePoint). | Previous RFP answers about data residency and ISO 27001 certificate |
 | `retrieve` | Find subject-matter experts and recent decisions for requirements with no stored answer. | Who has answered questions about on-premises deployment support in past bids? |
 | `retrieve` | Check for clarifications from the buyer in mail. | Emails from Fabrikam procurement about the RFP clarifications since 2026-11-01T00:00:00-08:00 |

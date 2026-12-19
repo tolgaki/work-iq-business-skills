@@ -53,7 +53,7 @@ When an action would help, the skill shows you the content and states exactly wh
 - "Post this to the #sync-escalations channel now? Everyone in the channel will see it."
 - "Send invitations for the Contoso kickoff to these five people now?"
 
-Only mail saved to Drafts is a draft. Posts and invitations go out straight away. Approving **one specific action** does not approve the next. Work IQ documents mutations as blocked by default; the connected tenant's policy and permissions determine what is allowed. Report the actual outcome. Stop on denial and verify an uncertain result before any retry.
+Draft wording in chat is not a saved Outlook draft. Saving to Drafts changes the mailbox but sends nothing. Posts and invitations go out straight away. Approving **one specific action** does not approve the next. Work IQ documents mutations as blocked by default; the connected tenant's policy and permissions determine what is allowed. Report the actual outcome. Stop on denial and verify an uncertain result before any retry.
 
 ## Examples by function
 

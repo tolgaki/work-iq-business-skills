@@ -30,7 +30,7 @@ Checks whether the current or replacement signature envelope completed, who stil
 
 Ask only for missing essentials. Resolve ambiguous identities, authority and scope before proceeding. Use confirmed policy for thresholds or ratings; label proposed screens, and report unknown rather than inventing a score.
 
-**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For “plan only”, do not execute reads beyond the requested planning scope.
+**Read-only requests:** for “no writes” or “draft only”, return text in chat. Skip all write steps and approval prompts below, including saves to Drafts. For a no-read preview show the template without calling Work IQ. For “plan only”, use known IDs or explicitly authorised discovery; never execute the recipe.
 
 - Agreement ID, required parties, envelope reference and cutoff.
 
@@ -74,7 +74,7 @@ Use direct reads for discovery or a single source. Use [WIQR](https://github.com
 
 ## Workflow
 
-**Decision check:** Tie the latest non-void envelope ID to the exact execution copy. Distinguish provider completion from legal effectiveness.
+**Decision check:** Match provider-confirmed replacement history, document revision and required signers. Never choose by recency alone. Report unresolved parallel envelopes as unknown. Provider completion is not legal effectiveness.
 
 1. Match the envelope to the intended parties, document revision and required signing order.
 2. Check replacement, void, decline and expiry events before counting signatures.
